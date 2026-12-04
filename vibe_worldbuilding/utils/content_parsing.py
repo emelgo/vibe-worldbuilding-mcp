@@ -56,6 +56,20 @@ def extract_description_lines(content: str, max_lines: int = 3) -> List[str]:
     return description_lines
 
 
+def _parse_yaml_scalar(value: str) -> str:
+    """Undo the quoting applied by add_frontmatter_to_content.
+
+    Without this, every rewrite of the frontmatter escaped the quotes again
+    and descriptions ended up full of backslashes.
+    """
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        inner = value[1:-1]
+        return re.sub(r'\\(["\\])', r"\1", inner)
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    return value
+
+
 def extract_frontmatter(content: str) -> Tuple[Dict[str, str], str]:
     """Extract YAML frontmatter from markdown content.
 
@@ -65,7 +79,8 @@ def extract_frontmatter(content: str) -> Tuple[Dict[str, str], str]:
     Returns:
         Tuple of (frontmatter_dict, content_without_frontmatter)
     """
-    lines = content.split("\n")
+    # Tolerate files saved on Windows (BOM and CRLF line endings)
+    lines = content.lstrip("\ufeff").replace("\r\n", "\n").split("\n")
     frontmatter = {}
     content_start = 0
 
@@ -78,7 +93,7 @@ def extract_frontmatter(content: str) -> Tuple[Dict[str, str], str]:
             elif ":" in line:
                 # Parse simple key: value pairs
                 key, value = line.split(":", 1)
-                frontmatter[key.strip()] = value.strip().strip("\"'")
+                frontmatter[key.strip()] = _parse_yaml_scalar(value.strip())
 
     remaining_content = "\n".join(lines[content_start:])
     return frontmatter, remaining_content
@@ -435,7 +450,7 @@ def add_frontmatter_to_content(content: str, frontmatter: Dict[str, str]) -> str
     frontmatter_lines.append("---")
 
     # Combine frontmatter with content
-    return "\n".join(frontmatter_lines) + "\n\n" + main_content
+    return "\n".join(frontmatter_lines) + "\n\n" + main_content.lstrip("\n")
 
 
 def extract_description_from_content(content: str, max_words: int = 100) -> str:

@@ -18,6 +18,7 @@ from ..config import (
     MARKDOWN_EXTENSION,
     TAXONOMY_OVERVIEW_SUFFIX,
 )
+from ..utils.path_helpers import display_name, resolve_user_path, taxonomy_slug
 
 if FAL_AVAILABLE:
     import requests
@@ -125,7 +126,7 @@ async def _create_taxonomy_structure(
         List containing success message with created taxonomy details
     """
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -135,7 +136,7 @@ async def _create_taxonomy_structure(
             ]
 
         # Clean taxonomy name for file system use
-        clean_taxonomy_name = taxonomy_name.lower().replace(" ", "-").replace("_", "-")
+        clean_taxonomy_name = taxonomy_slug(world_path, taxonomy_name)
 
         # Create taxonomies directory
         taxonomies_dir = world_path / "taxonomies"
@@ -152,7 +153,7 @@ async def _create_taxonomy_structure(
         )
 
         # Build the complete taxonomy overview content
-        overview_content = f"""# {taxonomy_name.title()}: visión general de la taxonomía
+        overview_content = f"""# {display_name(taxonomy_name)}: visión general de la taxonomía
 
 ## {DESCRIPTION_SECTION}
 {taxonomy_description}
@@ -200,7 +201,7 @@ Estas directrices deben ser **marcos flexibles**, no plantillas rígidas. Quien 
 Genera las directrices completas con esta estructura exacta:
 
 ```markdown
-## Directrices de entrada para {taxonomy_name.title()}
+## Directrices de entrada para {display_name(taxonomy_name)}
 Estas directrices ofrecen un marco flexible: adapta las secciones a la historia de cada entrada.
 
 ### Elementos principales (incluye la mayoría)

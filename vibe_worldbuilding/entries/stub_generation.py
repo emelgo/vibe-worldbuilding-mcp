@@ -12,6 +12,7 @@ import mcp.types as types
 
 from ..config import MARKDOWN_EXTENSION
 from ..utils.content_parsing import add_frontmatter_to_content
+from ..utils.path_helpers import display_name, resolve_user_path, taxonomy_slug
 from .utilities import (
     clean_name,
     create_basic_taxonomy,
@@ -59,7 +60,7 @@ async def create_stub_entries(
         ]
 
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -207,7 +208,7 @@ def _process_single_stub(world_path: Path, stub: Dict[str, Any]) -> Dict[str, An
     if not all([name, taxonomy, description]):
         return result
 
-    clean_taxonomy = clean_name(taxonomy)
+    clean_taxonomy = taxonomy_slug(world_path, taxonomy)
     clean_entry_name = clean_name(name)
 
     # Create taxonomy if needed
@@ -239,7 +240,7 @@ def _process_single_stub(world_path: Path, stub: Dict[str, Any]) -> Dict[str, An
 *Esta es una entrada esbozo. Merece un desarrollo más detallado.*
 
 ---
-*Entrada de la taxonomía {taxonomy.title()}*
+*Entrada de la taxonomía {display_name(taxonomy)}*
 """
 
     # Add frontmatter with description and article type

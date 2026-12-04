@@ -11,6 +11,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!src/lib/
 lib64/
 parts/
 sdist/
@@ -116,3 +117,9 @@ test-worlds/*/
 !test-worlds/README.md
 tests/test-worlds/*/
 !tests/test-worlds/README.md
+# World currently linked to the Astro site (written by build_static_site)
+.vibe-world
+# Links created by older versions of build_static_site
+src/content/overview
+src/content/taxonomies
+src/content/entries

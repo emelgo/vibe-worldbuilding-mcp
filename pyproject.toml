@@ -9,20 +9,19 @@ description = "A Model Context Protocol server for creating detailed fictional w
 authors = [{name = "Vibe Worldbuilding", email = "contact@example.com"}]
 license = {text = "MIT"}
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "mcp>=0.1.0",
+    "mcp>=1.9,<2",
     "requests>=2.32.3",
 ]
 
@@ -43,4 +42,10 @@ Homepage = "https://github.com/example/vibe-worldbuilding-mcp"
 Repository = "https://github.com/example/vibe-worldbuilding-mcp"
 
 [project.scripts]
-vibe-worldbuilding = "vibe_worldbuilding_server:main"
+vibe-worldbuilding = "vibe_worldbuilding.server:run"
+
+[tool.setuptools]
+py-modules = ["vibe_worldbuilding_server"]
+
+[tool.setuptools.packages.find]
+include = ["vibe_worldbuilding*"]

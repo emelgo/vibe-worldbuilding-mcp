@@ -23,6 +23,7 @@ from ..config import (
     TAXONOMY_OVERVIEW_SUFFIX,
     WORLD_DIRECTORIES,
 )
+from ..utils.path_helpers import display_name, get_worlds_base_dir, slugify
 
 if FAL_AVAILABLE:
     import requests
@@ -49,7 +50,14 @@ async def instantiate_world(
     world_name = arguments.get("world_name", "")
     world_content = arguments.get("world_content", "")
     taxonomies = arguments.get("taxonomies", [])
-    base_directory = arguments.get("base_directory", ".")
+    raw_base = str(arguments.get("base_directory") or "").strip()
+    if raw_base in ("", "."):
+        base_directory = str(get_worlds_base_dir())
+    else:
+        base_path = Path(raw_base).expanduser()
+        if not base_path.is_absolute():
+            base_path = get_worlds_base_dir() / base_path
+        base_directory = str(base_path)
     unique_suffix = arguments.get("unique_suffix", DEFAULT_UNIQUE_SUFFIX)
 
     if not world_name or not world_content:
@@ -152,7 +160,7 @@ def _create_world_structure(
         Tuple of (world_path, list_of_created_folders)
     """
     base_path = Path(base_directory)
-    clean_world_name = world_name.lower().replace(" ", "-")
+    clean_world_name = slugify(world_name)
     unique_folder_name = f"{clean_world_name}-{suffix}"
     world_path = base_path / unique_folder_name
     world_path.mkdir(parents=True, exist_ok=True)
@@ -199,7 +207,7 @@ def _create_initial_taxonomies(
         if not name:
             continue
 
-        clean_taxonomy = name.lower().replace(" ", "-").replace("_", "-")
+        clean_taxonomy = slugify(name)
 
         entries_dir = world_path / "entries" / clean_taxonomy
         entries_dir.mkdir(parents=True, exist_ok=True)
@@ -211,7 +219,7 @@ def _create_initial_taxonomies(
         )
         if not overview_path.exists():
             overview_path.write_text(
-                f"# {name.title()}: visión general de la taxonomía\n\n"
+                f"# {display_name(name)}: visión general de la taxonomía\n\n"
                 f"## {DESCRIPTION_SECTION}\n{description or name}\n",
                 encoding="utf-8",
             )
@@ -769,7 +777,7 @@ def _create_success_response(
     message = (
         f"¡Proyecto de mundo '{world_name}' creado correctamente!\n\n"
         f"Carpeta del proyecto: {folder_name}\n"
-        f"Ruta completa: {world_path}\n\n"
+        f"Ruta completa: {world_path.resolve()} (usa esta ruta como world_directory en las demás herramientas)\n\n"
         f"Estructura creada:\n{folder_list}{taxonomy_info}{image_info}\n\n"
         f"Siguientes pasos:\n"
         f"1. Revisa la visión general del mundo\n"

@@ -16,6 +16,7 @@ from ..utils.content_parsing import (
     extract_description_from_content,
     extract_frontmatter,
 )
+from ..utils.path_helpers import display_name, entry_title, resolve_user_path, slugify
 
 
 async def generate_entry_descriptions(
@@ -47,7 +48,7 @@ async def generate_entry_descriptions(
         ]
 
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -79,8 +80,10 @@ async def generate_entry_descriptions(
                             content
                         )
                         if "description" not in existing_frontmatter:
-                            entry_name = entry_file.stem.replace("-", " ").title()
-                            taxonomy_name = taxonomy_dir.name.replace("-", " ").title()
+                            entry_name = entry_title(entry_file)
+                            taxonomy_name = display_name(
+                                taxonomy_dir.name.replace("-", " ")
+                            )
 
                             entries_needing_descriptions.append(
                                 {
@@ -155,7 +158,7 @@ async def add_entry_frontmatter(
         ]
 
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -181,8 +184,8 @@ async def add_entry_frontmatter(
         for taxonomy_dir in entries_path.iterdir():
             if taxonomy_dir.is_dir():
                 for entry_file in taxonomy_dir.glob(f"*{MARKDOWN_EXTENSION}"):
-                    entry_name = entry_file.stem.replace("-", " ").title()
-                    entry_file_map[entry_name] = entry_file
+                    entry_file_map[entry_title(entry_file)] = entry_file
+                    entry_file_map.setdefault(entry_file.stem, entry_file)
 
         # Apply descriptions
         for desc_entry in entry_descriptions:
@@ -193,12 +196,14 @@ async def add_entry_frontmatter(
                 error_count += 1
                 continue
 
-            if entry_name not in entry_file_map:
+            entry_file = entry_file_map.get(entry_name) or entry_file_map.get(
+                slugify(entry_name)
+            )
+            if entry_file is None:
                 not_found_count += 1
                 continue
 
             try:
-                entry_file = entry_file_map[entry_name]
 
                 # Read existing content
                 with open(entry_file, "r", encoding="utf-8") as f:

@@ -1,10 +1,19 @@
 {
   "mcpServers": {
     "vibe-worldbuilding": {
-      "command": "python3",
-      "args": ["./vibe_worldbuilding_server.py"],
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "C:\\Users\\TU_USUARIO\\Documents\\Mundos:/worlds",
+        "-e",
+        "FAL_KEY",
+        "ghcr.io/emelgo/vibe-worldbuilding-mcp:latest"
+      ],
       "env": {
-        "FAL_KEY": "your_fal_api_key_here"
+        "FAL_KEY": "tu_clave_de_fal"
       }
     }
   }

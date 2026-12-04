@@ -4,33 +4,129 @@ This module provides utilities for cleaning, validating, and manipulating
 file paths used throughout the worldbuilding system.
 """
 
+import os
 import re
+import unicodedata
 from pathlib import Path
 from typing import List, Optional
 
+# Characters Windows does not allow in file names, plus anything that is not a
+# letter, digit or hyphen once accents are stripped.
+_WINDOWS_RESERVED_NAMES = {
+    "con",
+    "prn",
+    "aux",
+    "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
 
-def clean_name_for_filesystem(name: str) -> str:
-    """Clean a name to be safe for use in file and directory names.
+
+def slugify(name: str) -> str:
+    """Turn a display name into a portable slug for files, folders and URLs.
+
+    The result is lowercase ASCII (accents and "ñ" are folded: "Señor
+    Ávila" -> "senor-avila"), uses hyphens as separators and never contains
+    characters that Windows, macOS or URLs treat specially.
 
     Args:
         name: Raw name to clean
 
     Returns:
-        Cleaned name suitable for filesystem use
+        Slug suitable for file names and URLs
     """
-    # Convert to lowercase and replace spaces/underscores with hyphens
-    cleaned = name.lower().replace(" ", "-").replace("_", "-")
+    normalized = unicodedata.normalize("NFKD", name)
+    ascii_only = normalized.encode("ascii", "ignore").decode("ascii").lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", ascii_only).strip("-")
+    if not slug:
+        slug = "sin-nombre"
+    if slug in _WINDOWS_RESERVED_NAMES:
+        slug = f"{slug}-1"
+    return slug
 
-    # Remove or replace problematic characters
-    cleaned = re.sub(r"[^\w\-.]", "", cleaned)
 
-    # Remove multiple consecutive hyphens
-    cleaned = re.sub(r"-+", "-", cleaned)
+def legacy_slug(name: str) -> str:
+    """Slug produced by earlier versions (kept to find existing folders)."""
+    return name.lower().replace(" ", "-").replace("_", "-")
 
-    # Remove leading/trailing hyphens
-    cleaned = cleaned.strip("-")
 
-    return cleaned
+def taxonomy_slug(world_path: Path, taxonomy: str) -> str:
+    """Return the folder slug for a taxonomy, reusing a legacy folder if present.
+
+    Worlds created by earlier versions may have folders such as
+    ``organizations-&-guilds``. If such a folder already exists it is reused
+    so existing worlds keep working; otherwise the portable slug is used.
+    """
+    new = slugify(taxonomy)
+    old = legacy_slug(taxonomy)
+    if old != new:
+        if (world_path / "entries" / old).is_dir() or (
+            world_path / "taxonomies" / f"{old}-overview.md"
+        ).exists():
+            return old
+    return new
+
+
+def display_name(name: str) -> str:
+    """Capitalize only the first letter, as Spanish titles do.
+
+    ``"la torre de los vientos"`` -> ``"La torre de los vientos"``; names that
+    already carry capitals are kept as written.
+    """
+    name = name.strip()
+    return name[:1].upper() + name[1:] if name else name
+
+
+def entry_title(entry_file: Path) -> str:
+    """Human title of an entry: its first ``# `` heading, else its file name.
+
+    File names are ASCII slugs, so the heading is the only place where the
+    real name (with accents and capitals) survives.
+    """
+    try:
+        with open(entry_file, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("# "):
+                    title = line[2:].strip()
+                    if title:
+                        return title
+    except OSError:
+        pass
+    return display_name(entry_file.stem.replace("-", " "))
+
+
+def get_worlds_base_dir() -> Path:
+    """Folder where new worlds are created when no base directory is given.
+
+    Uses the ``VIBE_WORLDBUILDING_DIR`` environment variable when set. This
+    matters with Claude Desktop, whose working directory is not the user's
+    project (on Windows it is usually the app's install folder).
+    """
+    configured = os.environ.get("VIBE_WORLDBUILDING_DIR", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    return Path.cwd()
+
+
+def resolve_user_path(raw_path: str) -> Path:
+    """Resolve a path given by the client.
+
+    Absolute paths and ``~`` are honoured. A relative path is looked up from
+    the current directory first and then from ``VIBE_WORLDBUILDING_DIR``, so a
+    world name like ``mi-mundo-20250101-120000`` works from Claude Desktop.
+    """
+    path = Path(raw_path.strip().strip('"')).expanduser()
+    if path.is_absolute() or path.exists():
+        return path
+    candidate = get_worlds_base_dir() / path
+    if candidate.exists():
+        return candidate
+    return path
+
+
+def clean_name_for_filesystem(name: str) -> str:
+    """Clean a name to be safe for use in file and directory names."""
+    return slugify(name)
 
 
 def extract_name_from_filename(file_path: Path) -> str:
@@ -48,8 +144,8 @@ def extract_name_from_filename(file_path: Path) -> str:
     # Remove common suffixes
     stem = stem.replace("-overview", "")
 
-    # Replace hyphens with spaces and title case
-    return stem.replace("-", " ").title()
+    # Replace hyphens with spaces and capitalize the first letter
+    return display_name(stem.replace("-", " "))
 
 
 def find_world_root_directory(start_path: Path) -> Optional[Path]:

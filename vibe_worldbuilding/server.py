@@ -38,7 +38,7 @@ def load_env_file():
     env_path = Path(__file__).parent.parent / ".env"
 
     if env_path.exists():
-        with open(env_path, "r") as f:
+        with open(env_path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#") and "=" in line:
@@ -179,5 +179,10 @@ async def main():
         )
 
 
-if __name__ == "__main__":
+def run() -> None:
+    """Synchronous entry point for the ``vibe-worldbuilding`` command."""
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    run()

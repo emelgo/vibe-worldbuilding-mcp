@@ -23,6 +23,7 @@ from ..utils.content_parsing import (
     extract_description_from_content,
     extract_frontmatter,
 )
+from ..utils.path_helpers import display_name, resolve_user_path, taxonomy_slug
 from .stub_generation import generate_stub_analysis
 from .utilities import (
     clean_name,
@@ -67,7 +68,7 @@ async def create_world_entry(
         ]
 
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -77,7 +78,7 @@ async def create_world_entry(
             ]
 
         # Clean names for file system use
-        clean_taxonomy = clean_name(taxonomy)
+        clean_taxonomy = taxonomy_slug(world_path, taxonomy)
         clean_entry = clean_name(entry_name)
 
         # Check if taxonomy exists before proceeding
@@ -209,7 +210,7 @@ def _create_entry_file(
     final_content = add_frontmatter_to_content(entry_content, frontmatter)
 
     # Add taxonomy footer
-    final_content += f"\n\n---\n*Entrada de la taxonomía {taxonomy.title()}*\n"
+    final_content += f"\n\n---\n*Entrada de la taxonomía {display_name(taxonomy)}*\n"
 
     with open(entry_file, "w", encoding="utf-8") as f:
         f.write(final_content)
