@@ -1,5 +1,5 @@
 # Core dependencies
-mcp>=0.1.0
+mcp>=1.9,<2
 requests>=2.32.3
 
 # Development dependencies (install with: pip install -e .[dev])

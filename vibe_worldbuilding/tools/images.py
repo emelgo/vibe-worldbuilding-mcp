@@ -19,9 +19,10 @@ from ..config import (
     MAX_DESCRIPTION_LINES,
 )
 from ..utils.content_parsing import (
-    extract_frontmatter,
     add_frontmatter_to_content,
+    extract_frontmatter,
 )
+from ..utils.path_helpers import resolve_user_path
 
 if FAL_AVAILABLE:
     import requests
@@ -51,7 +52,7 @@ async def generate_image_prompt_for_entry(
 
     try:
         # Read the markdown file
-        file_path = Path(filepath)
+        file_path = resolve_user_path(filepath)
         content = _read_markdown_file(file_path)
         
         # Check if we're saving a prompt
@@ -186,7 +187,7 @@ async def generate_image_from_markdown_file(
 
     try:
         # Read and analyze the markdown file
-        file_path = Path(filepath)
+        file_path = resolve_user_path(filepath)
         content = _read_markdown_file(file_path)
         
         # Get world-level visual style if available - this always takes priority

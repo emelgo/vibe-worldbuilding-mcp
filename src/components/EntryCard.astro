@@ -1,0 +1,21 @@
+---
+import type { Entry } from '../lib/world';
+import { urls } from '../lib/world';
+
+interface Props {
+  entry: Entry;
+  showImage?: boolean;
+}
+
+const { entry, showImage = true } = Astro.props;
+---
+
+<a class:list={['card', { stub: entry.isStub }]} href={urls.entry(entry.taxonomy, entry.slug)}>
+  {showImage && entry.image && <img src={entry.image} alt="" loading="lazy" />}
+  <div class="card-body">
+    <h3 class="card-title">
+      {entry.title} {entry.isStub && <span class="badge">esbozo</span>}
+    </h3>
+    {entry.description && <p class="card-text">{entry.description}</p>}
+  </div>
+</a>

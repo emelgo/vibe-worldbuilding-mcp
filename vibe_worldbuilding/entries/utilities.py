@@ -13,11 +13,12 @@ from ..config import (
     OVERVIEW_SECTION,
     TAXONOMY_OVERVIEW_SUFFIX,
 )
+from ..utils.path_helpers import display_name, entry_title, slugify
 
 
 def clean_name(name: str) -> str:
-    """Clean a name for use in file/folder names."""
-    return name.lower().replace(" ", "-").replace("_", "-")
+    """Clean a name for use in file/folder names (portable ASCII slug)."""
+    return slugify(name)
 
 
 def extract_taxonomy_context(world_path: Path, clean_taxonomy: str) -> str:
@@ -78,7 +79,7 @@ def get_existing_entries(world_path: Path) -> List[Dict[str, str]]:
         for taxonomy_dir in entries_path.iterdir():
             if taxonomy_dir.is_dir():
                 for entry_file in taxonomy_dir.glob(f"*{MARKDOWN_EXTENSION}"):
-                    entry_name = entry_file.stem.replace("-", " ").title()
+                    entry_name = entry_title(entry_file)
                     entries.append(
                         {
                             "name": entry_name,
@@ -109,7 +110,7 @@ def get_existing_entries_with_descriptions(world_path: Path) -> List[Dict[str, s
                         frontmatter, _ = extract_frontmatter(content)
                         description = frontmatter.get("description", "")
 
-                        entry_name = entry_file.stem.replace("-", " ").title()
+                        entry_name = entry_title(entry_file)
                         entries.append(
                             {
                                 "name": entry_name,
@@ -212,7 +213,7 @@ def create_basic_taxonomy(world_path: Path, taxonomy: str, clean_taxonomy: str) 
         / f"{clean_taxonomy}{TAXONOMY_OVERVIEW_SUFFIX}{MARKDOWN_EXTENSION}"
     )
     if not taxonomy_file.exists():
-        basic_overview = f"""# {taxonomy.title()}: visión general
+        basic_overview = f"""# {display_name(taxonomy)}: visión general
 
 ## {DESCRIPTION_SECTION}
 

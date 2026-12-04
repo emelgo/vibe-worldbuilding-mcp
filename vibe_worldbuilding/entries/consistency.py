@@ -12,6 +12,7 @@ from typing import Any, Dict, List
 import mcp.types as types
 
 from ..config import MARKDOWN_EXTENSION
+from ..utils.path_helpers import entry_title, resolve_user_path
 
 
 async def analyze_world_consistency(
@@ -48,7 +49,7 @@ async def analyze_world_consistency(
         ]
 
     try:
-        world_path = Path(world_directory)
+        world_path = resolve_user_path(world_directory)
         if not world_path.exists():
             return [
                 types.TextContent(
@@ -74,7 +75,7 @@ async def analyze_world_consistency(
                         {
                             "taxonomy": taxonomy_dir.name,
                             "file": entry_file,
-                            "name": entry_file.stem.replace("-", " ").title(),
+                            "name": entry_title(entry_file),
                         }
                     )
 

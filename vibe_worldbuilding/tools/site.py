@@ -1,18 +1,25 @@
 """Static site generation tools for the Vibe Worldbuilding MCP.
 
-This module handles building static websites from worldbuilding content using Astro.
-It manages the complex symlink operations needed to bridge world project structure
-with Astro's expected content layout.
+This module builds static websites from worldbuilding content using Astro.
+The Astro pages read the world straight from its folder, which is passed in the
+``VIBE_WORLD_DIR`` environment variable (build) or written to the
+``.vibe-world`` file in the project root (dev). No symbolic links are needed,
+so it works the same on Windows, macOS and Linux.
 """
 
+import os
 import shutil
+import stat
 import subprocess
 from pathlib import Path
-from typing import Any, List
+from typing import Any
 
 import mcp.types as types
 
 from ..config import BUILD_TIMEOUT_SECONDS, CONTENT_SYMLINK_DIRS, DEFAULT_SITE_DIR
+from ..utils.path_helpers import resolve_user_path
+
+WORLD_POINTER_FILE = ".vibe-world"
 
 
 async def build_static_site(
@@ -79,7 +86,9 @@ async def build_static_site(
         ]
     except Exception as e:
         return [
-            types.TextContent(type="text", text=f"Error al construir la web estática: {str(e)}")
+            types.TextContent(
+                type="text", text=f"Error al construir la web estática: {str(e)}"
+            )
         ]
 
 
@@ -90,41 +99,89 @@ def _validate_build_environment(world_directory: str) -> tuple[Path, Path]:
         world_directory: Path to the world directory
 
     Returns:
-        Tuple of (world_path, script_dir)
+        Tuple of (absolute world_path, script_dir)
 
     Raises:
         Exception: If validation fails
     """
-    # Validate world directory exists
-    world_path = Path(world_directory)
+    world_path = resolve_user_path(world_directory)
     if not world_path.exists():
         raise Exception(f"Error: la carpeta del mundo {world_directory} no existe")
+    world_path = world_path.resolve()
 
     # Check if it's a valid world directory (has overview folder)
-    overview_path = world_path / "overview"
-    if not overview_path.exists():
+    if not (world_path / "overview").exists():
         raise Exception(
             f"Error: {world_directory} no es una carpeta de mundo válida (no tiene carpeta overview)"
         )
 
-    # Get the directory where this script is located (should be the project root)
+    # The project root is where astro.config.mjs lives
     script_dir = Path(__file__).parent.parent.parent.absolute()
 
-    # Check if we're in the right directory (should have astro.config.mjs)
-    astro_config_path = script_dir / "astro.config.mjs"
-    if not astro_config_path.exists():
+    if not (script_dir / "astro.config.mjs").exists():
         raise Exception(
             f"Error: no se encuentra astro.config.mjs en {script_dir}. Asegúrate de que Astro está configurado en la carpeta del proyecto."
         )
 
-    # Check if node_modules exists
-    node_modules_path = script_dir / "node_modules"
-    if not node_modules_path.exists():
+    if not (script_dir / "node_modules").exists():
         raise Exception(
-            f"Error: no se encuentra node_modules en {script_dir}. Ejecuta antes 'npm install'."
+            f"Error: no se encuentra node_modules en {script_dir}. Abre un terminal en esa carpeta y ejecuta 'npm install'."
         )
 
     return world_path, script_dir
+
+
+def _find_npm() -> str:
+    """Locate npm. On Windows it is ``npm.cmd``, which subprocess cannot find by
+    the bare name ``npm``, so resolve the full path first."""
+    npm = shutil.which("npm") or shutil.which("npm.cmd")
+    if not npm:
+        raise FileNotFoundError("npm")
+    return npm
+
+
+def _is_link_or_junction(path: Path) -> bool:
+    """True for symbolic links and Windows directory junctions."""
+    if path.is_symlink():
+        return True
+    isjunction = getattr(os.path, "isjunction", None)  # Python 3.12+
+    if isjunction and isjunction(path):
+        return True
+    try:
+        attrs = getattr(os.lstat(path), "st_file_attributes", 0)
+    except OSError:
+        return False
+    reparse = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    return bool(attrs & reparse)
+
+
+def _remove_legacy_content_links(script_dir: Path) -> None:
+    """Remove the links that older versions created in ``src/content``.
+
+    Only links, junctions and plain files are removed (a Windows checkout turns
+    the old links into small text files). Real directories are never deleted,
+    so a junction is never followed into the world's own files.
+    """
+    content_dir = script_dir / "src" / "content"
+    for name in CONTENT_SYMLINK_DIRS:
+        path = content_dir / name
+        if not (path.exists() or path.is_symlink()):
+            continue
+        try:
+            if _is_link_or_junction(path):
+                try:
+                    path.unlink()
+                except (IsADirectoryError, PermissionError, OSError):
+                    os.rmdir(path)  # junctions and Windows directory links
+            elif path.is_file():
+                path.unlink()
+        except OSError:
+            pass
+
+
+def _write_world_pointer(script_dir: Path, world_path: Path) -> None:
+    """Remember the active world for ``npm run dev``."""
+    (script_dir / WORLD_POINTER_FILE).write_text(str(world_path), encoding="utf-8")
 
 
 async def _handle_build_action(
@@ -133,7 +190,7 @@ async def _handle_build_action(
     """Handle the build action for static site generation.
 
     Args:
-        world_path: Path to the world directory
+        world_path: Absolute path to the world directory
         script_dir: Path to the project root directory
         site_dir: Name of the site directory
 
@@ -141,74 +198,57 @@ async def _handle_build_action(
         List containing build result message
     """
     world_name = world_path.name
+    npm = _find_npm()
+    _remove_legacy_content_links(script_dir)
+    _write_world_pointer(script_dir, world_path)
 
-    # Clean up any world-specific images from public directory before build
-    # This prevents Astro from including stale world images in the dist output
-    public_images_dir = script_dir / "public" / "images"
-    if public_images_dir.exists():
-        # Remove any directories that look like world names (contain timestamp suffix)
-        for item in public_images_dir.iterdir():
-            if item.is_dir() and "-2025" in item.name:  # World dirs have timestamp
-                shutil.rmtree(item)
+    # Remove stale output from an earlier build
+    stale_dist = script_dir / "dist"
+    if stale_dist.exists():
+        shutil.rmtree(stale_dist, ignore_errors=True)
 
-    # Set up symlinks for build
-    temp_world_link = _setup_world_symlink(script_dir, world_path, world_name)
-    _setup_content_symlinks(script_dir, world_path)
-    # Don't copy images to public - they should stay in the world directory
+    env = dict(os.environ)
+    env["VIBE_WORLD_DIR"] = str(world_path)
 
-    try:
-        # Build the static site
-        result = subprocess.run(
-            ["npm", "run", "build"],
-            capture_output=True,
-            text=True,
-            timeout=BUILD_TIMEOUT_SECONDS,
-            cwd=script_dir,
+    result = subprocess.run(
+        [npm, "run", "build"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=BUILD_TIMEOUT_SECONDS,
+        cwd=script_dir,
+        env=env,
+    )
+
+    if result.returncode == 0:
+        return _handle_successful_build(script_dir, world_path, world_name, site_dir)
+
+    return [
+        types.TextContent(
+            type="text",
+            text=f"La construcción falló con el código de salida {result.returncode}\n\nErrores:\n{result.stderr}\n\nSalida:\n{result.stdout}",
         )
-
-        if result.returncode == 0:
-            # Handle successful build first
-            build_result = _handle_successful_build(
-                script_dir, world_path, world_name, site_dir
-            )
-            # Only clean up the temp world link, keep content symlinks
-            if temp_world_link.exists() or temp_world_link.is_symlink():
-                temp_world_link.unlink()
-            return build_result
-        else:
-            return [
-                types.TextContent(
-                    type="text",
-                    text=f"La construcción falló con el código de salida {result.returncode}\n\nErrores:\n{result.stderr}\n\nSalida:\n{result.stdout}",
-                )
-            ]
-    except Exception as e:
-        # Only clean up temp world link on exception
-        if temp_world_link.exists() or temp_world_link.is_symlink():
-            temp_world_link.unlink()
-        raise e
+    ]
 
 
 def _handle_dev_action(world_path: Path, script_dir: Path) -> list[types.TextContent]:
-    """Handle the dev action for development environment setup.
+    """Prepare ``npm run dev`` for a world.
 
     Args:
-        world_path: Path to the world directory
+        world_path: Absolute path to the world directory
         script_dir: Path to the project root directory
 
     Returns:
         List containing development setup instructions
     """
-    world_name = world_path.name
-
-    # Set up symlinks for development
-    _setup_world_symlink(script_dir, world_path, world_name)
-    _setup_content_symlinks(script_dir, world_path)
+    _remove_legacy_content_links(script_dir)
+    _write_world_pointer(script_dir, world_path)
 
     return [
         types.TextContent(
             type="text",
-            text=f"✅ ¡Entorno de desarrollo listo para {world_name}!\n\nPara arrancar el servidor de desarrollo:\n1. Abre un terminal en {script_dir}\n2. Ejecuta: npm run dev\n3. Abre http://localhost:4321\n\nNota: el mundo se ha enlazado temporalmente para el desarrollo. El enlace simbólico se eliminará cuando construyas la web.",
+            text=f"✅ ¡Entorno de desarrollo listo para {world_path.name}!\n\nPara arrancar el servidor de desarrollo:\n1. Abre un terminal en {script_dir}\n2. Ejecuta: npm run dev\n3. Abre http://localhost:4321\n\nEl mundo activo se guarda en el fichero {WORLD_POINTER_FILE}; vuelve a usar esta acción para cambiar de mundo.",
         )
     ]
 
@@ -235,65 +275,9 @@ def _handle_preview_action(world_path: Path, site_dir: str) -> list[types.TextCo
     return [
         types.TextContent(
             type="text",
-            text=f"Para previsualizar la web construida de {world_path.name}:\n\n1. Ve a: {site_path}\n2. Ejecuta: python -m http.server 8000\n3. Abre: http://localhost:8000\n\nO usa cualquier otro servidor de ficheros estáticos.",
+            text=f"Para previsualizar la web construida de {world_path.name}:\n\n1. Abre un terminal en: {site_path}\n2. Ejecuta: python -m http.server 8000 (en Windows también vale: py -m http.server 8000)\n3. Abre: http://localhost:8000\n\nAbrir index.html con doble clic no funciona bien porque los enlaces son absolutos; usa un servidor.",
         )
     ]
-
-
-def _setup_world_symlink(script_dir: Path, world_path: Path, world_name: str) -> Path:
-    """Set up a temporary symlink to the world directory.
-
-    Args:
-        script_dir: Path to the project root directory
-        world_path: Path to the world directory
-        world_name: Name of the world
-
-    Returns:
-        Path to the created symlink
-    """
-    temp_world_link = script_dir / world_name
-
-    # Remove existing symlink if it exists
-    if temp_world_link.exists() or temp_world_link.is_symlink():
-        if temp_world_link.is_symlink():
-            temp_world_link.unlink()
-        else:
-            shutil.rmtree(temp_world_link)
-
-    # Create symlink to the world directory
-    temp_world_link.symlink_to(world_path.absolute())
-
-    return temp_world_link
-
-
-def _setup_content_symlinks(script_dir: Path, world_path: Path) -> None:
-    """Set up symlinks for content directories that Astro expects.
-
-    Args:
-        script_dir: Path to the project root directory
-        world_path: Path to the world directory
-    """
-    content_dir = script_dir / "src" / "content"
-    content_dir.mkdir(parents=True, exist_ok=True)
-
-    # Create symlinks for the content directories
-    for link_name in CONTENT_SYMLINK_DIRS:
-        link_path = content_dir / link_name
-        source_path = world_path / link_name
-
-        # Remove existing symlink if it exists
-        if link_path.exists() or link_path.is_symlink():
-            if link_path.is_symlink():
-                link_path.unlink()
-            else:
-                shutil.rmtree(link_path)
-
-        # Create symlink if source exists
-        if source_path.exists():
-            link_path.symlink_to(source_path.absolute())
-
-
-# Removed _setup_public_images - images now stay in world directory
 
 
 def _handle_successful_build(
@@ -321,7 +305,7 @@ def _handle_successful_build(
     # Move the built site
     if source_dist.exists():
         shutil.move(str(source_dist), str(target_site))
-        
+
         # Copy the world's images directory to the site
         world_images_path = world_path / "images"
         if world_images_path.exists():
@@ -349,23 +333,6 @@ def _handle_successful_build(
                 text="La construcción terminó, pero no se encuentra la carpeta dist. Puede haber un problema en la configuración de la construcción.",
             )
         ]
-
-
-def _cleanup_build_artifacts(
-    script_dir: Path, world_name: str, temp_world_link: Path
-) -> None:
-    """Clean up only temporary files created during build, but keep symlinks.
-
-    Args:
-        script_dir: Path to the project root directory
-        world_name: Name of the world
-        temp_world_link: Path to the temporary world symlink
-    """
-    # Clean up the temporary world symlink only
-    if temp_world_link.exists() or temp_world_link.is_symlink():
-        temp_world_link.unlink()
-
-    # DO NOT clean up content symlinks - they should persist for the site to work!
 
 
 # Tool router for site operations

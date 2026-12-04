@@ -1,0 +1,102 @@
+---
+import type { World } from '../lib/world';
+import { urls } from '../lib/world';
+
+interface Props {
+  world: World;
+  currentTaxonomy?: string;
+  currentEntry?: string;
+}
+
+const { world, currentTaxonomy, currentEntry } = Astro.props;
+---
+
+<aside class="sidebar">
+  <details class="sidebar-toggle" open>
+    <summary><span aria-hidden="true">☰</span> Explora el mundo</summary>
+    <input class="sidebar-search" type="search" placeholder="Buscar entradas…" aria-label="Buscar entradas" data-sidebar-search />
+    {world.taxonomies.length === 0 && <p class="empty">Este mundo aún no tiene temas.</p>}
+    <nav aria-label="Temas y entradas">
+      {world.taxonomies.map((taxonomy) => (
+        <details class="tax" open={taxonomy.slug === currentTaxonomy || world.taxonomies.length <= 4} data-tax>
+          <summary>
+            <a href={urls.taxonomy(taxonomy.slug)} aria-current={taxonomy.slug === currentTaxonomy && !currentEntry ? 'page' : undefined}>
+              {taxonomy.title}
+            </a>
+            <span class="count">{taxonomy.entries.length}</span>
+          </summary>
+          <ul>
+            {taxonomy.entries.map((entry) => (
+              <li data-entry={entry.title.toLowerCase()}>
+                <a
+                  href={urls.entry(taxonomy.slug, entry.slug)}
+                  class:list={[{ stub: entry.isStub }]}
+                  aria-current={currentEntry === `${taxonomy.slug}/${entry.slug}` ? 'page' : undefined}
+                >
+                  {entry.title}
+                </a>
+              </li>
+            ))}
+            {taxonomy.entries.length === 0 && <li class="empty">Aún no hay entradas</li>}
+          </ul>
+        </details>
+      ))}
+    </nav>
+  </details>
+</aside>
+
+<script>
+  // Filtro del menú lateral: oculta las entradas que no contienen el texto buscado.
+  const input = document.querySelector<HTMLInputElement>('[data-sidebar-search]');
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  input?.addEventListener('input', () => {
+    const query = normalize(input.value.trim());
+    document.querySelectorAll<HTMLDetailsElement>('[data-tax]').forEach((tax) => {
+      let visible = 0;
+      tax.querySelectorAll<HTMLElement>('[data-entry]').forEach((item) => {
+        const match = !query || normalize(item.dataset.entry ?? '').includes(query);
+        item.hidden = !match;
+        if (match) visible++;
+      });
+      if (query) tax.open = visible > 0;
+      tax.hidden = Boolean(query) && visible === 0;
+    });
+  });
+  // En pantallas pequeñas el menú empieza plegado.
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.querySelector<HTMLDetailsElement>('.sidebar-toggle')?.removeAttribute('open');
+  }
+</script>
+
+<style>
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1.25rem 1rem;
+    position: sticky;
+    top: 3.5rem;
+    height: calc(100vh - 3.5rem);
+    overflow-y: auto;
+  }
+  .sidebar-toggle > summary {
+    font-weight: 600; cursor: pointer; margin-bottom: 0.75rem; list-style: none;
+  }
+  .sidebar-toggle > summary::-webkit-details-marker { display: none; }
+  .sidebar-search {
+    width: 100%; padding: 0.45rem 0.6rem; margin-bottom: 1rem;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit;
+  }
+  .tax { margin-bottom: 0.4rem; }
+  .tax > summary { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; cursor: pointer; padding: 0.3rem 0.4rem; border-radius: 6px; }
+  .tax > summary:hover { background: var(--surface-2); }
+  .tax > summary a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .count { font-size: 0.75rem; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 0 0.45rem; }
+  ul { list-style: none; margin: 0.2rem 0 0.6rem; padding-left: 0.6rem; border-left: 1px solid var(--border); }
+  li a { display: block; padding: 0.15rem 0.5rem; color: var(--muted); text-decoration: none; font-size: 0.92rem; border-radius: 4px; }
+  li a:hover { color: var(--accent); background: var(--surface-2); }
+  li a.stub { font-style: italic; color: var(--stub); }
+  a[aria-current='page'] { color: var(--accent) !important; background: var(--accent-soft); font-weight: 600; }
+  @media (max-width: 860px) {
+    .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { urls } from '../lib/world';
+---
+
+<Layout title="Página no encontrada">
+  <h1 class="page-title">Página no encontrada</h1>
+  <p>Esta página no existe en el mundo. Puede que la entrada se haya renombrado o borrado.</p>
+  <p><a href={urls.home}>Volver al inicio</a></p>
+</Layout>

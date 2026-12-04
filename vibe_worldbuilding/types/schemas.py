@@ -48,7 +48,7 @@ INSTANTIATE_WORLD_SCHEMA = types.Tool(
             },
             "base_directory": {
                 "type": "string",
-                "description": "Carpeta base donde crear la estructura del mundo (por defecto: la carpeta actual)",
+                "description": "Carpeta base donde crear el mundo. Por defecto, la variable de entorno VIBE_WORLDBUILDING_DIR o, si no existe, la carpeta actual. Una ruta relativa se toma desde esa carpeta.",
                 "default": ".",
             },
             "unique_suffix": {
@@ -70,7 +70,7 @@ CREATE_TAXONOMY_WITH_LLM_GUIDELINES_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "taxonomy_name": {
                 "type": "string",
@@ -99,7 +99,7 @@ CREATE_TAXONOMY_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "taxonomy_name": {
                 "type": "string",
@@ -129,7 +129,7 @@ CREATE_WORLD_ENTRY_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "taxonomy": {
                 "type": "string",
@@ -160,7 +160,7 @@ CREATE_STUB_ENTRIES_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "stub_entries": {
                 "type": "array",
@@ -206,7 +206,7 @@ GENERATE_ENTRY_DESCRIPTIONS_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             }
         },
         "required": ["world_directory"],
@@ -221,7 +221,7 @@ ADD_ENTRY_FRONTMATTER_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "entry_descriptions": {
                 "type": "array",
@@ -254,7 +254,7 @@ ANALYZE_WORLD_CONSISTENCY_SCHEMA = types.Tool(
         "properties": {
             "world_directory": {
                 "type": "string",
-                "description": "Ruta a la carpeta del mundo",
+                "description": "Ruta a la carpeta del mundo (mejor absoluta; si es relativa se busca también en VIBE_WORLDBUILDING_DIR)",
             },
             "entry_count": {
                 "type": "number",
