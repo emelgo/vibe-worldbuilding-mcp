@@ -63,7 +63,7 @@ class SimpleE2ETest:
             )
 
             result_text = world_result[0].text if world_result else ""
-            if "successfully" not in result_text.lower():
+            if "correctamente" not in result_text.lower():
                 self.log(f"World creation failed: {result_text}", "ERROR")
                 return False
 
@@ -91,7 +91,7 @@ class SimpleE2ETest:
             )
 
             entry_text = entry_result[0].text if entry_result else ""
-            if "successfully" not in entry_text.lower():
+            if "correctamente" not in entry_text.lower():
                 self.log(f"Entry creation failed: {entry_text}", "ERROR")
                 return False
 
@@ -105,7 +105,7 @@ class SimpleE2ETest:
             )
 
             site_text = site_result[0].text if site_result else ""
-            if "successfully" not in site_text.lower():
+            if "correctamente" not in site_text.lower():
                 self.log(f"Site building failed: {site_text}", "ERROR")
                 return False
 

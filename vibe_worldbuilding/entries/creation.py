@@ -51,7 +51,7 @@ async def create_world_entry(
         List containing success message with entry details and optional stub analysis
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     world_directory = arguments.get("world_directory", "")
     taxonomy = arguments.get("taxonomy", "")
@@ -62,7 +62,7 @@ async def create_world_entry(
         return [
             types.TextContent(
                 type="text",
-                text="Error: world_directory, taxonomy, and entry_name are required",
+                text="Error: world_directory, taxonomy y entry_name son obligatorios",
             )
         ]
 
@@ -72,7 +72,7 @@ async def create_world_entry(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
@@ -85,11 +85,11 @@ async def create_world_entry(
         
         if not taxonomy_overview_file.exists():
             existing_taxonomies = get_existing_taxonomies(world_path)
-            taxonomy_list = ", ".join(existing_taxonomies) if existing_taxonomies else "None"
+            taxonomy_list = ", ".join(existing_taxonomies) if existing_taxonomies else "ninguna"
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: Taxonomy '{taxonomy}' does not exist. Available taxonomies: {taxonomy_list}\n\nUse the create_taxonomy tool to create this taxonomy first.",
+                    text=f"Error: la taxonomía '{taxonomy}' no existe. Taxonomías disponibles: {taxonomy_list}\n\nUsa antes la herramienta create_taxonomy para crearla.",
                 )
             ]
         
@@ -142,7 +142,7 @@ async def create_world_entry(
             # Create response with context + creation result
             relative_path = str(entry_file.relative_to(world_path))
             context_info = (
-                f"\n\nTaxonomy context included: {taxonomy_context[:100]}..."
+                f"\n\nContexto de taxonomía incluido: {taxonomy_context[:100]}..."
                 if taxonomy_context
                 else "\n\nNo taxonomy overview found for reference."
             )
@@ -150,7 +150,7 @@ async def create_world_entry(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"# World Context Used for '{entry_name}'\n\n{world_context}\n\n---\n\n## Entry Created Successfully!\n\nSaved to: {relative_path}{context_info}\n\nThe entry includes:\n1. YAML frontmatter with description\n2. Your detailed content\n3. Taxonomy classification footer{image_info}{stub_analysis_info}\n\n**Note**: Review the content above - it should include crosslinks to existing entries based on the context provided.",
+                    text=f"# Contexto del mundo usado para '{entry_name}'\n\n{world_context}\n\n---\n\n## ¡Entrada creada correctamente!\n\nGuardada en: {relative_path}{context_info}\n\nLa entrada incluye:\n1. Frontmatter YAML con la descripción\n2. Tu contenido detallado\n3. Pie con la taxonomía a la que pertenece{image_info}{stub_analysis_info}\n\n**Nota**: revisa el contenido anterior; debería incluir enlaces a entradas existentes según el contexto proporcionado.",
                 )
             ]
         else:
@@ -158,13 +158,13 @@ async def create_world_entry(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"# World Context for Creating '{entry_name}' in {taxonomy}\n\n{world_context}\n\n---\n\n**Next Step**: Generate entry content that references existing entries using the linking format provided above, then call this tool again with your `entry_content`.",
+                    text=f"# Contexto del mundo para crear '{entry_name}' en {taxonomy}\n\n{world_context}\n\n---\n\n**Siguiente paso**: genera en español el contenido de la entrada, mencionando las entradas existentes por su nombre exacto, y vuelve a llamar a esta herramienta con tu `entry_content`.",
                 )
             ]
 
     except Exception as e:
         return [
-            types.TextContent(type="text", text=f"Error creating world entry: {str(e)}")
+            types.TextContent(type="text", text=f"Error al crear la entrada: {str(e)}")
         ]
 
 
@@ -209,7 +209,7 @@ def _create_entry_file(
     final_content = add_frontmatter_to_content(entry_content, frontmatter)
 
     # Add taxonomy footer
-    final_content += f"\n\n---\n*Entry in {taxonomy.title()} taxonomy*\n"
+    final_content += f"\n\n---\n*Entrada de la taxonomía {taxonomy.title()}*\n"
 
     with open(entry_file, "w", encoding="utf-8") as f:
         f.write(final_content)
@@ -243,7 +243,7 @@ async def _generate_optimized_entry_image(
         })
         
         if result and result[0].text.startswith("Successfully generated"):
-            return f"\n4. Generated optimized image: images/{clean_taxonomy}/{clean_entry}{IMAGE_EXTENSION}"
+            return f"\n4. Imagen optimizada generada: images/{clean_taxonomy}/{clean_entry}{IMAGE_EXTENSION}"
         
     except Exception:
         pass  # Silently continue if image generation fails

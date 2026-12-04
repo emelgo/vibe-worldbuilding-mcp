@@ -13,6 +13,7 @@ import mcp.types as types
 
 from ..config import (
     DEFAULT_UNIQUE_SUFFIX,
+    DESCRIPTION_SECTION,
     FAL_API_KEY,
     FAL_API_URL,
     FAL_AVAILABLE,
@@ -43,7 +44,7 @@ async def instantiate_world(
         List containing success message with project details
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     world_name = arguments.get("world_name", "")
     world_content = arguments.get("world_content", "")
@@ -55,7 +56,7 @@ async def instantiate_world(
         return [
             types.TextContent(
                 type="text",
-                text="Error: Both world_name and world_content are required",
+                text="Error: world_name y world_content son obligatorios",
             )
         ]
 
@@ -112,7 +113,7 @@ async def instantiate_world(
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error creating world structure: {str(e)}"
+                type="text", text=f"Error al crear la estructura del mundo: {str(e)}"
             )
         ]
 
@@ -210,8 +211,8 @@ def _create_initial_taxonomies(
         )
         if not overview_path.exists():
             overview_path.write_text(
-                f"# {name.title()} - Taxonomy Overview\n\n"
-                f"## Description\n{description or name}\n",
+                f"# {name.title()}: visión general de la taxonomía\n\n"
+                f"## {DESCRIPTION_SECTION}\n{description or name}\n",
                 encoding="utf-8",
             )
             created.append(str(overview_path.relative_to(base_path)))
@@ -235,36 +236,36 @@ def _create_world_readme(world_path: Path, world_name: str, taxonomies: list) ->
         taxonomy_names = [
             t.get("name", "") if isinstance(t, dict) else t for t in taxonomies
         ]
-        taxonomies_text = f"\n\n## Initial Taxonomies\n\n{chr(10).join(f'- **{name}**: Ready for development' for name in taxonomy_names)}\n"
+        taxonomies_text = f"\n\n## Taxonomías iniciales\n\n{chr(10).join(f'- **{name}**: lista para desarrollar' for name in taxonomy_names)}\n"
 
     readme_content = f"""# {world_name}
 
-This directory contains all the worldbuilding content for **{world_name}**.
+Esta carpeta contiene todo el contenido de worldbuilding de **{world_name}**.
 
-## Directory Structure
+## Estructura de carpetas
 
-- **overview/**: Core world documents and foundation
-- **taxonomies/**: Classification systems and category definitions  
-- **entries/**: Detailed entries for specific world elements
-- **images/**: Generated and reference images
-- **notes/**: Development notes and work-in-progress content{taxonomies_text}
+- **overview/**: documentos centrales y fundación del mundo
+- **taxonomies/**: sistemas de clasificación y definiciones de categorías
+- **entries/**: entradas detalladas de elementos concretos del mundo
+- **images/**: imágenes generadas y de referencia
+- **notes/**: notas de desarrollo y contenido en curso{taxonomies_text}
 
-## Getting Started
+## Primeros pasos
 
-1. Review your world overview in `overview/world-overview.md`
-2. Use the `create_taxonomy_folders` tool to add new taxonomies as needed
-3. Define your taxonomies and create detailed entries
-4. Generate images to visualize key concepts
+1. Revisa la visión general del mundo en `overview/world-overview.md`
+2. Usa la herramienta `create_taxonomy` para añadir nuevas taxonomías cuando las necesites
+3. Define tus taxonomías y crea entradas detalladas
+4. Genera imágenes para visualizar los conceptos clave
 
-## Taxonomy Development
+## Desarrollo de taxonomías
 
-As you develop your world, you'll identify key categories that need systematic development. Use the worldbuilding MCP to:
-- Create folders for new taxonomies as they emerge
-- Maintain consistency across related elements
-- Build comprehensive classification systems
+A medida que desarrolles tu mundo, irás identificando categorías clave que necesitan un desarrollo sistemático. Usa el MCP de worldbuilding para:
+- Crear nuevas taxonomías a medida que surjan
+- Mantener la coherencia entre elementos relacionados
+- Construir sistemas de clasificación completos
 
 ---
-*World structure created by Vibe Worldbuilding MCP*
+*Estructura del mundo creada con Vibe Worldbuilding MCP*
 """
 
     readme_file = world_path / f"README{MARKDOWN_EXTENSION}"
@@ -359,12 +360,12 @@ async def _generate_overview_images(
             )
             if success:
                 image_generation_info += (
-                    f"\n- Generated {config['name']} image: {config['filename']}"
+                    f"\n- Imagen {config['name']} generada: {config['filename']}"
                 )
 
     except Exception as e:
         image_generation_info = (
-            f"\n\nNote: Image generation attempted but failed: {str(e)}"
+            f"\n\nNota: se intentó generar la imagen, pero falló: {str(e)}"
         )
 
     return image_generation_info
@@ -498,10 +499,10 @@ async def _generate_world_visual_style(
         with open(style_request_file, "w", encoding="utf-8") as f:
             f.write(style_prompt)
         
-        return f"\n- Created visual style generation request: metadata/visual_style_request.md\n  → Use the LLM to generate a visual style, then continue with world development"
+        return f"\n- Creada la solicitud de estilo visual: metadata/visual_style_request.md\n  → Usa el LLM para generar un estilo visual y después continúa desarrollando el mundo"
         
     except Exception as e:
-        return f"\n\nNote: Visual style generation failed: {str(e)}"
+        return f"\n\nNota: falló la generación del estilo visual: {str(e)}"
 
 
 def _extract_style_elements(world_name: str, world_content: str) -> dict:
@@ -528,18 +529,22 @@ def _extract_style_elements(world_name: str, world_content: str) -> dict:
             # Look for mood and atmosphere words
             mood_words = [w for w in words if any(mood in w for mood in 
                          ['dark', 'bright', 'ethereal', 'mystical', 'ancient', 'modern', 
-                          'vibrant', 'muted', 'dramatic', 'serene', 'chaotic', 'peaceful'])]
+                          'vibrant', 'muted', 'dramatic', 'serene', 'chaotic', 'peaceful',
+                          'oscur', 'brillant', 'etére', 'místic', 'antigu', 'modern',
+                          'vibrant', 'apagad', 'dramátic', 'seren', 'caótic', 'pacífic'])]
             mood_indicators.extend(mood_words)
             
             # Look for setting elements
             setting_words = [w for w in words if any(setting in w for setting in 
                             ['castle', 'city', 'forest', 'desert', 'mountain', 'ocean', 
-                             'magical', 'technological', 'medieval', 'futuristic', 'urban', 'rural'])]
+                             'magical', 'technological', 'medieval', 'futuristic', 'urban', 'rural',
+                             'castillo', 'ciudad', 'bosque', 'desierto', 'montaña', 'océano',
+                             'mágic', 'tecnológic', 'futurist', 'urban'])]
             setting_elements.extend(setting_words)
             
             # General descriptive words (adjectives)
             desc_words = [w for w in words if len(w) > 4 and 
-                         any(w.endswith(suffix) for suffix in ['ing', 'ous', 'ful', 'ive', 'tic'])]
+                         any(w.endswith(suffix) for suffix in ['ing', 'ous', 'ful', 'ive', 'tic', 'oso', 'osa', 'ante', 'ente', 'ico', 'ica'])]
             descriptive_words.extend(desc_words[:3])  # Limit to prevent overwhelming
     
     return {
@@ -559,41 +564,43 @@ def _create_style_generation_prompt(world_name: str, style_elements: dict) -> st
     Returns:
         Prompt for visual style generation
     """
-    mood_text = ", ".join(style_elements['mood']) if style_elements['mood'] else "balanced"
-    setting_text = ", ".join(style_elements['setting']) if style_elements['setting'] else "varied"
-    desc_text = ", ".join(style_elements['descriptive']) if style_elements['descriptive'] else "detailed"
+    mood_text = ", ".join(style_elements['mood']) if style_elements['mood'] else "equilibrado"
+    setting_text = ", ".join(style_elements['setting']) if style_elements['setting'] else "variado"
+    desc_text = ", ".join(style_elements['descriptive']) if style_elements['descriptive'] else "detallado"
     
-    return f"""# Visual Style Generation Request for {world_name}
+    return f"""# Solicitud de estilo visual para {world_name}
 
-## Extracted Themes
-- **Mood Elements**: {mood_text}
-- **Setting Elements**: {setting_text}  
-- **Descriptive Elements**: {desc_text}
+## Temas extraídos
+- **Ambiente**: {mood_text}
+- **Ambientación**: {setting_text}
+- **Rasgos descriptivos**: {desc_text}
 
-## Task
-Please generate a consistent visual style description for all images in this world. This style should be 2-3 sentences that can be prepended to any image prompt to ensure visual consistency.
+## Tarea
+Genera una descripción de estilo visual coherente para todas las imágenes de este mundo. Debe tener 2 o 3 frases que puedan anteponerse a cualquier prompt de imagen para mantener la coherencia visual.
 
-## Requirements
-1. **Artistic Style**: Specify a consistent artistic approach (e.g., "oil painting style", "digital concept art", "watercolor illustrations")
-2. **Color Palette**: Define the dominant colors and tones
-3. **Lighting & Atmosphere**: Specify consistent lighting mood
-4. **Level of Detail**: Define the complexity level (minimalist, detailed, ornate, etc.)
-5. **Composition Style**: Note any consistent framing or perspective preferences
+**Escribe el estilo en inglés**: se envía tal cual al generador de imágenes, que entiende mejor el inglés.
 
-## Examples of Good Visual Styles
+## Requisitos
+1. **Estilo artístico**: un enfoque artístico coherente (p. ej., "oil painting style", "digital concept art", "watercolor illustrations")
+2. **Paleta de color**: los colores y tonos dominantes
+3. **Iluminación y atmósfera**: un ambiente de iluminación coherente
+4. **Nivel de detalle**: el grado de complejidad (minimalista, detallado, recargado, etc.)
+5. **Composición**: preferencias constantes de encuadre o perspectiva
+
+## Ejemplos de buenos estilos visuales
 - "Detailed fantasy oil painting style with rich earth tones and golden accents. Dramatic chiaroscuro lighting with deep shadows and warm highlights."
 - "Clean vector art style with a limited palette of blues and whites. Soft, diffused lighting and minimalist composition with plenty of negative space."
 - "Gritty photorealistic digital art with desaturated colors and industrial textures. Moody atmospheric lighting with volumetric fog effects."
 
-## Output Format
-Respond with ONLY the visual style description (2-3 sentences), nothing else. 
+## Formato de respuesta
+Responde SOLO con la descripción del estilo visual (2 o 3 frases), nada más.
 
-After you provide the style, I will save it to `metadata/visual_style.txt` where it will be automatically used for all image generation in this world.
+Cuando tengas el estilo, se guardará en `metadata/visual_style.txt` y se usará automáticamente en todas las imágenes de este mundo.
 
-**World Name**: {world_name}
-**Context**: Based on the themes and mood identified above, create a visual style that captures the essence of this world.
+**Nombre del mundo**: {world_name}
+**Contexto**: a partir de los temas y el ambiente identificados arriba, crea un estilo visual que capture la esencia de este mundo.
 
-**Next Step**: After generating the style description, save it using Claude Code's Write tool to `{world_name}/metadata/visual_style.txt`
+**Siguiente paso**: después de generar la descripción del estilo, guárdala con la herramienta Write de Claude Code en `{world_name}/metadata/visual_style.txt`
 """
 
 
@@ -651,18 +658,18 @@ async def _generate_world_favicon(
                     with open(favicon_path, "wb") as f:
                         f.write(image_response.content)
 
-                    return "\n- Generated custom favicon: favicon.png"
+                    return "\n- Favicon personalizado generado: favicon.png"
                 else:
-                    return f"\n\nNote: Favicon image download failed: HTTP {image_response.status_code}"
+                    return f"\n\nNota: falló la descarga del favicon: HTTP {image_response.status_code}"
             else:
-                return f"\n\nNote: Favicon generation failed: No images in API response"
+                return f"\n\nNota: falló la generación del favicon: la API no devolvió imágenes"
         else:
-            return f"\n\nNote: Favicon generation failed: API returned HTTP {response.status_code} - {response.text[:200]}"
+            return f"\n\nNota: falló la generación del favicon: la API devolvió HTTP {response.status_code} - {response.text[:200]}"
 
     except Exception as e:
-        return f"\n\nNote: Favicon generation attempted but failed: {str(e)}"
+        return f"\n\nNota: se intentó generar el favicon, pero falló: {str(e)}"
 
-    return "\n\nNote: Favicon generation failed: Unknown error"
+    return "\n\nNota: falló la generación del favicon: error desconocido"
 
 
 def _create_favicon_prompt(world_name: str, world_content: str) -> str:
@@ -755,20 +762,20 @@ def _create_success_response(
         taxonomy_names = [
             t.get("name", "") if isinstance(t, dict) else t for t in taxonomies
         ]
-        taxonomy_info = f"\n\nInitial taxonomies created: {', '.join(taxonomy_names)}"
+        taxonomy_info = f"\n\nTaxonomías iniciales creadas: {', '.join(taxonomy_names)}"
     else:
-        taxonomy_info = "\n\nNo initial taxonomies created. Use 'create_taxonomy_folders' to add them as needed."
+        taxonomy_info = "\n\nNo se han creado taxonomías iniciales. Usa 'create_taxonomy' para añadirlas cuando las necesites."
 
     message = (
-        f"Successfully instantiated '{world_name}' world project!\n\n"
-        f"Project folder: {folder_name}\n"
-        f"Full path: {world_path}\n\n"
-        f"Created structure:\n{folder_list}{taxonomy_info}{image_info}\n\n"
-        f"Next steps:\n"
-        f"1. Review your world overview\n"
-        f"2. Create additional taxonomy folders as needed\n"
-        f"3. Begin creating detailed entries\n"
-        f"4. Generate images for key concepts"
+        f"¡Proyecto de mundo '{world_name}' creado correctamente!\n\n"
+        f"Carpeta del proyecto: {folder_name}\n"
+        f"Ruta completa: {world_path}\n\n"
+        f"Estructura creada:\n{folder_list}{taxonomy_info}{image_info}\n\n"
+        f"Siguientes pasos:\n"
+        f"1. Revisa la visión general del mundo\n"
+        f"2. Crea más taxonomías si las necesitas\n"
+        f"3. Empieza a crear entradas detalladas\n"
+        f"4. Genera imágenes de los conceptos clave"
     )
 
     return [types.TextContent(type="text", text=message)]

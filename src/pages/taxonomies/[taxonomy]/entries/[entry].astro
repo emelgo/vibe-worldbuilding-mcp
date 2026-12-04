@@ -53,7 +53,7 @@ try {
       for (const file of files) {
         if (file.endsWith('.md')) {
           const entrySlug = file.replace('.md', '');
-          let entryTitle = entrySlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+          let entryTitle = entrySlug.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase());
           
           try {
             const entryContent = await readFile(join(taxonomyEntriesPath, file), 'utf-8');
@@ -83,7 +83,7 @@ try {
 
 // Read entry content
 let entryContent = '';
-let entryTitle = entry?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Unknown Entry';
+let entryTitle = entry?.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase()) || 'Entrada desconocida';
 let taxonomyContext = '';
 let articleType = 'full';
 
@@ -158,7 +158,7 @@ try {
     }
   }
 } catch {
-  entryContent = `<h1>${entryTitle}</h1><p>Entry content not found.</p>`;
+  entryContent = `<h1>${entryTitle}</h1><p>No se encuentra el contenido de la entrada.</p>`;
 }
 
 // Check for entry image - images are copied to site during build
@@ -176,7 +176,7 @@ try {
   for (const file of files) {
     if (file.endsWith('.md') && file.replace('.md', '') !== entry) {
       const entrySlug = file.replace('.md', '');
-      let entryTitle = entrySlug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+      let entryTitle = entrySlug.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase());
       let isStub = false;
       
       try {
@@ -223,7 +223,7 @@ try {
 }
 
 // Get world title from overview
-let worldTitle = 'World';
+let worldTitle = 'Mundo';
 try {
   const overviewPath = join(process.cwd(), 'src/content/overview', 'world-overview.md');
   const worldOverview = await readFile(overviewPath, 'utf-8');
@@ -234,59 +234,59 @@ try {
 } catch {
   // Use default
 }
-const taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Unknown Taxonomy';
+const taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase()) || 'Taxonomía desconocida';
 ---
 
-<Layout title={`${entryTitle} - ${taxonomyTitle} - ${worldTitle}`} description={`${entryTitle} entry in ${taxonomyTitle}`}>
+<Layout title={`${entryTitle} - ${taxonomyTitle} - ${worldTitle}`} description={`Entrada ${entryTitle} de ${taxonomyTitle}`}>
   <div style="padding: 2rem; padding-bottom: 0;">
     <div class="world-header">
       <nav style="margin-bottom: 1rem;">
-        <a href="/" style="color: #666; text-decoration: none;">Home</a>
+        <a href="/" style="color: #666; text-decoration: none;">Inicio</a>
         <span style="color: #ccc; margin: 0 0.5rem;">›</span>
         <a href={`/taxonomies/${taxonomy}`} style="color: #666; text-decoration: none;">{taxonomyTitle}</a>
         <span style="color: #ccc; margin: 0 0.5rem;">›</span>
         <span style="color: #333;">
           {entryTitle}
-          {articleType === 'stub' && <span style="color: #888; font-size: 0.9em;"> (stub)</span>}
+          {articleType === 'stub' && <span style="color: #888; font-size: 0.9em;"> (esbozo)</span>}
         </span>
       </nav>
       <h1>
         {entryTitle}
-        {articleType === 'stub' && <span style="color: #888; font-size: 0.7em; font-weight: normal; margin-left: 0.5rem;">(stub)</span>}
+        {articleType === 'stub' && <span style="color: #888; font-size: 0.7em; font-weight: normal; margin-left: 0.5rem;">(esbozo)</span>}
       </h1>
       <p style="color: #666;">
         {taxonomyTitle} in {worldTitle}
       </p>
       {articleType === 'stub' && (
         <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 4px; padding: 0.75rem; margin: 1rem 0; color: #856404;">
-          <strong>📝 Stub Entry:</strong> This is a placeholder entry that needs further development and detail.
+          <strong>📝 Entrada esbozo:</strong> es una entrada provisional que necesita más desarrollo y detalle.
         </div>
       )}
     </div>
 
     {taxonomyContext && (
       <div class="taxonomy-context">
-        <strong>Topic Context:</strong> {taxonomyContext}
+        <strong>Contexto del tema:</strong> {taxonomyContext}
       </div>
     )}
   </div>
 
   <div style="display: grid; gap: 2rem; grid-template-columns: 300px 1fr; margin-top: 2rem;">
     <aside style="background: #f8f9fa; padding: 1.5rem; border-right: 1px solid #e0e0e0; height: 100vh; position: sticky; top: 0; overflow-y: auto;">
-      <h3 style="margin-top: 0;">Navigation</h3>
+      <h3 style="margin-top: 0;">Navegación</h3>
       
       <div style="margin-bottom: 2rem;">
         <a 
           href={`/taxonomies/${taxonomy}`}
           style="color: #007acc; text-decoration: none; font-weight: 500;"
         >
-          ← Back to {taxonomyTitle}
+          ← Volver a {taxonomyTitle}
         </a>
       </div>
 
       {otherEntries.length > 0 && (
         <div>
-          <h4>Other {taxonomyTitle} Entries</h4>
+          <h4>Otras entradas de {taxonomyTitle}</h4>
           <ul style="list-style: none; padding: 0; max-height: 300px; overflow-y: auto;">
             {otherEntries.map(otherEntry => (
               <li style="margin: 0.5rem 0;">
@@ -294,7 +294,7 @@ const taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpp
                   href={`/taxonomies/${taxonomy}/entries/${otherEntry.slug}`}
                   style="color: #007acc; text-decoration: none; font-size: 0.9em;"
                 >
-                  {otherEntry.title}{otherEntry.isStub && ' (stub)'}
+                  {otherEntry.title}{otherEntry.isStub && ' (esbozo)'}
                 </a>
               </li>
             ))}
@@ -308,7 +308,7 @@ const taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpp
         <div style="margin-bottom: 2rem; overflow: hidden; border-radius: 8px; max-width: 600px;">
           <img 
             src={entryImagePath} 
-            alt={`${entryTitle} illustration`}
+            alt={`Ilustración de ${entryTitle}`}
             style="width: 100%; height: auto;"
             onError="this.style.display='none'"
           />
@@ -319,9 +319,9 @@ const taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpp
       
       <div class="entry-meta">
         <p>
-          <strong>Entry Type:</strong> {taxonomyTitle} • 
-          <strong>Article Type:</strong> {articleType === 'stub' ? 'Stub Entry' : 'Full Entry'} • 
-          <strong>World:</strong> {worldTitle}
+          <strong>Tipo de entrada:</strong> {taxonomyTitle} • 
+          <strong>Tipo de artículo:</strong> {articleType === 'stub' ? 'Esbozo' : 'Entrada completa'} • 
+          <strong>Mundo:</strong> {worldTitle}
         </p>
       </div>
     </article>

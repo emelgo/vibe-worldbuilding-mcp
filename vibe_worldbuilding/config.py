@@ -48,6 +48,10 @@ CONTENT_SYMLINK_DIRS = ["overview", "taxonomies", "entries"]
 # Taxonomy naming patterns
 TAXONOMY_OVERVIEW_SUFFIX = "-overview"
 
+# Markdown section headings written to and parsed from generated files
+DESCRIPTION_SECTION = "Descripción"
+OVERVIEW_SECTION = "Visión general"
+
 # Build timeouts and limits
 BUILD_TIMEOUT_SECONDS = 300  # 5 minutes
 MAX_DESCRIPTION_LINES = 3  # Optimized for detailed image prompts

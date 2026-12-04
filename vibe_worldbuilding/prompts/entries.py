@@ -10,48 +10,48 @@ import mcp.types as types
 def get_world_entry_prompt() -> types.GetPromptResult:
     """Get the prompt for creating detailed world entries."""
     return types.GetPromptResult(
-        description="Create detailed world entries",
+        description="Crear entradas detalladas del mundo",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Creating Detailed World Entries
+                    text="""# Crear entradas detalladas del mundo
 
-Let's dive deep into a specific element of your world and create a comprehensive entry that brings it to life.
+Vamos a profundizar en un elemento concreto de tu mundo y a crear una entrada completa que le dé vida.
 
-## Types of Entries
+## Tipos de entradas
 
-**Places**
-- Cities, regions, landmarks, or buildings
-- Include geography, culture, history, and notable features
+**Lugares**
+- Ciudades, regiones, hitos o edificios
+- Incluye geografía, cultura, historia y rasgos destacados
 
-**Characters/Beings**
-- Important individuals, species, or groups
-- Cover appearance, personality, abilities, and relationships
+**Personajes y seres**
+- Individuos, especies o grupos importantes
+- Cubre aspecto, personalidad, capacidades y relaciones
 
-**Objects/Artifacts**
-- Magical items, technologies, or significant objects
-- Detail function, history, appearance, and impact
+**Objetos y artefactos**
+- Objetos mágicos, tecnologías u objetos significativos
+- Detalla función, historia, aspecto e impacto
 
-**Events/Phenomena**
-- Historical events, natural phenomena, or ongoing situations
-- Explain causes, effects, timeline, and significance
+**Acontecimientos y fenómenos**
+- Hechos históricos, fenómenos naturales o situaciones en curso
+- Explica causas, efectos, cronología e importancia
 
-**Systems/Concepts**
-- Magic systems, governments, religions, or philosophies
-- Break down mechanics, beliefs, structures, and implications
+**Sistemas y conceptos**
+- Sistemas de magia, gobiernos, religiones o filosofías
+- Desglosa mecánicas, creencias, estructuras e implicaciones
 
-## Entry Structure
+## Estructura de una entrada
 
-Each entry should include:
-1. **Overview** - Quick summary and significance
-2. **Description** - Detailed explanation of key aspects
-3. **History/Context** - Background and development
-4. **Relationships** - Connections to other world elements
-5. **Impact** - Effects on the broader world
+Cada entrada debería incluir:
+1. **Visión general**: resumen rápido e importancia
+2. **Descripción**: explicación detallada de los aspectos clave
+3. **Historia y contexto**: antecedentes y evolución
+4. **Relaciones**: conexiones con otros elementos del mundo
+5. **Impacto**: efectos en el resto del mundo
 
-What specific element of your world would you like to develop into a detailed entry?""",
+¿Qué elemento concreto de tu mundo te gustaría convertir en una entrada detallada?""",
                 ),
             )
         ],

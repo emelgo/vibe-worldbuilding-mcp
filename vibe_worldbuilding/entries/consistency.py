@@ -33,14 +33,18 @@ async def analyze_world_consistency(
         and instructions for consistency analysis
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [
+            types.TextContent(
+                type="text", text="Error: no se han proporcionado argumentos"
+            )
+        ]
 
     world_directory = arguments.get("world_directory", "")
     entry_count = arguments.get("entry_count", 15)
 
     if not world_directory:
         return [
-            types.TextContent(type="text", text="Error: world_directory is required")
+            types.TextContent(type="text", text="Error: world_directory es obligatorio")
         ]
 
     try:
@@ -49,13 +53,17 @@ async def analyze_world_consistency(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
         entries_path = world_path / "entries"
         if not entries_path.exists():
-            return [types.TextContent(type="text", text="No entries directory found")]
+            return [
+                types.TextContent(
+                    type="text", text="No se encuentra la carpeta de entradas"
+                )
+            ]
 
         # Collect all available entries
         all_entries = []
@@ -71,7 +79,7 @@ async def analyze_world_consistency(
                     )
 
         if not all_entries:
-            return [types.TextContent(type="text", text="No entries found to analyze")]
+            return [types.TextContent(type="text", text="No hay entradas que analizar")]
 
         # Select random entries for analysis
         selected_entries = random.sample(
@@ -98,7 +106,8 @@ async def analyze_world_consistency(
         if not entries_content:
             return [
                 types.TextContent(
-                    type="text", text="Error: Could not load any entry content"
+                    type="text",
+                    text="Error: no se ha podido cargar el contenido de ninguna entrada",
                 )
             ]
 
@@ -110,25 +119,25 @@ async def analyze_world_consistency(
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error analyzing world consistency: {str(e)}"
+                type="text", text=f"Error al analizar la coherencia del mundo: {str(e)}"
             )
         ]
 
 
 def _create_consistency_analysis_prompt(entries: List[Dict]) -> str:
     """Create a comprehensive prompt for LLM consistency analysis."""
-    prompt = f"""# World Consistency Analysis
+    prompt = f"""# Análisis de coherencia del mundo
 
-## Task
-Analyze the following {len(entries)} world entries for consistency issues and opportunities to improve connections between entries.
+## Tarea
+Analiza las siguientes {len(entries)} entradas del mundo en busca de problemas de coherencia y de oportunidades para mejorar las conexiones entre ellas.
 
-## Entries to Analyze
+## Entradas que analizar
 
 """
 
     for entry in entries:
         prompt += f"""### {entry['name']} ({entry['taxonomy']})
-**File**: {entry['path']}
+**Fichero**: {entry['path']}
 
 {entry['content']}
 
@@ -136,33 +145,33 @@ Analyze the following {len(entries)} world entries for consistency issues and op
 
 """
 
-    prompt += """## Analysis Instructions
+    prompt += """## Instrucciones de análisis
 
-Please analyze these entries and identify:
+Analiza estas entradas e identifica:
 
-1. **Inconsistencies**
-   - Names mentioned differently across entries
-   - Contradictory facts or descriptions
-   - Timeline conflicts
+1. **Incoherencias**
+   - Nombres escritos de forma distinta en distintas entradas
+   - Hechos o descripciones contradictorios
+   - Conflictos de cronología
 
-2. **Missing Connections**
-   - Characters/places/things mentioned but not linked
-   - Obvious relationships that aren't stated
-   - Events that should connect multiple entries
+2. **Conexiones que faltan**
+   - Personajes, lugares o cosas mencionados pero no enlazados
+   - Relaciones evidentes que no se explicitan
+   - Acontecimientos que deberían conectar varias entradas
 
-3. **Enhancement Opportunities**
-   - Places to add cross-references
-   - Details that would strengthen the world
-   - Consistency improvements
+3. **Oportunidades de mejora**
+   - Sitios donde añadir referencias cruzadas
+   - Detalles que reforzarían el mundo
+   - Mejoras de coherencia
 
-## Output Format
+## Formato de salida
 
-For each issue or opportunity found, please provide:
-- **File to edit**: Full path to the file
-- **Current text**: The exact text that needs changing
-- **New text**: What to replace it with
-- **Reason**: Brief explanation of why this improves consistency
+Para cada problema u oportunidad, indica:
+- **Fichero que editar**: ruta completa del fichero
+- **Texto actual**: el texto exacto que hay que cambiar
+- **Texto nuevo**: por qué sustituirlo
+- **Motivo**: breve explicación de por qué mejora la coherencia
 
-Please use the Edit or MultiEdit tools to apply these changes."""
+Escribe los cambios en español y aplícalos con las herramientas Edit o MultiEdit."""
 
     return prompt

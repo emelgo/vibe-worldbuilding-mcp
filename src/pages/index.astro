@@ -4,7 +4,7 @@ import { readdir, readFile } from 'fs/promises';
 import { join, basename } from 'path';
 
 // Since we're building for a specific world, we'll get the world info from the symlinked content
-let worldTitle = 'World';
+let worldTitle = 'Mundo';
 let worldOverview = '';
 let taxonomies: { name: string; description: string; entries: Array<{name: string, isStub: boolean}> }[] = [];
 let headerImagePath = '';
@@ -46,7 +46,7 @@ try {
     
     // Extract description from taxonomy file
     let description = '';
-    const descMatch = content.match(/## Description\n([^#]+)/m);
+    const descMatch = content.match(/## Descripción\n([^#]+)/m);
     if (descMatch) {
       description = descMatch[1].trim();
     }
@@ -93,7 +93,7 @@ try {
         return a.isStub ? 1 : -1;
       });
     } catch {
-      // No entries yet
+      // Aún no hay entradas
     }
     
     taxonomies.push({ name: taxonomyName, description, entries });
@@ -112,12 +112,12 @@ try {
 }
 ---
 
-<Layout title={`${worldTitle} - Vibe Worldbuilder`} description="Explore this fictional world">
+<Layout title={`${worldTitle} - Vibe Worldbuilder`} description="Explora este mundo de ficción">
   {headerImagePath && (
     <div style="width: 100%; height: 400px; overflow: hidden; margin-bottom: 2rem;">
       <img 
         src={headerImagePath} 
-        alt={`${worldTitle} landscape`}
+        alt={`Paisaje de ${worldTitle}`}
         style="width: 100%; height: 100%; object-fit: cover; object-position: center;"
       />
     </div>
@@ -131,14 +131,14 @@ try {
 
   <div style="display: grid; gap: 2rem; grid-template-columns: 300px 1fr;">
     <aside style="background: #f8f9fa; padding: 1.5rem; border-right: 1px solid #e0e0e0; height: 100vh; position: sticky; top: 0; overflow-y: auto;">
-      <h3 style="margin-top: 0;">Navigate This World</h3>
+      <h3 style="margin-top: 0;">Explora este mundo</h3>
       
       <div style="margin-bottom: 2rem;">
-        <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Navigation</h4>
+        <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Navegación</h4>
         <div style="margin-bottom: 0.5rem;">
           <div style="padding: 0.5rem; background: #e3f2fd; border-radius: 4px; border-left: 3px solid #2196f3;">
             <span style="font-size: 0.9em; color: #1976d2; font-weight: 500;">
-              Overview (You are here)
+              Visión general (estás aquí)
             </span>
           </div>
         </div>
@@ -147,7 +147,7 @@ try {
              onmouseover="this.style.backgroundColor='#e9ecef'; this.style.borderColor='#adb5bd';"
              onmouseout="this.style.backgroundColor='#f8f9fa'; this.style.borderColor='#e0e0e0';">
             <span style="font-size: 0.9em; font-weight: 500;">
-              🖼️ Gallery
+              🖼️ Galería
             </span>
           </a>
         </div>
@@ -155,14 +155,14 @@ try {
 
       {taxonomies.length > 0 && (
         <div style="margin-bottom: 2rem;">
-          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Topics</h4>
+          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Temas</h4>
           {taxonomies.map(taxonomy => (
             <div style="margin-bottom: 1rem; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden;">
               <div style="background: #fafafa; padding: 0.75rem; border-bottom: 1px solid #e0e0e0;">
                 <a 
                   href={`/taxonomies/${taxonomy.name}`}
                   style="color: #1976d2; text-decoration: none; font-weight: 500; display: block;">
-                  {taxonomy.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  {taxonomy.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                 </a>
               </div>
               {taxonomy.entries.length > 0 && (
@@ -182,14 +182,14 @@ try {
                         "this.style.backgroundColor='transparent'; this.style.color='#cc7a00';" :
                         "this.style.backgroundColor='transparent'; this.style.color='#666';"
                       }>
-                      {entry.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}{entry.isStub ? ' (stub)' : ''}
+                      {entry.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}{entry.isStub ? ' (esbozo)' : ''}
                     </a>
                   ))}
                 </div>
               )}
               {taxonomy.entries.length === 0 && (
                 <div style="padding: 0.5rem; color: #999; font-size: 0.85em; font-style: italic;">
-                  No entries yet
+                  Aún no hay entradas
                 </div>
               )}
             </div>
@@ -200,7 +200,7 @@ try {
 
     <div style="padding: 2rem;">
       <section style="margin-bottom: 3rem;">
-        <h2>World Overview</h2>
+        <h2>Visión general del mundo</h2>
         <article style="background: #fafafa; padding: 2rem; border-radius: 8px; border: 1px solid #e0e0e0;">
           <div set:html={worldOverview} />
           
@@ -210,11 +210,11 @@ try {
                 <div style="overflow: hidden; border-radius: 8px;">
                   <img 
                     src={atmosphereImagePath} 
-                    alt={`${worldTitle} atmosphere`}
+                    alt={`Atmósfera de ${worldTitle}`}
                     style="width: 100%; height: 300px; object-fit: cover;"
                   />
                   <p style="text-align: center; margin-top: 0.5rem; color: #666; font-size: 0.9em;">
-                    Atmosphere & Environment
+                    Atmósfera y entorno
                   </p>
                 </div>
               )}
@@ -222,11 +222,11 @@ try {
                 <div style="overflow: hidden; border-radius: 8px;">
                   <img 
                     src={conceptImagePath} 
-                    alt={`${worldTitle} concept`}
+                    alt={`Concepto de ${worldTitle}`}
                     style="width: 100%; height: 300px; object-fit: cover;"
                   />
                   <p style="text-align: center; margin-top: 0.5rem; color: #666; font-size: 0.9em;">
-                    Key Concepts
+                    Conceptos clave
                   </p>
                 </div>
               )}
@@ -237,14 +237,14 @@ try {
 
       {taxonomies.length > 0 && (
         <section style="margin-bottom: 3rem;">
-          <h2>Topics</h2>
+          <h2>Temas</h2>
           <div style="display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
             {taxonomies.map(taxonomy => (
           <div style="border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
             <div style="background: #f8f9fa; padding: 1.5rem; border-bottom: 1px solid #e0e0e0;">
               <h3 style="margin: 0 0 0.5rem 0;">
                 <a href={`/taxonomies/${taxonomy.name}`} style="text-decoration: none; color: #1976d2;">
-                  {taxonomy.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  {taxonomy.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                 </a>
               </h3>
               {taxonomy.description && (
@@ -256,7 +256,7 @@ try {
             {taxonomy.entries.length > 0 ? (
               <div style="padding: 1rem;">
                 <p style="margin: 0 0 0.5rem 0; color: #888; font-size: 0.9em;">
-                  {taxonomy.entries.length} {taxonomy.entries.length === 1 ? 'entry' : 'entries'}
+                  {taxonomy.entries.length} {taxonomy.entries.length === 1 ? 'entrada' : 'entradas'}
                 </p>
                 <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
                   {taxonomy.entries.slice(0, 5).map(entry => (
@@ -266,21 +266,21 @@ try {
                         "background: #fff3e0; color: #cc7a00; padding: 0.25rem 0.75rem; border-radius: 4px; text-decoration: none; font-size: 0.85em; font-style: italic;" :
                         "background: #e3f2fd; color: #1976d2; padding: 0.25rem 0.75rem; border-radius: 4px; text-decoration: none; font-size: 0.85em;"
                       }>
-                      {entry.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}{entry.isStub ? ' (stub)' : ''}
+                      {entry.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}{entry.isStub ? ' (esbozo)' : ''}
                     </a>
                   ))}
                   {taxonomy.entries.length > 5 && (
                     <a 
                       href={`/taxonomies/${taxonomy.name}`}
                       style="color: #666; padding: 0.25rem 0.75rem; text-decoration: none; font-size: 0.85em; font-style: italic;">
-                      +{taxonomy.entries.length - 5} more
+                      +{taxonomy.entries.length - 5} más
                     </a>
                   )}
                 </div>
               </div>
             ) : (
               <div style="padding: 1rem; color: #999; font-size: 0.9em; font-style: italic;">
-                No entries yet
+                Aún no hay entradas
               </div>
             )}
           </div>

@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from ..config import DESCRIPTION_SECTION, OVERVIEW_SECTION
+
 
 def extract_markdown_title(content: str) -> Optional[str]:
     """Extract the main title from markdown content.
@@ -96,7 +98,7 @@ def extract_taxonomy_description(content: str) -> Optional[str]:
     description_lines = []
 
     for line in lines:
-        if line.strip() == "## Description":
+        if line.strip() == f"## {DESCRIPTION_SECTION}":
             in_description = True
             continue
         elif line.startswith("## ") and in_description:
@@ -124,7 +126,9 @@ def find_potential_references(content: str) -> List[str]:
 
     # Find capitalized words/phrases
     # Look for sequences of capitalized words
-    potential_refs = re.findall(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b", text)
+    potential_refs = re.findall(
+        r"\b[A-ZÁÉÍÓÚÑÜ][a-záéíóúñü]+(?:\s+[A-ZÁÉÍÓÚÑÜ][a-záéíóúñü]+)*\b", text
+    )
 
     # Filter out common words and short single words
     common_words = {
@@ -203,6 +207,58 @@ def find_potential_references(content: str) -> List[str]:
         "Impact",
         "Required",
         "Optional",
+        # Spanish
+        "El",
+        "La",
+        "Los",
+        "Las",
+        "Un",
+        "Una",
+        "Unos",
+        "Unas",
+        "Este",
+        "Esta",
+        "Estos",
+        "Estas",
+        "Ese",
+        "Esa",
+        "Aquel",
+        "Aquella",
+        "Pero",
+        "Para",
+        "Por",
+        "Con",
+        "Sin",
+        "Sobre",
+        "Entre",
+        "Desde",
+        "Hasta",
+        "Durante",
+        "Antes",
+        "Después",
+        "Cuando",
+        "Donde",
+        "Como",
+        "Porque",
+        "Aunque",
+        "Todo",
+        "Todos",
+        "Cada",
+        "Algunos",
+        "Otros",
+        "Muy",
+        "También",
+        "Ahora",
+        "Entrada",
+        "Descripción",
+        "Visión",
+        "General",
+        "Historia",
+        "Contexto",
+        "Relaciones",
+        "Impacto",
+        "Obligatorio",
+        "Opcional",
     }
 
     filtered_refs = []
@@ -396,7 +452,7 @@ def extract_description_from_content(content: str, max_words: int = 100) -> str:
     _, main_content = extract_frontmatter(content)
 
     # Look for overview section first
-    overview = extract_section_content(main_content, "Overview")
+    overview = extract_section_content(main_content, OVERVIEW_SECTION)
     if overview:
         text = overview
     else:

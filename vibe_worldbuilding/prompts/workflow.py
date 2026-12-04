@@ -10,53 +10,53 @@ import mcp.types as types
 def get_consistency_review_prompt() -> types.GetPromptResult:
     """Get the prompt for reviewing world consistency and coherence."""
     return types.GetPromptResult(
-        description="Review world consistency",
+        description="Revisar la coherencia del mundo",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# World Consistency Review
+                    text="""# Revisión de coherencia del mundo
 
-Let's examine your world for logical consistency, internal coherence, and potential areas that need development or revision.
+Vamos a examinar tu mundo en busca de coherencia lógica y cohesión interna, y de áreas que necesiten desarrollo o revisión.
 
-## Areas to Check
+## Áreas que revisar
 
-**Internal Logic**
-- Do your world's rules work consistently?
-- Are there contradictions in how systems operate?
-- Do cause-and-effect relationships make sense?
+**Lógica interna**
+- ¿Funcionan las reglas de tu mundo de forma coherente?
+- ¿Hay contradicciones en cómo operan los sistemas?
+- ¿Tienen sentido las relaciones de causa y efecto?
 
-**Cultural Coherence**
-- Do societies develop logically from their circumstances?
-- Are belief systems and values internally consistent?
-- Do economic and political systems align with the world's reality?
+**Coherencia cultural**
+- ¿Se desarrollan las sociedades de forma lógica a partir de sus circunstancias?
+- ¿Son coherentes internamente los sistemas de creencias y valores?
+- ¿Encajan los sistemas económicos y políticos con la realidad del mundo?
 
-**Temporal Consistency**
-- Does your world's history flow logically?
-- Are technological/magical advancement rates reasonable?
-- Do events have appropriate consequences?
+**Coherencia temporal**
+- ¿Fluye la historia de tu mundo de forma lógica?
+- ¿Son razonables los ritmos de avance tecnológico o mágico?
+- ¿Tienen los acontecimientos consecuencias adecuadas?
 
-**Geographic Logic**
-- Do climates, ecosystems, and geography make sense together?
-- Are trade routes and settlements positioned logically?
-- Do natural resources align with civilizations?
+**Lógica geográfica**
+- ¿Tienen sentido juntos los climas, los ecosistemas y la geografía?
+- ¿Están las rutas comerciales y los asentamientos situados de forma lógica?
+- ¿Encajan los recursos naturales con las civilizaciones?
 
-## Review Process
+## Proceso de revisión
 
-Share the elements of your world you'd like me to review. This could include:
-- Your foundation document
-- Taxonomies and classification systems
-- Specific entries or detailed elements
-- Any areas where you sense potential problems
+Comparte los elementos de tu mundo que quieres que revise. Pueden ser:
+- Tu documento fundacional
+- Taxonomías y sistemas de clasificación
+- Entradas concretas o elementos detallados
+- Cualquier área en la que intuyas problemas
 
-I'll help identify:
-1. Inconsistencies or contradictions
-2. Areas that need more development
-3. Opportunities to strengthen connections
-4. Suggestions for resolving issues
+Te ayudaré a identificar:
+1. Incoherencias o contradicciones
+2. Áreas que necesitan más desarrollo
+3. Oportunidades para reforzar conexiones
+4. Propuestas para resolver problemas
 
-What aspects of your world would you like to review for consistency?""",
+¿Qué aspectos de tu mundo quieres revisar?""",
                 ),
             )
         ],
@@ -66,55 +66,55 @@ What aspects of your world would you like to review for consistency?""",
 def get_entry_revision_prompt() -> types.GetPromptResult:
     """Get the prompt for revising and improving existing entries."""
     return types.GetPromptResult(
-        description="Revise existing entries",
+        description="Revisar entradas existentes",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Revising World Entries
+                    text="""# Revisar entradas del mundo
 
-Let's improve and refine existing elements of your world to make them more compelling, consistent, and detailed.
+Vamos a mejorar y pulir elementos existentes de tu mundo para hacerlos más atractivos, coherentes y detallados.
 
-## Types of Revisions
+## Tipos de revisión
 
-**Expansion and Depth**
-- Add missing details or context
-- Develop underdeveloped aspects
-- Increase complexity and nuance
+**Ampliación y profundidad**
+- Añadir detalles o contexto que faltan
+- Desarrollar aspectos poco trabajados
+- Aumentar la complejidad y los matices
 
-**Consistency Fixes**
-- Resolve contradictions with other elements
-- Align with established world rules
-- Ensure logical coherence
+**Correcciones de coherencia**
+- Resolver contradicciones con otros elementos
+- Ajustarse a las reglas establecidas del mundo
+- Asegurar la coherencia lógica
 
-**Enhancement and Polish**
-- Improve clarity and readability
-- Strengthen the most interesting aspects
-- Add sensory details and atmosphere
+**Mejora y pulido**
+- Mejorar la claridad y la legibilidad
+- Reforzar los aspectos más interesantes
+- Añadir detalles sensoriales y ambientación
 
-**Connection Building**
-- Link to other world elements
-- Develop relationships and dependencies
-- Create interesting tensions or harmonies
+**Construcción de conexiones**
+- Enlazar con otros elementos del mundo
+- Desarrollar relaciones y dependencias
+- Crear tensiones o armonías interesantes
 
-## Revision Process
+## Proceso de revisión
 
-Share the entry or element you'd like to revise. I'll help you:
+Comparte la entrada o el elemento que quieres revisar. Te ayudaré a:
 
-1. **Identify** areas for improvement
-2. **Brainstorm** enhancement options
-3. **Develop** specific improvements
-4. **Integrate** changes with the broader world
-5. **Polish** the final result
+1. **Identificar** qué se puede mejorar
+2. **Proponer** opciones de mejora
+3. **Desarrollar** mejoras concretas
+4. **Integrar** los cambios con el resto del mundo
+5. **Pulir** el resultado final
 
-You can share:
-- A specific entry you want to improve
-- Multiple related elements to revise together
-- An area where you feel something is missing
-- Content that doesn't feel quite right
+Puedes compartir:
+- Una entrada concreta que quieras mejorar
+- Varios elementos relacionados para revisarlos juntos
+- Un área en la que sientas que falta algo
+- Contenido que no termina de convencerte
 
-What would you like to work on improving?""",
+¿Qué te gustaría mejorar?""",
                 ),
             )
         ],

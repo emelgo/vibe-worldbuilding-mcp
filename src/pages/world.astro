@@ -15,7 +15,7 @@ const { world } = Astro.params;
 
 // Read world overview
 let worldOverview = '';
-let worldTitle = world?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Unknown World';
+let worldTitle = world?.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase()) || 'Mundo desconocido';
 try {
   const overviewPath = join(process.cwd(), 'src/content/overview', 'world-overview.md');
   worldOverview = await readFile(overviewPath, 'utf-8');
@@ -26,7 +26,7 @@ try {
     worldTitle = titleMatch[1];
   }
 } catch {
-  worldOverview = `# ${worldTitle}\n\nWorld overview not found.`;
+  worldOverview = `# ${worldTitle}\n\nNo se encuentra la visión general del mundo.`;
 }
 
 // Get taxonomies with their entries
@@ -106,20 +106,20 @@ try {
     </article>
 
     <aside style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; height: fit-content; max-height: 80vh; overflow-y: auto;">
-      <h3 style="margin-top: 0;">Navigate This World</h3>
+      <h3 style="margin-top: 0;">Explora este mundo</h3>
       
       <div style="margin-bottom: 2rem;">
-        <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Overview</h4>
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Visión general</h4>
         <div style="padding: 0.5rem; background: #e3f2fd; border-radius: 4px; border-left: 3px solid #2196f3;">
           <span style="font-size: 0.9em; color: #1976d2; font-weight: 500;">
-            You are here
+            Estás aquí
           </span>
         </div>
       </div>
 
       {taxonomies.length > 0 && (
         <div style="margin-bottom: 2rem;">
-          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Taxonomies</h4>
+          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Taxonomías</h4>
           {taxonomies.map(taxonomy => (
             <div style="margin-bottom: 1rem; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden;">
               <div style="background: #fafafa; padding: 0.75rem; border-bottom: 1px solid #e0e0e0;">
@@ -127,7 +127,7 @@ try {
                   href={`/worlds/${world}/taxonomies/${taxonomy.name}`}
                   style="color: #1976d2; text-decoration: none; font-weight: 500; display: block;"
                 >
-                  {taxonomy.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  {taxonomy.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                 </a>
               </div>
               {taxonomy.entries.length > 0 && (
@@ -139,14 +139,14 @@ try {
                       onmouseover="this.style.backgroundColor='#f0f8ff'; this.style.color='#333';"
                       onmouseout="this.style.backgroundColor='transparent'; this.style.color='#666';"
                     >
-                      {entry.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                      {entry.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                     </a>
                   ))}
                 </div>
               )}
               {taxonomy.entries.length === 0 && (
                 <div style="padding: 0.5rem; color: #999; font-size: 0.85em; font-style: italic;">
-                  No entries yet
+                  Aún no hay entradas
                 </div>
               )}
             </div>
@@ -156,19 +156,19 @@ try {
 
       {hasImages && (
         <div style="margin-bottom: 2rem;">
-          <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Images</h4>
+          <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Imágenes</h4>
           <a 
             href={`/worlds/${world}/images`}
             style="color: #007acc; text-decoration: none; font-size: 0.9em;"
           >
-            Browse all images →
+            Ver todas las imágenes →
           </a>
         </div>
       )}
 
       {taxonomies.length === 0 && !hasImages && (
         <p style="color: #666; font-size: 0.9em;">
-          This world is just getting started. Use the MCP to add taxonomies and entries!
+          Este mundo acaba de empezar. ¡Usa el MCP para añadir taxonomías y entradas!
         </p>
       )}
     </aside>
