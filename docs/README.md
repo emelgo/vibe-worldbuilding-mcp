@@ -1,398 +1,399 @@
 # Vibe Worldbuilding MCP
 
-A Model Context Protocol (MCP) server for creating detailed fictional worlds with Claude, complete with automatic image generation.
+Un servidor Model Context Protocol (MCP) para crear mundos de ficción detallados con Claude, con generación automática de imágenes.
 
-## Overview
+## Visión general
 
-This MCP helps you build rich, cohesive fictional worlds through a structured approach to worldbuilding. It uses Claude's capabilities to help you develop concepts, explore details, and maintain consistency. The MCP can also generate images to visually represent your world's elements using Google's Imagen API.
+Este MCP te ayuda a construir mundos de ficción ricos y coherentes con un enfoque estructurado del worldbuilding. Aprovecha las capacidades de Claude para ayudarte a desarrollar conceptos, explorar detalles y mantener la coherencia. También puede generar imágenes que representen visualmente los elementos de tu mundo con la API Imagen de Google.
 
-## Features
+Todo el texto que genera el servidor (prompts, plantillas, mensajes y la web) está en español. El estilo visual y los prompts de imagen se piden en inglés, porque se envían tal cual al generador de imágenes. Los nombres de herramientas, parámetros y ficheros se mantienen en inglés.
 
-- **Structured Worldbuilding Prompts**: Guided workflows for developing different aspects of your world
-- **Content Management**: Save, read, and organize your worldbuilding content in markdown files  
-- **Auto-Stub Generation**: Automatically identify and create stub entries for entities mentioned in your content
-- **Image Generation**: Create visual representations of your world elements using Google Imagen
-- **Static Site Generation**: Build beautiful websites from your worldbuilding content using Astro
-- **Consistency Tools**: Review and maintain coherence across your world's elements
-- **Flexible Workflow**: Support for both new projects and continuing existing work
+## Funciones
 
-## Installation
+- **Prompts de worldbuilding estructurados**: flujos guiados para desarrollar distintos aspectos de tu mundo
+- **Gestión de contenido**: guarda, lee y organiza tu contenido de worldbuilding en ficheros Markdown
+- **Generación automática de esbozos**: identifica y crea automáticamente entradas esbozo para las entidades mencionadas en tu contenido
+- **Generación de imágenes**: crea representaciones visuales de los elementos de tu mundo con Google Imagen
+- **Generación de webs estáticas**: construye webs atractivas a partir de tu contenido con Astro
+- **Herramientas de coherencia**: revisa y mantén la coherencia entre los elementos de tu mundo
+- **Flujo flexible**: sirve tanto para proyectos nuevos como para continuar trabajos existentes
 
-### Prerequisites
+## Instalación
 
-- Python 3.8 or higher
-- MCP CLI tool
-- FAL API key (for image generation)
+### Requisitos previos
 
-### Setup
+- Python 3.8 o superior
+- La herramienta de línea de comandos de MCP
+- Una clave de la API de FAL (para generar imágenes)
 
-1. **Install the MCP CLI**:
+### Configuración
+
+1. **Instala la CLI de MCP**:
    ```bash
    pip install mcp
    ```
 
-2. **Install required dependencies**:
+2. **Instala las dependencias**:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Get a FAL API Key**:
-   - Visit [FAL AI](https://fal.ai/)
-   - Create an account and get your API key for Imagen4 access
+3. **Consigue una clave de la API de FAL**:
+   - Entra en [FAL AI](https://fal.ai/)
+   - Crea una cuenta y obtén tu clave de API con acceso a Imagen4
 
-4. **Install the Vibe Worldbuilding MCP**:
+4. **Instala Vibe Worldbuilding MCP**:
    ```bash
-   cd /path/to/vibe-worldbuilder
-   mcp install vibe_worldbuilding_server.py -v FAL_KEY=your_fal_api_key_here
+   cd /ruta/a/vibe-worldbuilder
+   mcp install vibe_worldbuilding_server.py -v FAL_KEY=tu_clave_de_fal
    ```
 
-   The `-v` flag sets the environment variable needed for image generation. If you don't have a FAL API key, you can still use the MCP for worldbuilding without image generation:
+   La opción `-v` define la variable de entorno necesaria para generar imágenes. Si no tienes clave de FAL, puedes usar igualmente el MCP para hacer worldbuilding sin imágenes:
    ```bash
    mcp install vibe_worldbuilding_server.py
    ```
 
-### Development Mode
+### Modo de desarrollo
 
-To test the MCP in development mode:
+Para probar el MCP en modo de desarrollo:
 ```bash
-mcp dev vibe_worldbuilding_server.py -v FAL_KEY=your_fal_api_key_here
+mcp dev vibe_worldbuilding_server.py -v FAL_KEY=tu_clave_de_fal
 ```
 
-### Claude Desktop Configuration
+### Configuración de Claude Desktop
 
-To use this MCP with Claude Desktop, add the following configuration to your `claude_desktop_config.json` file:
+Para usar este MCP con Claude Desktop, añade esta configuración a tu fichero `claude_desktop_config.json`:
 
 ```json
 {
   "mcpServers": {
     "vibe-worldbuilding": {
       "command": "python",
-      "args": ["/path/to/vibe-worldbuilder/vibe_worldbuilding_server.py"],
+      "args": ["/ruta/a/vibe-worldbuilder/vibe_worldbuilding_server.py"],
       "env": {
-        "FAL_KEY": "your_fal_api_key_here"
+        "FAL_KEY": "tu_clave_de_fal"
       }
     }
   }
 }
 ```
 
-**Important**: Replace `/path/to/vibe-worldbuilder/` with the actual absolute path to your vibe-worldbuilder directory, and replace `your_fal_api_key_here` with your actual FAL API key.
+**Importante**: sustituye `/ruta/a/vibe-worldbuilder/` por la ruta absoluta real de tu carpeta vibe-worldbuilder, y `tu_clave_de_fal` por tu clave real de la API de FAL.
 
-The configuration file is typically located at:
+El fichero de configuración suele estar en:
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows**: `%APPDATA%/Claude/claude_desktop_config.json`
 - **Linux**: `~/.config/Claude/claude_desktop_config.json`
 
-After adding the configuration, restart Claude Desktop to load the MCP server.
+Después de añadir la configuración, reinicia Claude Desktop para que cargue el servidor MCP.
 
-## How to Use
+## Cómo usarlo
 
-The MCP provides several prompts to guide your worldbuilding process:
+El MCP ofrece varios prompts para guiar tu proceso de worldbuilding:
 
-### Available Prompts
+### Prompts disponibles
 
-- **start-worldbuilding** - Begin a new world project
-- **continue-worldbuilding** - Resume work on an existing world
-- **world-foundation** - Develop the core concepts of your world
-- **taxonomy** - Create classification systems for world elements
-- **world-entry** - Create detailed entries for specific elements
-- **consistency-review** - Check for logical consistency
-- **entry-revision** - Revise and improve existing entries
-- **workflow** - Get guidance on the overall process
+- **start-worldbuilding**: empezar un nuevo proyecto de mundo
+- **continue-worldbuilding**: retomar el trabajo en un mundo existente
+- **world-foundation**: desarrollar los conceptos centrales de tu mundo
+- **taxonomy**: crear sistemas de clasificación para los elementos del mundo
+- **world-entry**: crear entradas detalladas de elementos concretos
+- **consistency-review**: revisar la coherencia lógica
+- **entry-revision**: revisar y mejorar entradas existentes
+- **workflow**: obtener orientación sobre el proceso completo
 
-### Available Tools
+### Herramientas disponibles
 
-- **save_world_content** - Save worldbuilding content to markdown files
-- **read_world_content** - Read existing worldbuilding files
-- **list_world_files** - List all worldbuilding files in a directory
-- **instantiate_world** - Create a complete world project structure in a uniquely named folder
-- **generate_taxonomy_guidelines** - Generate structured entry guidelines for a specific taxonomy type
-- **create_taxonomy_folders** - Create a taxonomy with custom guidelines for a world project
-- **create_world_entry** - Create entries within taxonomies that automatically reference the taxonomy overview
-- **identify_stub_candidates** - Analyze entry content to identify entities that should become stub entries
-- **create_stub_entries** - Create multiple stub entries based on analysis
-- **generate_image_from_markdown_file** - Generate images from your content (requires API key)
-- **build_static_site** - Generate a static website from your worldbuilding content
+- **instantiate_world**: crea la estructura completa de un proyecto de mundo en una carpeta con nombre único
+- **create_taxonomy**: crea una taxonomía con directrices generadas por el LLM (primera llamada sin directrices para obtener el prompt, segunda con ellas)
+- **create_taxonomy_with_llm_guidelines**: versión simplificada del mismo flujo en dos llamadas
+- **create_world_entry**: crea entradas dentro de las taxonomías que usan automáticamente el contexto de la taxonomía
+- **create_stub_entries**: crea varias entradas esbozo a partir del análisis del LLM
+- **generate_entry_descriptions**: presenta las entradas al LLM para que genere sus descripciones
+- **add_entry_frontmatter**: aplica las descripciones generadas al frontmatter de las entradas
+- **analyze_world_consistency**: analiza varias entradas en busca de problemas de coherencia
+- **generate_image_prompt_for_entry**: genera o guarda un prompt de imagen optimizado para una entrada (requiere clave de API)
+- **generate_image_from_markdown_file**: genera imágenes a partir de tu contenido (requiere clave de API)
+- **build_static_site**: genera una web estática a partir de tu contenido de worldbuilding
 
-## Image Generation
+## Generación de imágenes
 
-The MCP can generate images for your world elements using FAL's Imagen4 API. After creating a markdown file for an entry, taxonomy, or other element:
+El MCP puede generar imágenes de los elementos de tu mundo con la API Imagen4 de FAL. Después de crear un fichero Markdown para una entrada, una taxonomía u otro elemento:
 
-1. Use the `generate_image_from_markdown_file` tool with the path to your markdown file
-2. The tool will:
-   - Read the content of your markdown file
-   - Extract the title and description
-   - Generate an appropriate image using FAL's Imagen4 API
-   - Save the image in an "images" folder next to your markdown file
-3. Options available:
-   - **Style**: Art style for the image (default: "fantasy illustration")
-   - **Aspect ratio**: Choose from 1:1, 16:9, 9:16, 3:4, or 4:3
+1. Usa la herramienta `generate_image_from_markdown_file` con la ruta de tu fichero Markdown
+2. La herramienta:
+   - Lee el contenido del fichero Markdown
+   - Extrae el título y la descripción
+   - Genera una imagen adecuada con la API Imagen4 de FAL
+   - Guarda la imagen en la carpeta `images` del mundo
+3. Opciones disponibles:
+   - **Estilo**: estilo artístico de la imagen (por defecto: "fantasy illustration")
+   - **Relación de aspecto**: 1:1, 16:9, 9:16, 3:4 o 4:3
 
-You can then upload the generated image to Claude to view it in your conversation.
+Después puedes subir la imagen generada a Claude para verla en la conversación.
 
-## Auto-Stub Generation
+## Generación automática de esbozos
 
-The MCP includes intelligent stub generation to help you quickly expand your world by creating placeholder entries for entities mentioned in your content.
+El MCP incluye una generación inteligente de esbozos que te ayuda a ampliar rápidamente tu mundo creando entradas provisionales para las entidades mencionadas en tu contenido.
 
-### How It Works
+### Cómo funciona
 
-1. **Create an entry** using `create_world_entry` 
-2. **Analyze the content** using `identify_stub_candidates` - this presents the entry content to Claude along with existing taxonomies and entries
-3. **Claude identifies** entities that deserve their own entries (characters, locations, items, etc.)
-4. **Create stubs** using `create_stub_entries` with the identified entities
-5. **Stub entries** are created with brief descriptions and marked as stubs for future development
+1. **Crea una entrada** con `create_world_entry`
+2. **La respuesta incluye un análisis de esbozos** con las taxonomías y entradas existentes
+3. **Claude identifica** las entidades que merecen su propia entrada (personajes, lugares, objetos, etc.)
+4. **Crea los esbozos** con `create_stub_entries` y las entidades identificadas
+5. **Las entradas esbozo** se crean con descripciones breves y se marcan como esbozos para desarrollarlas más adelante
 
-### Stub Entry Features
+### Características de las entradas esbozo
 
-- **Brief descriptions**: 1-2 sentences explaining what the entity is
-- **Proper categorization**: Placed in appropriate taxonomies (existing or new)
-- **Stub markers**: Clearly marked as needing further development
-- **Avoiding duplicates**: Won't create entries that already exist
-- **Taxonomy creation**: Can create new taxonomies if needed for new entity types
+- **Descripciones breves**: 1 o 2 frases que explican qué es la entidad
+- **Clasificación adecuada**: se colocan en la taxonomía correspondiente (existente o nueva)
+- **Marcas de esbozo**: quedan claramente marcadas como pendientes de desarrollo
+- **Sin duplicados**: no se crean entradas que ya existan
+- **Creación de taxonomías**: pueden crear taxonomías nuevas si hace falta para nuevos tipos de entidad
 
-This feature helps you maintain comprehensive world coverage without losing track of important elements mentioned in your detailed entries.
+Esta función te ayuda a mantener una cobertura completa del mundo sin perder de vista los elementos importantes mencionados en tus entradas detalladas.
 
-## Static Site Generation
+## Generación de webs estáticas
 
-The MCP can generate beautiful static websites from your worldbuilding content using Astro. This creates a navigable website that showcases your world with:
+El MCP puede generar webs estáticas atractivas a partir de tu contenido con Astro. Crea una web navegable que muestra tu mundo con:
 
-- **Homepage** with world overview and navigation
-- **Taxonomy pages** with lists of all entries in each category
-- **Entry pages** with full content and images
-- **Responsive design** that works on all devices
-- **Fast performance** with optimized static files
+- **Página de inicio** con la visión general del mundo y la navegación
+- **Páginas de taxonomía** con la lista de entradas de cada categoría
+- **Páginas de entrada** con el contenido completo y las imágenes
+- **Diseño adaptable** que funciona en cualquier dispositivo
+- **Rendimiento rápido** con ficheros estáticos optimizados
 
-### Using Static Site Generation
+### Usar la generación de webs estáticas
 
-1. **Build your world** using the standard worldbuilding tools
-2. **Generate images** for visual content (optional but recommended)
-3. **Use the `build_static_site` tool** with your world directory path
-4. **View your website** by serving the generated `site/` folder:
+1. **Construye tu mundo** con las herramientas de worldbuilding habituales
+2. **Genera imágenes** para el contenido visual (opcional, pero recomendable)
+3. **Usa la herramienta `build_static_site`** con la ruta de la carpeta de tu mundo
+4. **Abre tu web** sirviendo la carpeta `site/` generada:
    ```bash
-   cd your-world-directory/site
+   cd carpeta-de-tu-mundo/site
    python3 -m http.server 8080
    ```
-   Then open http://localhost:8080 in your browser
+   Después abre http://localhost:8080 en el navegador
 
-## Recommended Workflow
+## Flujo recomendado
 
-1. **Start** with the `start-worldbuilding` prompt to begin
-2. **Create** your world foundation document with core concepts
-3. **Instantiate** your world project using the `instantiate_world` tool with your foundation content
-4. **Add taxonomies** by first using `generate_taxonomy_guidelines` to create custom entry guidelines, then `create_taxonomy_folders` to create the taxonomy with those guidelines
-5. **Develop** specific entries using `create_world_entry` which automatically references the taxonomy context
-6. **Create stub entries** for referenced entities using `identify_stub_candidates` and `create_stub_entries` tools
-7. **Generate** images for your world elements to bring them to life visually
-8. **Review** regularly for consistency and coherence using the consistency-review prompt
-9. **Continue** each new session with `continue-worldbuilding`
+1. **Empieza** con el prompt `start-worldbuilding`
+2. **Crea** el documento fundacional de tu mundo con los conceptos centrales
+3. **Instancia** el proyecto con la herramienta `instantiate_world` y tu contenido fundacional
+4. **Añade taxonomías** con `create_taxonomy`: primero sin directrices para obtener el prompt y después con las directrices generadas
+5. **Desarrolla** entradas concretas con `create_world_entry`, que usa automáticamente el contexto de la taxonomía
+6. **Crea entradas esbozo** para las entidades mencionadas con `create_stub_entries`
+7. **Genera** imágenes de los elementos de tu mundo para darles vida visualmente
+8. **Revisa** con regularidad la coherencia con el prompt `consistency-review`
+9. **Continúa** cada sesión nueva con `continue-worldbuilding`
 
-## Example Session
-
-```
-User: Let's create a new world.
-
-[User selects the "start-worldbuilding" prompt from the MCP menu]
-
-Claude: [Displays the worldbuilding prompt]
-
-User: I'd like to create a world where sound has magical properties.
-
-Claude: [Helps develop the concept and explores implications]
-
-User: Let's create the world project structure.
-
-Claude: [Uses instantiate_world tool with the world content and any initial taxonomies]
-
-User: I want to add a "religions" taxonomy to develop the belief systems.
-
-Claude: [Uses create_taxonomy_folders tool with taxonomy name and description of how religions work in this world]
-
-User: Let me create an entry for the "Church of Resonance".
-
-Claude: [Uses create_world_entry tool which automatically includes the religions taxonomy context]
-
-User: I notice this entry mentions several characters and a sacred artifact. Let's create stubs for them.
-
-Claude: [Uses identify_stub_candidates tool to analyze the content, then create_stub_entries to generate placeholder entries]
-
-User: Now generate an image for the world overview.
-
-[User uses the generate_image_from_markdown_file tool]
-
-Claude: [Generates an image and saves it to the images folder]
-```
-
-## File Organization
-
-The MCP automatically creates organized project folders and will create:
-
-### Project Structure
-Each world gets its own unique folder named: `{world-name}-{unique-suffix}`
-
-**Unique suffix options**:
-- `timestamp` (default): `my-world-20250603-143022`
-- `uuid`: `my-world-a1b2c3d4-e5f6-7890-abcd-ef1234567890`  
-- `short-uuid`: `my-world-a1b2c3d4`
-
-### Folder Structure
-- **overview/**: Core world documents and foundation
-- **taxonomies/**: Taxonomy overview files (no subfolders)
-- **entries/**: Detailed entries organized by taxonomy
-- **images/**: Centralized image storage organized by category
-- **notes/**: Development notes and work-in-progress content
-
-### File Organization
-- `overview/world-overview.md` - Core world concept
-- `taxonomies/{category}-overview.md` - Taxonomy descriptions (flat structure)
-- `entries/{category}/{entry-name}.md` - Detailed world elements
-- `images/{category}/{image-name}.png` - Organized visual content
-
-## Requirements
-
-- **FAL API key** for Imagen4 (set as the `FAL_KEY` environment variable)
-- **Requests Python library** (`requests`)
-- **MCP CLI tool**
-
-## Tips for Success
-
-- **Build incrementally** - Start with core concepts before diving into details
-- **Create clusters** of related content that build on each other
-- **Review regularly** for consistency and logical coherence
-- **Focus on quality** over quantity - fewer, well-developed elements are better
-- **Follow your interests** - Let your world emerge organically
-- **Use images** to inspire further worldbuilding and bring concepts to life
-
-## Troubleshooting
-
-### Image Generation Issues
-
-- **No API key**: Set the `FAL_KEY` environment variable
-- **API errors**: Check your FAL API quota and billing status
-- **Import errors**: Install `requests` with `pip install requests`
-
-### File Issues
-
-- **Permission errors**: Ensure you have write permissions in your working directory
-- **Path issues**: Use absolute paths or ensure your working directory is correct
-
-## Testing
-
-The vibe-worldbuilding system includes a comprehensive test suite to ensure all components work correctly together.
-
-### Test Structure
-
-The testing framework uses isolated test worlds to validate the complete worldbuilding pipeline:
+## Sesión de ejemplo
 
 ```
-tests/                # Test suite code
-├── run_tests.py      # Unified test runner
-├── test_e2e_simple.py       # Simple integration test  
-└── test_e2e_integration.py  # Full integration test
+Usuario: Vamos a crear un mundo nuevo.
 
-test-worlds/          # Isolated test environments (git-ignored)
-├── unit/             # Unit test worlds for specific features
-├── integration/      # End-to-end integration test worlds
-└── performance/      # Performance and load test worlds
+[El usuario elige el prompt "start-worldbuilding" en el menú del MCP]
+
+Claude: [Muestra el prompt de worldbuilding]
+
+Usuario: Quiero crear un mundo donde el sonido tenga propiedades mágicas.
+
+Claude: [Ayuda a desarrollar el concepto y explora sus implicaciones]
+
+Usuario: Creemos la estructura del proyecto.
+
+Claude: [Usa la herramienta instantiate_world con el contenido del mundo y las taxonomías iniciales]
+
+Usuario: Quiero añadir una taxonomía de "religiones" para desarrollar los sistemas de creencias.
+
+Claude: [Usa la herramienta create_taxonomy con el nombre de la taxonomía y una descripción de cómo funcionan las religiones en este mundo]
+
+Usuario: Creemos una entrada para la "Iglesia de la Resonancia".
+
+Claude: [Usa la herramienta create_world_entry, que incluye automáticamente el contexto de la taxonomía de religiones]
+
+Usuario: Veo que esta entrada menciona varios personajes y un artefacto sagrado. Creemos esbozos para ellos.
+
+Claude: [Analiza el contenido y usa create_stub_entries para generar las entradas provisionales]
+
+Usuario: Ahora genera una imagen para la visión general del mundo.
+
+[El usuario usa la herramienta generate_image_from_markdown_file]
+
+Claude: [Genera una imagen y la guarda en la carpeta images]
 ```
 
-### Running Tests
+## Organización de ficheros
 
-**Unified Test Runner:**
+El MCP crea automáticamente carpetas de proyecto organizadas:
+
+### Estructura del proyecto
+Cada mundo tiene su propia carpeta única, con el nombre: `{nombre-del-mundo}-{sufijo-único}`
+
+**Opciones de sufijo único**:
+- `timestamp` (por defecto): `mi-mundo-20250603-143022`
+- `uuid`: `mi-mundo-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+- `short-uuid`: `mi-mundo-a1b2c3d4`
+
+### Estructura de carpetas
+- **overview/**: documentos centrales y fundación del mundo
+- **taxonomies/**: ficheros de visión general de las taxonomías (sin subcarpetas)
+- **entries/**: entradas detalladas organizadas por taxonomía
+- **images/**: almacén centralizado de imágenes organizado por categoría
+- **notes/**: notas de desarrollo y contenido en curso
+
+### Organización de ficheros
+- `overview/world-overview.md`: concepto central del mundo
+- `taxonomies/{categoría}-overview.md`: descripciones de las taxonomías (estructura plana)
+- `entries/{categoría}/{nombre-de-la-entrada}.md`: elementos detallados del mundo
+- `images/{categoría}/{nombre-de-la-imagen}.png`: contenido visual organizado
+
+## Requisitos
+
+- **Clave de la API de FAL** para Imagen4 (en la variable de entorno `FAL_KEY`)
+- **Librería de Python Requests** (`requests`)
+- **CLI de MCP**
+
+## Consejos para que salga bien
+
+- **Construye poco a poco**: empieza por los conceptos centrales antes de entrar en detalles
+- **Crea grupos** de contenido relacionado que se apoyen unos en otros
+- **Revisa con regularidad** la coherencia lógica
+- **Calidad antes que cantidad**: mejor pocos elementos bien desarrollados
+- **Sigue tus intereses**: deja que tu mundo surja de forma orgánica
+- **Usa imágenes** para inspirar más worldbuilding y dar vida a los conceptos
+
+## Solución de problemas
+
+### Problemas con la generación de imágenes
+
+- **Sin clave de API**: define la variable de entorno `FAL_KEY`
+- **Errores de la API**: revisa la cuota y la facturación de tu cuenta de FAL
+- **Errores de importación**: instala `requests` con `pip install requests`
+
+### Problemas con ficheros
+
+- **Errores de permisos**: asegúrate de tener permisos de escritura en tu carpeta de trabajo
+- **Problemas de rutas**: usa rutas absolutas o asegúrate de que la carpeta de trabajo es la correcta
+
+## Tests
+
+El sistema vibe-worldbuilding incluye una batería de tests completa para asegurar que todos los componentes funcionan bien juntos.
+
+### Estructura de los tests
+
+El sistema de tests usa mundos de prueba aislados para validar todo el proceso de worldbuilding:
+
+```
+tests/                # Código de los tests
+├── run_tests.py      # Lanzador unificado de tests
+├── test_e2e_simple.py       # Test de integración sencillo
+└── test_e2e_integration.py  # Test de integración completo
+
+test-worlds/          # Entornos de prueba aislados (ignorados por git)
+├── unit/             # Mundos para tests unitarios de funciones concretas
+├── integration/      # Mundos para tests de integración de extremo a extremo
+└── performance/      # Mundos para tests de rendimiento y carga
+```
+
+### Ejecutar los tests
+
+**Lanzador unificado:**
 ```bash
-# Run all tests
+# Ejecutar todos los tests
 python tests/run_tests.py
 
-# Run specific test type
+# Ejecutar un tipo concreto de test
 python tests/run_tests.py integration --verbose
-python tests/run_tests.py unit --verbose  
+python tests/run_tests.py unit --verbose
 python tests/run_tests.py performance --verbose
 
-# Keep test worlds for inspection
+# Conservar los mundos de prueba para inspeccionarlos
 python tests/run_tests.py integration --no-cleanup --verbose
 ```
 
-**Individual Tests:**
+**Tests individuales:**
 ```bash
-# Simple test (basic functionality)
+# Test sencillo (funcionalidad básica)
 python tests/test_e2e_simple.py --verbose --cleanup
 
-# Comprehensive test (complete world creation)  
+# Test completo (creación de un mundo entero)
 python tests/test_e2e_comprehensive.py --verbose --skip-images
 
-# Full integration test (all features)
+# Test de integración completo (todas las funciones)
 python tests/test_e2e_integration.py --verbose --cleanup
 ```
 
-**Test Options:**
-- `--verbose`: Show detailed test output
-- `--cleanup`: Remove test worlds after completion
-- `--base-dir ./test-worlds`: Specify test directory (default: current directory)
+**Opciones de los tests:**
+- `--verbose`: muestra la salida detallada
+- `--cleanup`: borra los mundos de prueba al terminar
+- `--base-dir ./test-worlds`: indica la carpeta de pruebas (por defecto: la carpeta actual)
 
-### Test Coverage
+### Cobertura de los tests
 
-The test suite validates:
+Los tests validan:
 
-1. **World Creation**: Project instantiation with proper directory structure
-2. **Taxonomy Management**: Creating taxonomies with custom guidelines
-3. **Entry Creation**: Content creation with auto-stub generation
-4. **Image Generation**: Visual content creation (requires FAL API key)
-5. **Site Building**: Static website generation with gallery functionality
-6. **Content Validation**: Verifying generated content structure and links
-7. **File Organization**: Ensuring proper file placement and naming
-8. **Error Handling**: Testing failure scenarios and recovery
+1. **Creación de mundos**: instanciación del proyecto con la estructura de carpetas correcta
+2. **Gestión de taxonomías**: creación de taxonomías con directrices personalizadas
+3. **Creación de entradas**: creación de contenido con generación automática de esbozos
+4. **Generación de imágenes**: creación de contenido visual (requiere clave de la API de FAL)
+5. **Construcción de la web**: generación de la web estática con galería
+6. **Validación del contenido**: verificación de la estructura y los enlaces del contenido generado
+7. **Organización de ficheros**: ubicación y nombres de fichero correctos
+8. **Gestión de errores**: escenarios de fallo y recuperación
 
-### Test Environments
+### Entornos de prueba
 
-Tests run in isolated `test-worlds/` directories that:
-- Don't interfere with real worldbuilding projects
-- Can be safely created and destroyed
-- Use deterministic naming for consistency
-- Support parallel test execution
+Los tests se ejecutan en carpetas aisladas `test-worlds/` que:
+- No interfieren con proyectos de worldbuilding reales
+- Se pueden crear y destruir sin riesgo
+- Usan nombres deterministas para ser coherentes
+- Permiten ejecutar tests en paralelo
 
-### Test Data
+### Datos de prueba
 
-Test worlds use predefined fantasy content to ensure:
-- Consistent test results across runs
-- Comprehensive feature coverage
-- Realistic usage patterns
-- Edge case validation
+Los mundos de prueba usan contenido de fantasía predefinido para asegurar:
+- Resultados coherentes entre ejecuciones
+- Una cobertura completa de las funciones
+- Patrones de uso realistas
+- La validación de casos límite
 
-### Performance Testing
+### Tests de rendimiento
 
-Integration tests include timing measurements to detect:
-- Performance regressions
-- Resource usage patterns
-- Bottlenecks in the pipeline
-- API rate limiting issues
+Los tests de integración incluyen mediciones de tiempo para detectar:
+- Regresiones de rendimiento
+- Patrones de uso de recursos
+- Cuellos de botella en el proceso
+- Problemas de límites de peticiones de la API
 
-### Adding New Tests
+### Añadir tests nuevos
 
-When adding new features:
-1. Add unit tests for individual components
-2. Update integration tests for end-to-end validation
-3. Include error case testing
-4. Document test data requirements
-5. Update test coverage metrics
+Al añadir funciones nuevas:
+1. Añade tests unitarios para los componentes individuales
+2. Actualiza los tests de integración para validar de extremo a extremo
+3. Incluye tests de casos de error
+4. Documenta qué datos de prueba hacen falta
+5. Actualiza las métricas de cobertura
 
-### Test Configuration
+### Configuración de los tests
 
-Tests respect environment variables:
-- `FAL_KEY`: For image generation testing
-- `TEST_TIMEOUT`: Maximum test duration (default: 300s)
-- `TEST_CLEANUP`: Auto-cleanup test worlds (default: true)
+Los tests tienen en cuenta estas variables de entorno:
+- `FAL_KEY`: para probar la generación de imágenes
+- `TEST_TIMEOUT`: duración máxima de los tests (por defecto: 300 s)
+- `TEST_CLEANUP`: limpieza automática de los mundos de prueba (por defecto: true)
 
-## License
+## Licencia
 
-MIT License - see LICENSE file for details
+Licencia MIT. Consulta el fichero LICENSE para más detalles.
 
-## Contributing
+## Cómo contribuir
 
-Contributions welcome! Please feel free to submit issues and enhancement requests.
+¡Las contribuciones son bienvenidas! No dudes en abrir incidencias y propuestas de mejora.
 
-### Development Workflow
+### Flujo de desarrollo
 
-1. **Fork and clone** the repository
-2. **Create test worlds** in `test-worlds/` for development
-3. **Run the test suite** to ensure existing functionality works
-4. **Add tests** for new features or bug fixes
-5. **Submit a pull request** with test results
+1. **Haz un fork y clona** el repositorio
+2. **Crea mundos de prueba** en `test-worlds/` para desarrollar
+3. **Ejecuta los tests** para asegurarte de que la funcionalidad existente sigue funcionando
+4. **Añade tests** para las funciones nuevas o las correcciones de errores
