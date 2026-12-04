@@ -24,7 +24,7 @@ Todo el texto que genera el servidor (prompts, plantillas, mensajes y la web) es
 
 - Python 3.8 o superior
 - La herramienta de línea de comandos de MCP
-- Una clave de la API de FAL (para generar imágenes)
+- Opcional: una clave de Qwen (Alibaba Cloud Model Studio, Token Plan o pago por uso) para que el servidor genere imágenes
 
 ### Configuración
 
@@ -38,17 +38,15 @@ Todo el texto que genera el servidor (prompts, plantillas, mensajes y la web) es
    pip install -r requirements.txt
    ```
 
-3. **Consigue una clave de la API de FAL**:
-   - Entra en [FAL AI](https://fal.ai/)
-   - Crea una cuenta y obtén tu clave de API con acceso a Imagen4
+3. **Opcional: consigue una clave de Qwen** en Alibaba Cloud Model Studio. Sirve la del Token Plan (empieza por `sk-sp-`) o una de pago por uso. Las dos se usan por defecto en la región de Singapur.
 
 4. **Instala Vibe Worldbuilding MCP**:
    ```bash
    cd /ruta/a/vibe-worldbuilder
-   mcp install vibe_worldbuilding_server.py -v FAL_KEY=tu_clave_de_fal
+   mcp install vibe_worldbuilding_server.py -v DASHSCOPE_API_KEY=tu_clave_de_qwen
    ```
 
-   La opción `-v` define la variable de entorno necesaria para generar imágenes. Si no tienes clave de FAL, puedes usar igualmente el MCP para hacer worldbuilding sin imágenes:
+   La opción `-v` define la variable de entorno necesaria para generar imágenes. Sin clave, el servidor no genera imágenes, pero puedes guardar las que genere tu cliente con `save_image_for_entry`, o trabajar sin imágenes:
    ```bash
    mcp install vibe_worldbuilding_server.py
    ```
@@ -57,12 +55,12 @@ Todo el texto que genera el servidor (prompts, plantillas, mensajes y la web) es
 
 Para probar el MCP en modo de desarrollo:
 ```bash
-mcp dev vibe_worldbuilding_server.py -v FAL_KEY=tu_clave_de_fal
+mcp dev vibe_worldbuilding_server.py -v DASHSCOPE_API_KEY=tu_clave_de_qwen
 ```
 
-### Configuración de Claude Desktop
+### Configuración de un cliente MCP
 
-Para usar este MCP con Claude Desktop, añade esta configuración a tu fichero `claude_desktop_config.json`:
+El servidor funciona con cualquier cliente MCP (Claude Desktop, Claude Code, Gemini CLI, Codex, VS Code con Copilot...). Por ejemplo, para Claude Desktop añade esta configuración a tu fichero `claude_desktop_config.json`:
 
 ```json
 {
@@ -71,14 +69,14 @@ Para usar este MCP con Claude Desktop, añade esta configuración a tu fichero `
       "command": "python",
       "args": ["/ruta/a/vibe-worldbuilder/vibe_worldbuilding_server.py"],
       "env": {
-        "FAL_KEY": "tu_clave_de_fal"
+        "DASHSCOPE_API_KEY": "tu_clave_de_qwen"
       }
     }
   }
 }
 ```
 
-**Importante**: sustituye `/ruta/a/vibe-worldbuilder/` por la ruta absoluta real de tu carpeta vibe-worldbuilder, y `tu_clave_de_fal` por tu clave real de la API de FAL.
+**Importante**: sustituye `/ruta/a/vibe-worldbuilder/` por la ruta absoluta real de tu carpeta vibe-worldbuilder, y `tu_clave_de_qwen` por tu clave de Qwen (o quita el bloque `env` si no quieres que el servidor genere imágenes). Otros clientes usan el mismo esquema de `command`, `args` y `env`; el README principal tiene ejemplos para Gemini CLI y Codex.
 
 El fichero de configuración suele estar en:
 - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
@@ -112,25 +110,29 @@ El MCP ofrece varios prompts para guiar tu proceso de worldbuilding:
 - **generate_entry_descriptions**: presenta las entradas al LLM para que genere sus descripciones
 - **add_entry_frontmatter**: aplica las descripciones generadas al frontmatter de las entradas
 - **analyze_world_consistency**: analiza varias entradas en busca de problemas de coherencia
-- **generate_image_prompt_for_entry**: genera o guarda un prompt de imagen optimizado para una entrada (requiere clave de API)
-- **generate_image_from_markdown_file**: genera imágenes a partir de tu contenido (requiere clave de API)
+- **generate_image_prompt_for_entry**: genera o guarda un prompt de imagen optimizado para una entrada (no necesita clave)
+- **generate_image_from_markdown_file**: genera con Qwen la imagen de un fichero Markdown (necesita `DASHSCOPE_API_KEY`)
+- **edit_image**: crea con Qwen una versión nueva de una imagen siguiendo una instrucción; por defecto la guarda como copia (necesita `DASHSCOPE_API_KEY`)
+- **save_image_for_entry**: guarda como imagen de una entrada una imagen generada por el cliente, pasada como ruta, URL o base64 (no necesita clave)
 - **build_static_site**: genera una web estática a partir de tu contenido de worldbuilding
 
 ## Generación de imágenes
 
-El MCP puede generar imágenes de los elementos de tu mundo con la API Imagen4 de FAL. Después de crear un fichero Markdown para una entrada, una taxonomía u otro elemento:
+Hay dos formas de conseguir imágenes: que las genere el servidor con Qwen (si `DASHSCOPE_API_KEY` está definida) o que las genere tu cliente y el servidor las guarde. Para que las genere el servidor, después de crear un fichero Markdown para una entrada, una taxonomía u otro elemento:
 
 1. Usa la herramienta `generate_image_from_markdown_file` con la ruta de tu fichero Markdown
 2. La herramienta:
    - Lee el contenido del fichero Markdown
-   - Extrae el título y la descripción
-   - Genera una imagen adecuada con la API Imagen4 de FAL
+   - Usa el `image_prompt` del frontmatter (créalo antes con `generate_image_prompt_for_entry`)
+   - Genera la imagen con Qwen (`qwen-image-3.0-pro` por defecto; se cambia con `QWEN_IMAGE_MODEL`)
    - Guarda la imagen en la carpeta `images` del mundo
 3. Opciones disponibles:
    - **Estilo**: estilo artístico de la imagen (por defecto: "fantasy illustration")
    - **Relación de aspecto**: 1:1, 16:9, 9:16, 3:4 o 4:3
 
-Después puedes subir la imagen generada a Claude para verla en la conversación.
+Si tu cliente genera imágenes por su cuenta, pídele el prompt con `generate_image_prompt_for_entry`, genera la imagen con el cliente y guárdala con `save_image_for_entry` (como ruta de fichero, URL o base64). Con Docker, una ruta tiene que estar dentro de la carpeta de mundos montada.
+
+Para retocar una imagen ya generada, usa `edit_image` con una instrucción en inglés.
 
 ## Generación automática de esbozos
 
@@ -251,7 +253,7 @@ Cada mundo tiene su propia carpeta única, con el nombre: `{nombre-del-mundo}-{s
 
 ## Requisitos
 
-- **Clave de la API de FAL** para Imagen4 (en la variable de entorno `FAL_KEY`)
+- Opcional: **clave de Qwen** en la variable de entorno `DASHSCOPE_API_KEY`, para que el servidor genere imágenes
 - **Librería de Python Requests** (`requests`)
 - **CLI de MCP**
 
@@ -268,8 +270,9 @@ Cada mundo tiene su propia carpeta única, con el nombre: `{nombre-del-mundo}-{s
 
 ### Problemas con la generación de imágenes
 
-- **Sin clave de API**: define la variable de entorno `FAL_KEY`
-- **Errores de la API**: revisa la cuota y la facturación de tu cuenta de FAL
+- **Sin clave de API**: define la variable de entorno `DASHSCOPE_API_KEY`; con Docker, pásala también con `-e DASHSCOPE_API_KEY`
+- **HTTP 401 o 403**: la clave no es válida para ese endpoint. Las claves de una región no sirven en otra; usa `QWEN_BASE_URL` si tu cuenta no es de Singapur
+- **Errores de cuota**: revisa los créditos de tu Token Plan o la facturación de tu cuenta
 - **Errores de importación**: instala `requests` con `pip install requests`
 
 ### Problemas con ficheros
@@ -337,7 +340,7 @@ Los tests validan:
 1. **Creación de mundos**: instanciación del proyecto con la estructura de carpetas correcta
 2. **Gestión de taxonomías**: creación de taxonomías con directrices personalizadas
 3. **Creación de entradas**: creación de contenido con generación automática de esbozos
-4. **Generación de imágenes**: creación de contenido visual (requiere clave de la API de FAL)
+4. **Generación de imágenes**: creación de contenido visual (requiere clave de Qwen)
 5. **Construcción de la web**: generación de la web estática con galería
 6. **Validación del contenido**: verificación de la estructura y los enlaces del contenido generado
 7. **Organización de ficheros**: ubicación y nombres de fichero correctos
@@ -379,7 +382,7 @@ Al añadir funciones nuevas:
 ### Configuración de los tests
 
 Los tests tienen en cuenta estas variables de entorno:
-- `FAL_KEY`: para probar la generación de imágenes
+- `DASHSCOPE_API_KEY`: para probar la generación de imágenes con Qwen (`tests/test_images.py` simula la API y no la necesita)
 - `TEST_TIMEOUT`: duración máxima de los tests (por defecto: 300 s)
 - `TEST_CLEANUP`: limpieza automática de los mundos de prueba (por defecto: true)
 

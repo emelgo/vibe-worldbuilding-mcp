@@ -9,11 +9,11 @@
         "-v",
         "C:\\Users\\TU_USUARIO\\Documents\\Mundos:/worlds",
         "-e",
-        "FAL_KEY",
+        "DASHSCOPE_API_KEY",
         "ghcr.io/emelgo/vibe-worldbuilding-mcp:latest"
       ],
       "env": {
-        "FAL_KEY": "tu_clave_de_fal"
+        "DASHSCOPE_API_KEY": "sk-sp-tu_clave_del_token_plan"
       }
     }
   }

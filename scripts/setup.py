@@ -65,11 +65,12 @@ def setup_configuration():
     env_file = Path(".env")
     if not env_file.exists():
         env_content = """# Vibe Worldbuilding Environment Variables
-# Add your FAL API key below (get one from https://fal.ai/)
-FAL_KEY=your_fal_api_key_here
+# Opcional: clave de Qwen (Alibaba Cloud Model Studio) para generar imágenes.
+# Sirve la del Token Plan (sk-sp-...) o una de pago por uso.
+DASHSCOPE_API_KEY=
 """
         env_file.write_text(env_content)
-        print("   Created .env file (add your FAL API key)")
+        print("   Created .env file (add your Qwen key to generate images)")
     
     return True
 
@@ -114,7 +115,7 @@ def main():
     
     print("\n🎉 Setup completed successfully!")
     print("\nNext steps:")
-    print("1. Add your FAL API key to .env file")
+    print("1. Optional: add your Qwen key (DASHSCOPE_API_KEY) to .env")
     print("2. Configure Claude Desktop with config/claude-desktop.json")
     print("3. Run: python tests/test_e2e_comprehensive.py --verbose")
     

@@ -270,7 +270,7 @@ ANALYZE_WORLD_CONSISTENCY_SCHEMA = types.Tool(
 # Image Generation Tools
 GENERATE_IMAGE_FROM_MARKDOWN_FILE_SCHEMA = types.Tool(
     name="generate_image_from_markdown_file",
-    description="Genera una imagen a partir de un fichero Markdown con la API FAL Imagen4",
+    description="Genera con Qwen la imagen de un fichero Markdown (necesita DASHSCOPE_API_KEY: clave del Token Plan o de pago por uso). Usa el image_prompt del frontmatter; créalo antes con generate_image_prompt_for_entry. Si no hay clave pero el cliente sabe generar imágenes, genera la imagen con ese prompt y guárdala con save_image_for_entry.",
     inputSchema={
         "type": "object",
         "properties": {
@@ -289,8 +289,73 @@ GENERATE_IMAGE_FROM_MARKDOWN_FILE_SCHEMA = types.Tool(
                 "enum": ["1:1", "16:9", "9:16", "3:4", "4:3"],
                 "default": "1:1",
             },
+            "skip_optimization": {
+                "type": "boolean",
+                "description": "Genera con un prompt básico sacado del contenido si el fichero no tiene image_prompt",
+                "default": False,
+            },
         },
         "required": ["filepath"],
+    },
+)
+
+SAVE_IMAGE_FOR_ENTRY_SCHEMA = types.Tool(
+    name="save_image_for_entry",
+    description="Guarda como imagen de un fichero Markdown del mundo una imagen generada por el cliente (por ejemplo, con su propia herramienta de imágenes). Pásala como ruta de fichero, URL o base64; se guarda en images/<taxonomía>/<entrada>.png, donde la busca la web. Usa el prompt de generate_image_prompt_for_entry para generarla.",
+    inputSchema={
+        "type": "object",
+        "properties": {
+            "filepath": {
+                "type": "string",
+                "description": "Ruta al fichero Markdown de la entrada (o de la visión general) al que pertenece la imagen",
+            },
+            "image_path": {
+                "type": "string",
+                "description": "Ruta a la imagen en disco. Con Docker tiene que estar dentro de la carpeta de mundos montada",
+            },
+            "image_url": {
+                "type": "string",
+                "description": "URL http(s) desde la que descargar la imagen",
+            },
+            "image_base64": {
+                "type": "string",
+                "description": "Imagen en base64, con o sin el prefijo data:image/...;base64,",
+            },
+            "image_name": {
+                "type": "string",
+                "description": "Nombre del fichero sin extensión, si no debe llamarse como el Markdown. Para la visión general: world-overview-header, world-overview-atmosphere, world-overview-concept o favicon",
+            },
+        },
+        "required": ["filepath"],
+    },
+)
+
+EDIT_IMAGE_SCHEMA = types.Tool(
+    name="edit_image",
+    description="Crea con Qwen una nueva versión de una imagen del mundo siguiendo una instrucción (necesita DASHSCOPE_API_KEY). Por defecto guarda el resultado como copia (<nombre>-v2.png) y conserva el original.",
+    inputSchema={
+        "type": "object",
+        "properties": {
+            "image_path": {
+                "type": "string",
+                "description": "Ruta a la imagen, o al fichero Markdown de la entrada cuya imagen se quiere editar",
+            },
+            "instruction": {
+                "type": "string",
+                "description": "Qué cambiar, en inglés porque se envía tal cual al generador. Ejemplo: 'make it night time, with torches lit along the walls'",
+            },
+            "replace": {
+                "type": "boolean",
+                "description": "Sustituye la imagen original en lugar de guardar una copia",
+                "default": False,
+            },
+            "aspect_ratio": {
+                "type": "string",
+                "description": "Relación de aspecto del resultado (por defecto, la que elija el modelo)",
+                "enum": ["1:1", "16:9", "9:16", "3:4", "4:3"],
+            },
+        },
+        "required": ["image_path", "instruction"],
     },
 )
 
@@ -365,29 +430,26 @@ ENTRY_TOOLS = [
 IMAGE_TOOLS = [
     GENERATE_IMAGE_FROM_MARKDOWN_FILE_SCHEMA,
     GENERATE_IMAGE_PROMPT_FOR_ENTRY_SCHEMA,
+    SAVE_IMAGE_FOR_ENTRY_SCHEMA,
+    EDIT_IMAGE_SCHEMA,
 ]
 
 SITE_TOOLS = [
     BUILD_STATIC_SITE_SCHEMA,
 ]
 
-# Complete tool list
-ALL_TOOLS = WORLD_TOOLS + TAXONOMY_TOOLS + ENTRY_TOOLS + SITE_TOOLS
+# Complete tool list. Image tools are always listed: the prompt and save tools
+# work without any key, and the generation tools explain how to configure Qwen.
+ALL_TOOLS = WORLD_TOOLS + TAXONOMY_TOOLS + ENTRY_TOOLS + IMAGE_TOOLS + SITE_TOOLS
 
 
-def get_all_tools(include_fal_tools: bool = False) -> list[types.Tool]:
-    """Get all tool schemas, optionally including FAL-dependent tools.
-
-    Args:
-        include_fal_tools: Whether to include tools that require FAL API
+def get_all_tools() -> list[types.Tool]:
+    """Get all tool schemas.
 
     Returns:
         List of all tool schemas
     """
-    tools = ALL_TOOLS.copy()
-    if include_fal_tools:
-        tools.extend(IMAGE_TOOLS)
-    return tools
+    return ALL_TOOLS.copy()
 
 
 def get_tools_by_category(category: str) -> list[types.Tool]:

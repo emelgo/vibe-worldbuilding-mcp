@@ -6,7 +6,7 @@ This test creates a complete world from concept to finished site, testing:
 - World instantiation with rich concept
 - Multiple taxonomy generation with custom guidelines
 - Multiple entries per taxonomy with auto-stub generation
-- Image generation (if FAL API available)
+- Image generation (if a Qwen key is configured)
 - Static site building with full navigation
 - Content validation and link checking
 
@@ -398,7 +398,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
             return False
 
     async def generate_images(self) -> bool:
-        """Generate images for key entries (if FAL API available)."""
+        """Generate images for key entries (if a Qwen key is configured)."""
         if self.skip_images:
             self.log("Skipping image generation (--skip-images)", "INFO")
             return True
@@ -446,7 +446,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
                     "SUCCESS",
                 )
             else:
-                self.log("⚠️ No images generated (likely missing FAL API key)", "INFO")
+                self.log("⚠️ No images generated (likely missing DASHSCOPE_API_KEY)", "INFO")
 
             return True  # Don't fail the test if images can't be generated
 

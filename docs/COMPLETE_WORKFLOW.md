@@ -175,6 +175,12 @@ Usa `generate_image_from_markdown_file` con las entradas que tengan prompt de im
 - **Coherencia de estilo automática**: usa automáticamente el estilo visual del mundo
 - **Orden de prioridad**: estilo del mundo > prompt de imagen > estilo por defecto
 - **Almacenamiento organizado**: las imágenes se guardan en `images/[taxonomía]/[entrada].png`
+- **Necesita clave de Qwen** (`DASHSCOPE_API_KEY`, del Token Plan o de pago por uso)
+
+Si el servidor no tiene clave pero el cliente sabe generar imágenes, genera la imagen con el cliente a partir del prompt de la entrada y guárdala con `save_image_for_entry` (ruta de fichero, URL o base64). Para la visión general, usa `image_name` con `world-overview-header`, `world-overview-atmosphere`, `world-overview-concept` o `favicon`.
+
+### 5.3 Retocar imágenes
+Usa `edit_image` con la imagen (o el fichero de la entrada) y una instrucción en inglés. Por defecto guarda una copia (`[entrada]-v2.png`); con `replace: true` sustituye el original.
 
 **Entradas a las que conviene poner imagen:**
 - La visión general del mundo (se crea automáticamente al instanciarlo)
