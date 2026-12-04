@@ -19,17 +19,20 @@ except ImportError:
 VERSION = "1.0.0"
 SERVER_NAME = "vibe-worldbuilding"
 
-# External API configuration
-FAL_API_URL = "https://fal.run/fal-ai/imagen4/preview"
-FAL_API_KEY = os.environ.get("FAL_KEY")
+# Image generation with Qwen (Alibaba Cloud Model Studio).
+# The key goes in DASHSCOPE_API_KEY (or QWEN_API_KEY). Token Plan keys start with
+# "sk-sp-" and use the Token Plan host; other keys use the pay-as-you-go
+# DashScope host. Both default to the Singapore region; QWEN_BASE_URL
+# (".../api/v1") overrides the host and QWEN_IMAGE_MODEL the model.
+QWEN_KEY_VARS = ("DASHSCOPE_API_KEY", "QWEN_API_KEY")
+QWEN_DEFAULT_IMAGE_MODEL = "qwen-image-3.0-pro"
+QWEN_TOKEN_PLAN_KEY_PREFIX = "sk-sp-"
+QWEN_TOKEN_PLAN_BASE_URL = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/api/v1"
+QWEN_PAYG_BASE_URL = "https://dashscope-intl.aliyuncs.com/api/v1"
+QWEN_GENERATION_PATH = "/services/aigc/multimodal-generation/generation"
 
-# Check for optional dependencies
-try:
-    import requests
-
-    FAL_AVAILABLE = True
-except ImportError:
-    FAL_AVAILABLE = False
+# Seconds to wait for an image API response
+IMAGE_REQUEST_TIMEOUT_SECONDS = 180
 
 # Default values
 DEFAULT_IMAGE_STYLE = "fantasy illustration"

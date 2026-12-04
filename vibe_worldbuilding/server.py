@@ -13,7 +13,7 @@ import mcp.types as types
 from mcp.server import NotificationOptions, Server
 from mcp.server.models import InitializationOptions
 
-from .config import FAL_AVAILABLE, SERVER_NAME, VERSION
+from .config import SERVER_NAME, VERSION
 
 # Import prompt handlers
 from .prompts.core import CORE_PROMPT_HANDLERS, handle_core_prompt
@@ -131,7 +131,7 @@ async def handle_get_prompt(
 @app.list_tools()
 async def handle_list_tools() -> list[types.Tool]:
     """List available worldbuilding tools."""
-    return get_all_tools(include_fal_tools=FAL_AVAILABLE)
+    return get_all_tools()
 
 
 @app.call_tool()

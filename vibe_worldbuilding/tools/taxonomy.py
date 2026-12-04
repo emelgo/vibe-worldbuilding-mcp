@@ -11,17 +11,11 @@ import mcp.types as types
 
 from ..config import (
     DESCRIPTION_SECTION,
-    FAL_API_KEY,
-    FAL_API_URL,
-    FAL_AVAILABLE,
     IMAGE_EXTENSION,
     MARKDOWN_EXTENSION,
     TAXONOMY_OVERVIEW_SUFFIX,
 )
 from ..utils.path_helpers import display_name, resolve_user_path, taxonomy_slug
-
-if FAL_AVAILABLE:
-    import requests
 
 
 async def create_taxonomy_with_llm_guidelines(arguments: dict[str, Any] | None) -> list[types.TextContent]:

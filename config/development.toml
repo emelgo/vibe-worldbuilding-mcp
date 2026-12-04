@@ -17,9 +17,8 @@ templates_directory = "./templates"
 test_worlds_directory = "./test-worlds"
 
 [external_apis]
-# FAL API configuration
-fal_api_url = "https://fal.run/fal-ai/imagen4/preview"
-fal_api_timeout = 60  # seconds
+# Qwen image generation (Alibaba Cloud Model Studio)
+qwen_image_timeout = 60  # seconds
 
 [build]
 timeout_seconds = 300

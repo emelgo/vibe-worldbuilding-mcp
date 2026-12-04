@@ -10,9 +10,6 @@ from typing import Any
 import mcp.types as types
 
 from ..config import (
-    FAL_API_KEY,
-    FAL_API_URL,
-    FAL_AVAILABLE,
     IMAGE_EXTENSION,
     MARKDOWN_EXTENSION,
     MAX_DESCRIPTION_LINES,
@@ -24,6 +21,7 @@ from ..utils.content_parsing import (
     extract_frontmatter,
 )
 from ..utils.path_helpers import display_name, resolve_user_path, taxonomy_slug
+from ..utils.qwen_images import image_generation_configured
 from .stub_generation import generate_stub_analysis
 from .utilities import (
     clean_name,
@@ -32,9 +30,6 @@ from .utilities import (
     get_existing_entries_with_descriptions,
     get_existing_taxonomies,
 )
-
-if FAL_AVAILABLE:
-    import requests
 
 
 async def create_world_entry(
@@ -126,7 +121,7 @@ async def create_world_entry(
                 taxonomy_context,
             )
 
-            # Generate optimized image prompt and image if FAL API is available
+            # Generate the image if Qwen is configured and the entry has an image_prompt
             image_info = await _generate_optimized_entry_image(
                 world_path,
                 clean_taxonomy,
@@ -226,7 +221,7 @@ async def _generate_optimized_entry_image(
     entry_content: str,
 ) -> str:
     """Generate an optimized image using the new prompt system."""
-    if not (FAL_AVAILABLE and FAL_API_KEY):
+    if not image_generation_configured():
         return ""
 
     try:
@@ -243,7 +238,7 @@ async def _generate_optimized_entry_image(
             "aspect_ratio": "1:1"
         })
         
-        if result and result[0].text.startswith("Successfully generated"):
+        if result and result[0].text.startswith("Imagen generada correctamente"):
             return f"\n4. Imagen optimizada generada: images/{clean_taxonomy}/{clean_entry}{IMAGE_EXTENSION}"
         
     except Exception:

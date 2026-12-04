@@ -14,19 +14,15 @@ import mcp.types as types
 from ..config import (
     DEFAULT_UNIQUE_SUFFIX,
     DESCRIPTION_SECTION,
-    FAL_API_KEY,
-    FAL_API_URL,
-    FAL_AVAILABLE,
     IMAGE_EXTENSION,
     MARKDOWN_EXTENSION,
     MAX_DESCRIPTION_LINES,
     TAXONOMY_OVERVIEW_SUFFIX,
     WORLD_DIRECTORIES,
 )
+from ..utils.image_storage import write_image
 from ..utils.path_helpers import display_name, get_worlds_base_dir, slugify
-
-if FAL_AVAILABLE:
-    import requests
+from ..utils.qwen_images import generate_image, image_generation_configured
 
 
 async def instantiate_world(
@@ -97,10 +93,10 @@ async def instantiate_world(
             world_path, world_name, world_content
         )
 
-        # Generate overview images and favicon if FAL API is available
+        # Generate overview images and favicon if Qwen is configured
         image_generation_info = ""
         favicon_info = ""
-        if FAL_API_KEY and FAL_AVAILABLE:
+        if image_generation_configured():
             image_generation_info = await _generate_overview_images(
                 world_path, world_name, world_content
             )
@@ -286,7 +282,7 @@ A medida que desarrolles tu mundo, irás identificando categorías clave que nec
 async def _generate_overview_images(
     world_path: Path, world_name: str, world_content: str
 ) -> str:
-    """Generate overview images for the world using FAL API.
+    """Generate overview images for the world with Qwen.
 
     Args:
         world_path: Path to the world directory
@@ -296,17 +292,9 @@ async def _generate_overview_images(
     Returns:
         Information string about generated images
     """
-    if not FAL_AVAILABLE:
-        return ""
-
     image_generation_info = ""
 
     try:
-        headers = {
-            "Authorization": f"Key {FAL_API_KEY}",
-            "Content-Type": "application/json",
-        }
-
         # Extract content elements for consistent image generation
         title, description = _extract_world_content_elements(world_name, world_content)
         
@@ -320,19 +308,19 @@ async def _generate_overview_images(
                 {
                     "name": "header",
                     "prompt": _create_world_image_prompt(world_style, title, description),
-                    "image_size": "landscape_16_9",
+                    "aspect_ratio": "16:9",
                     "filename": f"world-overview-header{IMAGE_EXTENSION}",
                 },
                 {
                     "name": "atmosphere",
                     "prompt": _create_world_image_prompt(world_style, title, description),
-                    "image_size": "square_hd",
+                    "aspect_ratio": "1:1",
                     "filename": f"world-overview-atmosphere{IMAGE_EXTENSION}",
                 },
                 {
                     "name": "concept",
                     "prompt": _create_world_image_prompt(world_style, title, description),
-                    "image_size": "square_hd",
+                    "aspect_ratio": "1:1",
                     "filename": f"world-overview-concept{IMAGE_EXTENSION}",
                 },
             ]
@@ -342,28 +330,27 @@ async def _generate_overview_images(
                 {
                     "name": "header",
                     "prompt": _create_world_image_prompt("epic fantasy book cover art, sweeping landscape", title, description),
-                    "image_size": "landscape_16_9",
+                    "aspect_ratio": "16:9",
                     "filename": f"world-overview-header{IMAGE_EXTENSION}",
                 },
                 {
                     "name": "atmosphere",
                     "prompt": _create_world_image_prompt("atmospheric impressionist painting", title, description),
-                    "image_size": "square_hd",
+                    "aspect_ratio": "1:1",
                     "filename": f"world-overview-atmosphere{IMAGE_EXTENSION}",
                 },
                 {
                     "name": "concept",
                     "prompt": _create_world_image_prompt("detailed concept art", title, description),
-                    "image_size": "square_hd",
+                    "aspect_ratio": "1:1",
                     "filename": f"world-overview-concept{IMAGE_EXTENSION}",
                 },
             ]
 
         for config in image_configs:
             success = await _generate_single_image(
-                headers,
                 config["prompt"],
-                config["image_size"],
+                config["aspect_ratio"],
                 world_path / "images" / config["filename"],
             )
             if success:
@@ -438,44 +425,24 @@ def _create_world_image_prompt(style: str, title: str, description: str) -> str:
 
 
 async def _generate_single_image(
-    headers: dict, prompt: str, image_size: str, output_path: Path
+    prompt: str, aspect_ratio: str, output_path: Path
 ) -> bool:
-    """Generate a single image using the FAL API.
+    """Generate a single image with Qwen and save it.
 
     Args:
-        headers: HTTP headers for the API request
-        prompt: Image generation prompt
-        image_size: FAL API image size parameter
+        prompt: Image generation prompt (in English)
+        aspect_ratio: Aspect ratio such as "1:1" or "16:9"
         output_path: Where to save the generated image
 
     Returns:
         True if successful, False otherwise
     """
     try:
-        payload = {
-            "prompt": prompt,
-            "image_size": image_size,
-            "num_images": 1,
-            "num_inference_steps": 28,
-            "guidance_scale": 3.5,
-            "enable_safety_checker": True,
-        }
-
-        response = requests.post(FAL_API_URL, headers=headers, json=payload)
-
-        if response.status_code == 200:
-            result = response.json()
-            if "images" in result and result["images"]:
-                image_url = result["images"][0]["url"]
-                image_response = requests.get(image_url)
-                if image_response.status_code == 200:
-                    with open(output_path, "wb") as f:
-                        f.write(image_response.content)
-                    return True
+        result = await generate_image(prompt, aspect_ratio)
+        write_image(output_path, result.data)
+        return True
     except Exception:
-        pass  # Silently fail for individual images
-
-    return False
+        return False  # Silently fail for individual images
 
 
 async def _generate_world_visual_style(
@@ -615,7 +582,7 @@ Cuando tengas el estilo, se guardará en `metadata/visual_style.txt` y se usará
 async def _generate_world_favicon(
     world_path: Path, world_name: str, world_content: str
 ) -> str:
-    """Generate a custom favicon for the world using FAL API.
+    """Generate a custom favicon for the world with Qwen.
 
     Args:
         world_path: Path to the world directory
@@ -625,15 +592,7 @@ async def _generate_world_favicon(
     Returns:
         Information string about favicon generation
     """
-    if not FAL_AVAILABLE:
-        return ""
-
     try:
-        headers = {
-            "Authorization": f"Key {FAL_API_KEY}",
-            "Content-Type": "application/json",
-        }
-
         # Create favicon-specific prompt using world style if available
         style_file = world_path / "metadata" / "visual_style.txt"
         if style_file.exists():
@@ -643,41 +602,12 @@ async def _generate_world_favicon(
         else:
             favicon_prompt = _create_favicon_prompt(world_name, world_content)
 
-        # Generate favicon with proper size constraints
-        payload = {
-            "prompt": favicon_prompt,
-            "image_size": "square_hd",  # 1024x1024 square format
-            "num_images": 1,
-            "num_inference_steps": 28,
-            "guidance_scale": 3.5,
-            "enable_safety_checker": True,
-        }
-
-        response = requests.post(FAL_API_URL, headers=headers, json=payload)
-
-        if response.status_code == 200:
-            result = response.json()
-            if "images" in result and result["images"]:
-                image_url = result["images"][0]["url"]
-                image_response = requests.get(image_url)
-                if image_response.status_code == 200:
-                    # Save favicon in the images directory
-                    favicon_path = world_path / "images" / "favicon.png"
-                    with open(favicon_path, "wb") as f:
-                        f.write(image_response.content)
-
-                    return "\n- Favicon personalizado generado: favicon.png"
-                else:
-                    return f"\n\nNota: falló la descarga del favicon: HTTP {image_response.status_code}"
-            else:
-                return f"\n\nNota: falló la generación del favicon: la API no devolvió imágenes"
-        else:
-            return f"\n\nNota: falló la generación del favicon: la API devolvió HTTP {response.status_code} - {response.text[:200]}"
+        result = await generate_image(favicon_prompt, "1:1")
+        write_image(world_path / "images" / "favicon.png", result.data)
+        return "\n- Favicon personalizado generado: favicon.png"
 
     except Exception as e:
         return f"\n\nNota: se intentó generar el favicon, pero falló: {str(e)}"
-
-    return "\n\nNota: falló la generación del favicon: error desconocido"
 
 
 def _create_favicon_prompt(world_name: str, world_content: str) -> str:
