@@ -19,6 +19,7 @@ from ..config import (
     IMAGE_EXTENSION,
     MARKDOWN_EXTENSION,
     MAX_DESCRIPTION_LINES,
+    TAXONOMY_OVERVIEW_SUFFIX,
     WORLD_DIRECTORIES,
 )
 
@@ -72,6 +73,11 @@ async def instantiate_world(
         with open(overview_file, "w", encoding="utf-8") as f:
             f.write(world_content)
         created_folders.append(str(overview_file.relative_to(Path(base_directory))))
+
+        # Create overview files and entry folders for the initial taxonomies
+        created_folders.extend(
+            _create_initial_taxonomies(world_path, taxonomies, Path(base_directory))
+        )
 
         # Create project README
         readme_file = _create_world_readme(world_path, world_name, taxonomies)
@@ -159,6 +165,58 @@ def _create_world_structure(
         created_folders.append(str(folder_path.relative_to(base_path)))
 
     return world_path, created_folders
+
+
+def _create_initial_taxonomies(
+    world_path: Path, taxonomies: list, base_path: Path
+) -> list[str]:
+    """Create a basic overview file and entries folder for each initial taxonomy.
+
+    create_world_entry requires taxonomies/<name>-overview.md to exist, so the
+    taxonomies passed to instantiate_world must be materialized on disk. The
+    overview holds only the description; create_taxonomy can later overwrite it
+    with LLM-generated guidelines.
+
+    Args:
+        world_path: Path to the world directory
+        taxonomies: List of taxonomy dicts (name, description) or plain names
+        base_path: Base directory used to build relative paths for the report
+
+    Returns:
+        List of created paths, relative to base_path
+    """
+    created = []
+    taxonomies_dir = world_path / "taxonomies"
+    taxonomies_dir.mkdir(exist_ok=True)
+
+    for taxonomy in taxonomies or []:
+        if isinstance(taxonomy, dict):
+            name = str(taxonomy.get("name", "")).strip()
+            description = str(taxonomy.get("description", "")).strip()
+        else:
+            name, description = str(taxonomy).strip(), ""
+        if not name:
+            continue
+
+        clean_taxonomy = name.lower().replace(" ", "-").replace("_", "-")
+
+        entries_dir = world_path / "entries" / clean_taxonomy
+        entries_dir.mkdir(parents=True, exist_ok=True)
+        created.append(str(entries_dir.relative_to(base_path)))
+
+        overview_path = (
+            taxonomies_dir
+            / f"{clean_taxonomy}{TAXONOMY_OVERVIEW_SUFFIX}{MARKDOWN_EXTENSION}"
+        )
+        if not overview_path.exists():
+            overview_path.write_text(
+                f"# {name.title()} - Taxonomy Overview\n\n"
+                f"## Description\n{description or name}\n",
+                encoding="utf-8",
+            )
+            created.append(str(overview_path.relative_to(base_path)))
+
+    return created
 
 
 def _create_world_readme(world_path: Path, world_name: str, taxonomies: list) -> Path:
