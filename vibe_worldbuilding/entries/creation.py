@@ -50,11 +50,6 @@ async def create_world_entry(
     Returns:
         List containing success message with entry details and optional stub analysis
     """
-    # LOGGING: Validate that new code is being executed
-    import datetime
-    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    print(f"[{timestamp}] VALIDATION LOG: create_world_entry called with new validation code")
-    
     if not arguments:
         return [types.TextContent(type="text", text="Error: No arguments provided")]
 
@@ -63,8 +58,6 @@ async def create_world_entry(
     entry_name = arguments.get("entry_name", "")
     entry_content = arguments.get("entry_content", "")
     
-    print(f"[{timestamp}] VALIDATION LOG: taxonomy='{taxonomy}', entry_name='{entry_name}', has_content={bool(entry_content.strip())}")
-
     if not all([world_directory, taxonomy, entry_name]):
         return [
             types.TextContent(
@@ -88,14 +81,11 @@ async def create_world_entry(
         clean_entry = clean_name(entry_name)
 
         # Check if taxonomy exists before proceeding
-        taxonomy_overview_file = world_path / "taxonomies" / f"{clean_taxonomy}{TAXONOMY_OVERVIEW_SUFFIX}.md"
-        print(f"[{timestamp}] VALIDATION LOG: checking taxonomy file: {taxonomy_overview_file}")
-        print(f"[{timestamp}] VALIDATION LOG: file exists: {taxonomy_overview_file.exists()}")
+        taxonomy_overview_file = world_path / "taxonomies" / f"{clean_taxonomy}{TAXONOMY_OVERVIEW_SUFFIX}{MARKDOWN_EXTENSION}"
         
         if not taxonomy_overview_file.exists():
             existing_taxonomies = get_existing_taxonomies(world_path)
             taxonomy_list = ", ".join(existing_taxonomies) if existing_taxonomies else "None"
-            print(f"[{timestamp}] VALIDATION LOG: TAXONOMY VALIDATION FAILED - returning error")
             return [
                 types.TextContent(
                     type="text",
@@ -103,8 +93,6 @@ async def create_world_entry(
                 )
             ]
         
-        print(f"[{timestamp}] VALIDATION LOG: taxonomy validation passed, continuing...")
-
         # Extract taxonomy context if available
         taxonomy_context = extract_taxonomy_context(world_path, clean_taxonomy)
 
