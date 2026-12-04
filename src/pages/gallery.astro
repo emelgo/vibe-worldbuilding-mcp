@@ -4,7 +4,7 @@ import { readdir, readFile } from 'fs/promises';
 import { join, basename, extname } from 'path';
 
 // Get world info and images from the symlinked content
-let worldTitle = 'World';
+let worldTitle = 'Mundo';
 let images: Array<{
   src: string;
   alt: string;
@@ -60,10 +60,10 @@ try {
             // This is an image file
             const relativePath = `/images/${category ? category + '/' : ''}${item.name}`;
             const fileName = basename(item.name, extname(item.name));
-            const displayName = fileName.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            const displayName = fileName.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase());
             
             const categoryName = category || 'General';
-            const categoryDisplay = categoryName.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+            const categoryDisplay = categoryName.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase());
             
             // Determine the source link and type
             let entryLink: string | undefined;
@@ -74,13 +74,13 @@ try {
               // This is a world overview image
               entryLink = '/';
               entryType = 'overview';
-              description = `${displayName} - Click to view world overview`;
+              description = `${displayName} - Pulsa para ver la visión general del mundo`;
             } else if (fileName.endsWith('-taxonomy')) {
               // This is a taxonomy overview image
               const taxonomyName = fileName.replace('-taxonomy', '');
               entryLink = `/taxonomies/${taxonomyName}`;
               entryType = 'taxonomy';
-              description = `${displayName} - Click to view ${categoryDisplay} taxonomy`;
+              description = `${displayName} - Pulsa para ver la taxonomía ${categoryDisplay}`;
             } else if (category && category !== 'General') {
               // This should be an entry image - check if corresponding entry exists
               try {
@@ -94,7 +94,7 @@ try {
                 if (matchingEntry) {
                   entryLink = `/taxonomies/${category}/entries/${fileName}`;
                   entryType = 'entry';
-                  description = `${displayName} - Click to view entry`;
+                  description = `${displayName} - Pulsa para ver la entrada`;
                 }
               } catch {
                 // Entry directory doesn't exist or other error
@@ -141,30 +141,30 @@ const imagesByCategory = images.reduce((acc, img) => {
 }, {} as Record<string, typeof images>);
 ---
 
-<Layout title={`Gallery - ${worldTitle}`} description={`Visual gallery of ${worldTitle}`}>
+<Layout title={`Galería - ${worldTitle}`} description={`Galería visual de ${worldTitle}`}>
   <div style="padding: 2rem; padding-bottom: 0;">
     <div class="world-header">
       <nav style="margin-bottom: 1rem;">
-        <a href="/" style="color: #666; text-decoration: none;">Home</a>
+        <a href="/" style="color: #666; text-decoration: none;">Inicio</a>
         <span style="color: #ccc; margin: 0 0.5rem;">›</span>
-        <span style="color: #333;">Gallery</span>
+        <span style="color: #333;">Galería</span>
       </nav>
-      <h1>Gallery</h1>
-      <p style="color: #666;">Visual exploration of {worldTitle}</p>
+      <h1>Galería</h1>
+      <p style="color: #666;">Exploración visual de {worldTitle}</p>
     </div>
   </div>
 
   <div style="padding: 2rem;">
     {images.length === 0 ? (
       <div style="text-align: center; padding: 4rem; color: #666;">
-        <h2>No images found</h2>
-        <p>Generate some images for your world entries to see them here!</p>
+        <h2>No hay imágenes</h2>
+        <p>¡Genera imágenes para las entradas de tu mundo y aparecerán aquí!</p>
       </div>
     ) : (
       <>
         <div style="margin-bottom: 2rem;">
           <p style="color: #666; font-size: 0.9em;">
-            Showing {images.length} images across {Object.keys(imagesByCategory).length} categories
+            {images.length} imágenes en {Object.keys(imagesByCategory).length} categorías
           </p>
         </div>
 
@@ -193,7 +193,7 @@ const imagesByCategory = images.reduce((acc, img) => {
                       <div style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.8); color: white; padding: 6px 10px; border-radius: 6px; font-size: 0.85em; opacity: 0.9; transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
                            onmouseover="this.style.opacity='1'; this.style.transform='scale(1.05)';"
                            onmouseout="this.style.opacity='0.9'; this.style.transform='scale(1)';">
-                        🔍 Click to expand
+                        🔍 Pulsa para ampliar
                       </div>
                     </div>
                     <div style="padding: 1rem;">
@@ -256,7 +256,7 @@ const imagesByCategory = images.reduce((acc, img) => {
           <div id="imageActions" style="margin-bottom: 1rem;"></div>
           <div style="font-size: 0.8rem; color: #999; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.8rem;">
             <div style="margin-bottom: 0.4rem;"><span id="imageCounter"></span></div>
-            <div style="font-size: 0.75rem;">ESC to close • ← → navigate</div>
+            <div style="font-size: 0.75rem;">ESC para cerrar • ← → para navegar</div>
           </div>
         </div>
         
@@ -313,7 +313,7 @@ const imagesByCategory = images.reduce((acc, img) => {
     img.alt = image.alt;
     title.textContent = image.title;
     description.textContent = image.description || '';
-    counter.textContent = `${currentImageIndex + 1} of ${allImages.length}`;
+    counter.textContent = `${currentImageIndex + 1} de ${allImages.length}`;
     
     // Add source link if available
     if (image.entryLink) {
@@ -321,7 +321,7 @@ const imagesByCategory = images.reduce((acc, img) => {
         <a href="${image.entryLink}" style="color: #4CAF50; text-decoration: none; background: rgba(76,175,80,0.25); padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(76,175,80,0.4); transition: all 0.2s ease; display: inline-block; font-weight: 500; font-size: 0.85rem;"
            onmouseover="this.style.background='rgba(76,175,80,0.35)'; this.style.transform='translateY(-1px)'; this.style.boxShadow='0 3px 8px rgba(76,175,80,0.3)';"
            onmouseout="this.style.background='rgba(76,175,80,0.25)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-          ${image.entryType === 'entry' ? '→ View Entry' : image.entryType === 'taxonomy' ? '📁 View Taxonomy' : '🏠 View Overview'}
+          ${image.entryType === 'entry' ? '→ Ver entrada' : image.entryType === 'taxonomy' ? '📁 Ver taxonomía' : '🏠 Ver visión general'}
         </a>
       `;
     } else {

@@ -54,12 +54,12 @@ A mystical realm where shadow magic and elemental forces collide. The realm is r
         # Extract world directory from result
         world_directory = None
         for content in result:
-            if "Full path:" in content.text:
+            if "Ruta completa:" in content.text:
                 # Extract the path from the line that contains "Full path: /path/to/world"
                 lines = content.text.split("\n")
                 for line in lines:
-                    if line.startswith("Full path:"):
-                        world_directory = line.replace("Full path:", "").strip()
+                    if line.startswith("Ruta completa:"):
+                        world_directory = line.replace("Ruta completa:", "").strip()
                         break
                 break
 

@@ -10,6 +10,7 @@ from typing import Any
 import mcp.types as types
 
 from ..config import (
+    DESCRIPTION_SECTION,
     FAL_API_KEY,
     FAL_API_URL,
     FAL_AVAILABLE,
@@ -35,7 +36,7 @@ async def create_taxonomy_with_llm_guidelines(arguments: dict[str, Any] | None) 
         List containing either guidelines prompt OR creation confirmation
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     world_directory = arguments.get("world_directory", "")
     taxonomy_name = arguments.get("taxonomy_name", "")
@@ -46,7 +47,7 @@ async def create_taxonomy_with_llm_guidelines(arguments: dict[str, Any] | None) 
         return [
             types.TextContent(
                 type="text",
-                text="Error: world_directory, taxonomy_name, and taxonomy_description are required",
+                text="Error: world_directory, taxonomy_name y taxonomy_description son obligatorios",
             )
         ]
 
@@ -56,7 +57,7 @@ async def create_taxonomy_with_llm_guidelines(arguments: dict[str, Any] | None) 
         
         return [types.TextContent(type="text", text=f"""{guidelines_prompt}
 
-**Next Step:** After you generate the guidelines above, call this tool again with the same parameters plus your generated guidelines in the `llm_generated_guidelines` parameter to create the taxonomy.""")]
+**Siguiente paso:** cuando hayas generado las directrices, vuelve a llamar a esta herramienta con los mismos parámetros y tus directrices en el parámetro `llm_generated_guidelines` para crear la taxonomía.""")]
 
     # Otherwise, create the taxonomy with the LLM-generated guidelines
     return await _create_taxonomy_structure(
@@ -78,7 +79,7 @@ async def create_taxonomy(arguments: dict[str, Any] | None) -> list[types.TextCo
         List containing either guidelines prompt or creation confirmation
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     world_directory = arguments.get("world_directory", "")
     taxonomy_name = arguments.get("taxonomy_name", "")
@@ -89,7 +90,7 @@ async def create_taxonomy(arguments: dict[str, Any] | None) -> list[types.TextCo
         return [
             types.TextContent(
                 type="text",
-                text="Error: world_directory, taxonomy_name, and taxonomy_description are required",
+                text="Error: world_directory, taxonomy_name y taxonomy_description son obligatorios",
             )
         ]
 
@@ -129,7 +130,7 @@ async def _create_taxonomy_structure(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
@@ -151,15 +152,15 @@ async def _create_taxonomy_structure(
         )
 
         # Build the complete taxonomy overview content
-        overview_content = f"""# {taxonomy_name.title()} - Taxonomy Overview
+        overview_content = f"""# {taxonomy_name.title()}: visión general de la taxonomía
 
-## Description
+## {DESCRIPTION_SECTION}
 {taxonomy_description}
 
 {custom_guidelines}
 
-## Writing Philosophy
-These guidelines serve as flexible frameworks rather than rigid templates. Each entry should be crafted to tell its unique story while maintaining consistency with the world's established tone and feel. Prioritize engaging, immersive writing that brings each element to life through vivid details, interesting perspectives, and natural connections to other world elements.
+## Filosofía de escritura
+Estas directrices son marcos flexibles, no plantillas rígidas. Cada entrada debe contar su propia historia manteniendo la coherencia con el tono y la sensación del mundo. Prioriza una escritura atractiva e inmersiva que dé vida a cada elemento con detalles vívidos, perspectivas interesantes y conexiones naturales con otros elementos del mundo.
 """
 
         with open(taxonomy_overview_path, "w", encoding="utf-8") as f:
@@ -172,68 +173,70 @@ These guidelines serve as flexible frameworks rather than rigid templates. Each 
         return [
             types.TextContent(
                 type="text",
-                text=f"Successfully created taxonomy '{taxonomy_name}'!\n\nCreated files:\n- Overview: {relative_overview_path}\n- Entries directory: {relative_entries_path}\n\nThe taxonomy is now ready for creating entries. Use the create_world_entry tool to add specific {taxonomy_name.lower()} entries.",
+                text=f"¡Taxonomía '{taxonomy_name}' creada correctamente!\n\nFicheros creados:\n- Visión general: {relative_overview_path}\n- Carpeta de entradas: {relative_entries_path}\n\nLa taxonomía ya está lista para crear entradas. Usa la herramienta create_world_entry para añadir entradas de {taxonomy_name.lower()}.",
             )
         ]
 
     except Exception as e:
         return [
-            types.TextContent(type="text", text=f"Error creating taxonomy: {str(e)}")
+            types.TextContent(type="text", text=f"Error al crear la taxonomía: {str(e)}")
         ]
 
 
 def _create_guidelines_prompt(taxonomy_name: str, taxonomy_description: str) -> str:
     """Create a comprehensive prompt for LLM to generate flexible taxonomy guidelines."""
-    return f"""# Taxonomy Guidelines Generation
+    return f"""# Generación de directrices de taxonomía
 
-## Task
-Generate flexible entry structure guidelines for a taxonomy called "{taxonomy_name}" with this description: {taxonomy_description}
+## Tarea
+Genera directrices flexibles de estructura de entradas para una taxonomía llamada "{taxonomy_name}" con esta descripción: {taxonomy_description}
 
-## Core Philosophy
-These guidelines should serve as **flexible frameworks** rather than rigid templates. Writers should feel empowered to adapt the structure to best serve each individual entry's unique needs and story.
+**Escribe todo en español.**
 
-## Required Output Format
+## Filosofía central
+Estas directrices deben ser **marcos flexibles**, no plantillas rígidas. Quien escriba debe sentirse libre de adaptar la estructura a lo que mejor sirva a la historia de cada entrada.
 
-Please generate the complete guidelines using this exact structure:
+## Formato de salida obligatorio
+
+Genera las directrices completas con esta estructura exacta:
 
 ```markdown
-## Entry Guidelines for {taxonomy_name.title()}
-These guidelines provide a flexible framework - adapt sections as needed for each entry's unique story.
+## Directrices de entrada para {taxonomy_name.title()}
+Estas directrices ofrecen un marco flexible: adapta las secciones a la historia de cada entrada.
 
-### Core Elements (Include Most)
-- **[Section Name]** - [What this typically covers, with flexibility notes]
-- **[Section Name]** - [What this typically covers, with flexibility notes]
-- **[Section Name]** - [What this typically covers, with flexibility notes]
+### Elementos principales (incluye la mayoría)
+- **[Nombre de la sección]**: [qué suele cubrir, con notas de flexibilidad]
+- **[Nombre de la sección]**: [qué suele cubrir, con notas de flexibilidad]
+- **[Nombre de la sección]**: [qué suele cubrir, con notas de flexibilidad]
 
-### Additional Elements (Use When Relevant)
-- **[Section Name]** - [When this adds value to the entry]
-- **[Section Name]** - [When this adds value to the entry]
-- **[Section Name]** - [When this adds value to the entry]
+### Elementos adicionales (úsalos cuando aporten)
+- **[Nombre de la sección]**: [cuándo aporta valor a la entrada]
+- **[Nombre de la sección]**: [cuándo aporta valor a la entrada]
+- **[Nombre de la sección]**: [cuándo aporta valor a la entrada]
 
-## Writing Guidelines
-- **Length**: Target 300-400 words for initial entries (expand if the story demands it)
-- **Voice**: Favor engaging, immersive writing over bland description
-- **Style**: Mix documentary precision with narrative flair - include quotes, in-world documents, interesting perspectives
-- **Connections**: Weave in references to existing entries naturally
-- **Personality**: Each entry should feel distinctive and memorable
+## Pautas de escritura
+- **Extensión**: unas 300-400 palabras para las entradas iniciales (amplía si la historia lo pide)
+- **Voz**: mejor una escritura atractiva e inmersiva que una descripción sosa
+- **Estilo**: mezcla precisión documental con garra narrativa; incluye citas, documentos del mundo y perspectivas interesantes
+- **Conexiones**: integra de forma natural referencias a entradas existentes
+- **Personalidad**: cada entrada debe ser distintiva y memorable
 
-## Content Approach
-- Use in-world quotes, documents, or observations when they enhance the entry
-- Include specific, vivid details that bring the element to life
-- Show relationships and conflicts rather than just listing them
-- Write from interesting angles - a scholar's notes, a traveler's account, conflicting reports
-- Make each entry feel like it has personality and history
+## Enfoque del contenido
+- Usa citas, documentos u observaciones del propio mundo cuando enriquezcan la entrada
+- Incluye detalles concretos y vívidos que den vida al elemento
+- Muestra relaciones y conflictos en lugar de solo enumerarlos
+- Escribe desde ángulos interesantes: las notas de un erudito, el relato de un viajero, informes contradictorios
+- Haz que cada entrada parezca tener personalidad e historia propias
 ```
 
-## Guidelines for Your Response
-- Emphasize **flexibility** - these are guides, not rigid rules
-- Focus on what makes compelling, engaging entries for this taxonomy type
-- Consider unique storytelling approaches appropriate to this element type
-- Suggest 3-4 core elements and 3-4 additional elements
-- Encourage creative, immersive writing approaches
-- Think about what would make entries in this taxonomy memorable and distinctive
+## Pautas para tu respuesta
+- Destaca la **flexibilidad**: son guías, no reglas rígidas
+- Céntrate en lo que hace atractivas las entradas de este tipo de taxonomía
+- Considera enfoques narrativos propios de este tipo de elemento
+- Propón 3-4 elementos principales y 3-4 adicionales
+- Fomenta una escritura creativa e inmersiva
+- Piensa en qué haría memorables y distintivas las entradas de esta taxonomía
 
-Generate the complete guidelines now:"""
+Genera ahora las directrices completas:"""
 
 
 # Tool router for taxonomy operations

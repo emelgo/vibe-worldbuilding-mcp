@@ -78,35 +78,35 @@ async def handle_list_prompts() -> list[types.Prompt]:
     return [
         types.Prompt(
             name="start-worldbuilding",
-            description="Begin a new world project with structured guidance",
+            description="Empezar un nuevo proyecto de mundo con una guía estructurada",
         ),
         types.Prompt(
             name="continue-worldbuilding",
-            description="Resume work on an existing world project",
+            description="Retomar el trabajo en un proyecto de mundo existente",
         ),
         types.Prompt(
             name="world-foundation",
-            description="Develop the core concepts and foundation of your world",
+            description="Desarrollar los conceptos centrales y los cimientos de tu mundo",
         ),
         types.Prompt(
             name="taxonomy",
-            description="Create classification systems for world elements",
+            description="Crear sistemas de clasificación para los elementos del mundo",
         ),
         types.Prompt(
             name="world-entry",
-            description="Create detailed entries for specific world elements",
+            description="Crear entradas detalladas para elementos concretos del mundo",
         ),
         types.Prompt(
             name="consistency-review",
-            description="Check your world for logical consistency and coherence",
+            description="Revisar la coherencia lógica de tu mundo",
         ),
         types.Prompt(
             name="entry-revision",
-            description="Revise and improve existing world entries",
+            description="Revisar y mejorar entradas existentes del mundo",
         ),
         types.Prompt(
             name="workflow",
-            description="Get guidance on the overall worldbuilding process",
+            description="Obtener orientación sobre el proceso de worldbuilding",
         ),
     ]
 
@@ -157,7 +157,7 @@ async def handle_call_tool(
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error executing tool '{name}': {str(e)}"
+                type="text", text=f"Error al ejecutar la herramienta '{name}': {str(e)}"
             )
         ]
 

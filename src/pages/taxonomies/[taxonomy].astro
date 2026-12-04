@@ -29,7 +29,7 @@ const { taxonomy } = Astro.params;
 
 // Read taxonomy overview
 let taxonomyContent = '';
-let taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Unknown Taxonomy';
+let taxonomyTitle = taxonomy?.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase()) || 'Taxonomía desconocida';
 try {
   const taxonomyPath = join(process.cwd(), 'src/content/taxonomies', `${taxonomy}-overview.md`);
   const rawContent = await readFile(taxonomyPath, 'utf-8');
@@ -53,7 +53,7 @@ try {
     .replace(/^(?!<)(.+)$/gm, '<p>$1</p>')
     .replace(/<p><\/p>/g, '');
 } catch {
-  taxonomyContent = `<h1>${taxonomyTitle}</h1><p>Taxonomy overview not found.</p>`;
+  taxonomyContent = `<h1>${taxonomyTitle}</h1><p>No se encuentra la visión general de la taxonomía.</p>`;
 }
 
 // Get all taxonomies with their entries for sidebar
@@ -126,7 +126,7 @@ try {
 }
 
 // Get world title from overview
-let worldTitle = 'World';
+let worldTitle = 'Mundo';
 try {
   const overviewPath = join(process.cwd(), 'src/content/overview', 'world-overview.md');
   const worldOverview = await readFile(overviewPath, 'utf-8');
@@ -139,22 +139,22 @@ try {
 }
 ---
 
-<Layout title={`${taxonomyTitle} - ${worldTitle}`} description={`${taxonomyTitle} taxonomy in ${worldTitle}`}>
+<Layout title={`${taxonomyTitle} - ${worldTitle}`} description={`Taxonomía ${taxonomyTitle} de ${worldTitle}`}>
   <div style="padding: 2rem; padding-bottom: 0;">
     <div class="world-header">
       <nav style="margin-bottom: 1rem;">
-        <a href="/" style="color: #666; text-decoration: none;">Home</a>
+        <a href="/" style="color: #666; text-decoration: none;">Inicio</a>
         <span style="color: #ccc; margin: 0 0.5rem;">›</span>
         <span style="color: #333;">{taxonomyTitle}</span>
       </nav>
       <h1>{taxonomyTitle}</h1>
-      <p style="color: #666;">Topic in {worldTitle}</p>
+      <p style="color: #666;">Tema de {worldTitle}</p>
     </div>
 
     {taxonomyImagePath && (
       <img 
         src={taxonomyImagePath} 
-        alt={`${taxonomyTitle} taxonomy`}
+        alt={`Taxonomía ${taxonomyTitle}`}
         class="content-image"
         style="max-height: 300px; object-fit: cover; width: 100%;"
       />
@@ -163,23 +163,23 @@ try {
 
   <div style="display: grid; gap: 2rem; grid-template-columns: 300px 1fr; margin-top: 2rem;">
     <aside style="background: #f8f9fa; padding: 1.5rem; border-right: 1px solid #e0e0e0; height: 100vh; position: sticky; top: 0; overflow-y: auto;">
-      <h3 style="margin-top: 0;">Navigate This World</h3>
+      <h3 style="margin-top: 0;">Explora este mundo</h3>
       
       <div style="margin-bottom: 2rem;">
-        <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Overview</h4>
+        <h4 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: #333;">Visión general</h4>
         <div style="padding: 0.5rem; background: #f0f0f0; border-radius: 4px;">
           <a 
             href="/"
             style="color: #666; text-decoration: none; font-size: 0.9em;"
           >
-            {worldTitle} Overview
+            Visión general de {worldTitle}
           </a>
         </div>
       </div>
 
       {allTaxonomies.length > 0 && (
         <div style="margin-bottom: 2rem;">
-          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Taxonomies</h4>
+          <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #333;">Taxonomías</h4>
           {allTaxonomies.map(taxonomyItem => (
             <div style="margin-bottom: 1rem; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden;">
               <div style={`background: ${taxonomyItem.name === taxonomy ? '#e3f2fd' : '#fafafa'}; padding: 0.75rem; border-bottom: 1px solid #e0e0e0; ${taxonomyItem.name === taxonomy ? 'border-left: 3px solid #2196f3;' : ''}`}>
@@ -187,7 +187,7 @@ try {
                   href={`/taxonomies/${taxonomyItem.name}`}
                   style={`color: ${taxonomyItem.name === taxonomy ? '#1976d2' : '#1976d2'}; text-decoration: none; font-weight: ${taxonomyItem.name === taxonomy ? '600' : '500'}; display: block;`}
                 >
-                  {taxonomyItem.name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                  {taxonomyItem.name.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                   {taxonomyItem.name === taxonomy && (
                     <span style="font-size: 0.8em; color: #666; font-weight: normal; margin-left: 0.5rem;">
                       (Current)
@@ -204,14 +204,14 @@ try {
                       onmouseover="this.style.backgroundColor='#f0f8ff'; this.style.color='#333';"
                       onmouseout="this.style.backgroundColor='transparent'; this.style.color='#666';"
                     >
-                      {entry.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                      {entry.replace(/-/g, ' ').replace(/(^|\s)\S/g, l => l.toUpperCase())}
                     </a>
                   ))}
                 </div>
               )}
               {taxonomyItem.entries.length === 0 && (
                 <div style="padding: 0.5rem; color: #999; font-size: 0.85em; font-style: italic;">
-                  No entries yet
+                  Aún no hay entradas
                 </div>
               )}
             </div>

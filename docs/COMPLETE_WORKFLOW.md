@@ -1,286 +1,286 @@
-# Complete Worldbuilding Workflow
+# Flujo completo de worldbuilding
 
-This document outlines the full end-to-end process for creating a complete world using the Vibe Worldbuilding MCP system.
+Este documento describe el proceso completo, de principio a fin, para crear un mundo entero con el sistema Vibe Worldbuilding MCP.
 
-## Overview
+## Visión general
 
-The complete workflow takes a world from initial concept to a fully realized, consistent, and published world with:
-- Rich world overview and foundation
-- Multiple taxonomies with custom guidelines
-- 20-30+ detailed entries across all taxonomies
-- Auto-generated stub entries for referenced entities
-- Consistency analysis and improvements
-- Generated images for key concepts
-- Static website for exploration
+El flujo completo lleva un mundo desde el concepto inicial hasta un mundo desarrollado, coherente y publicado, con:
+- Una visión general y una fundación del mundo ricas
+- Varias taxonomías con directrices personalizadas
+- Más de 20-30 entradas detalladas repartidas entre todas las taxonomías
+- Entradas esbozo generadas automáticamente para las entidades mencionadas
+- Análisis de coherencia y mejoras
+- Imágenes generadas de los conceptos clave
+- Una web estática para explorarlo
 
-## Phase 1: World Foundation
+## Fase 1: Fundación del mundo
 
-### 1.1 Create World Structure
-Use `instantiate_world` with:
-- Compelling world name
-- Rich 3-4 paragraph world overview
-- 4-6 initial taxonomies that capture the world's core elements
+### 1.1 Crear la estructura del mundo
+Usa `instantiate_world` con:
+- Un nombre de mundo atractivo
+- Una visión general rica, de 3 o 4 párrafos
+- 4-6 taxonomías iniciales que recojan los elementos centrales del mundo
 
-**Example tool call:**
+**Ejemplo de llamada:**
 ```
 mcp__vibe-worldbuilding__instantiate_world
-Parameters:
-- world_name: "The Crimson Archipelago"
-- world_content: "A vast ocean world of floating islands connected by crimson coral bridges..."
+Parámetros:
+- world_name: "El Archipiélago Carmesí"
+- world_content: "Un vasto mundo oceánico de islas flotantes unidas por puentes de coral carmesí..."
 - taxonomies: [
-    {"name": "Sky Islands", "description": "Major floating landmasses and their unique characteristics"},
-    {"name": "Coral Architects", "description": "The mysterious beings who shape the living bridges"},
-    {"name": "Wind Ships", "description": "Vessels that navigate the aerial currents between islands"}
+    {"name": "Islas del Cielo", "description": "Las principales masas de tierra flotantes y sus rasgos únicos"},
+    {"name": "Arquitectos del Coral", "description": "Los misteriosos seres que dan forma a los puentes vivos"},
+    {"name": "Naves de Viento", "description": "Embarcaciones que surcan las corrientes aéreas entre las islas"}
   ]
 - base_directory: "./example_worlds"
 ```
 
-This automatically:
-- Creates world directory structure with metadata folder
-- Generates visual style prompt based on world themes
-- Creates overview images and favicon
-- Sets up taxonomy folders
+Esto, automáticamente:
+- Crea la estructura de carpetas del mundo, con la carpeta de metadatos
+- Genera una solicitud de estilo visual a partir de los temas del mundo
+- Crea las imágenes de la visión general y el favicon
+- Prepara las carpetas de las taxonomías
 
-**Example taxonomies for fantasy worlds:**
-- Characters/Heroes/Inhabitants
-- Locations/Realms/Places
-- Magic Systems/Powers/Abilities
-- Artifacts/Items/Relics
-- Organizations/Factions/Groups
-- Creatures/Monsters/Beings
+**Ejemplos de taxonomías para mundos de fantasía:**
+- Personajes / Héroes / Habitantes
+- Lugares / Reinos / Parajes
+- Sistemas de magia / Poderes / Habilidades
+- Artefactos / Objetos / Reliquias
+- Organizaciones / Facciones / Grupos
+- Criaturas / Monstruos / Seres
 
-### 1.2 Generate Visual Style
-After world creation:
-1. Review the generated visual style request in `metadata/visual_style_request.md`
-2. Generate a 2-3 sentence visual style description that captures the world's aesthetic
-3. Save it to `metadata/visual_style.txt` using Claude Code's Write tool
+### 1.2 Generar el estilo visual
+Después de crear el mundo:
+1. Revisa la solicitud de estilo visual generada en `metadata/visual_style_request.md`
+2. Genera una descripción de estilo visual de 2 o 3 frases que capture la estética del mundo. Escríbela en inglés, porque se envía tal cual al generador de imágenes
+3. Guárdala en `metadata/visual_style.txt` con la herramienta Write de Claude Code
 
-**Example visual styles:**
+**Ejemplos de estilos visuales:**
 - "Epic fantasy oil painting style with rich earth tones and golden accents. Dramatic chiaroscuro lighting with deep shadows and warm highlights."
 - "Cyberpunk digital art with neon purple and electric blue accents against dark urban backgrounds. Moody atmospheric lighting with volumetric fog effects."
 - "Clean vector art style with a limited palette of blues and whites. Soft, diffused lighting and minimalist composition."
 
-### 1.3 Develop Taxonomies
-For each taxonomy, use the streamlined LLM-first approach:
+### 1.3 Desarrollar las taxonomías
+Para cada taxonomía, usa el enfoque simplificado de LLM primero:
 
-**Recommended:** Use `create_taxonomy_with_llm_guidelines` for best results:
-1. Call with taxonomy name and description (no guidelines)
-2. Respond to the generated prompt with flexible, engaging guidelines
-3. Call again with your LLM-generated guidelines to create the taxonomy
+**Recomendado:** usa `create_taxonomy_with_llm_guidelines` para obtener los mejores resultados:
+1. Llámala con el nombre y la descripción de la taxonomía (sin directrices)
+2. Responde al prompt generado con directrices flexibles y atractivas
+3. Vuelve a llamarla con las directrices que ha generado el LLM para crear la taxonomía
 
-**Example tool calls:**
+**Ejemplo de llamadas:**
 ```
-# First call - get the prompt
+# Primera llamada: obtener el prompt
 mcp__vibe-worldbuilding__create_taxonomy_with_llm_guidelines
-Parameters:
-- world_directory: "./example_worlds/the-crimson-archipelago-20250614-123456"
-- taxonomy_name: "Sky Islands"
-- taxonomy_description: "Major floating landmasses and their unique characteristics"
+Parámetros:
+- world_directory: "./example_worlds/el-archipiélago-carmesí-20250614-123456"
+- taxonomy_name: "Islas del Cielo"
+- taxonomy_description: "Las principales masas de tierra flotantes y sus rasgos únicos"
 
-# Second call - after generating guidelines
+# Segunda llamada: después de generar las directrices
 mcp__vibe-worldbuilding__create_taxonomy_with_llm_guidelines
-Parameters:
-- world_directory: "./example_worlds/the-crimson-archipelago-20250614-123456"
-- taxonomy_name: "Sky Islands"
-- taxonomy_description: "Major floating landmasses and their unique characteristics"
-- llm_generated_guidelines: "[Your generated guidelines here...]"
+Parámetros:
+- world_directory: "./example_worlds/el-archipiélago-carmesí-20250614-123456"
+- taxonomy_name: "Islas del Cielo"
+- taxonomy_description: "Las principales masas de tierra flotantes y sus rasgos únicos"
+- llm_generated_guidelines: "[Tus directrices generadas...]"
 ```
 
-**Alternative:** Use `create_taxonomy` (legacy two-step process):
-1. Call without guidelines to get LLM-generated structure
-2. Call again with the generated guidelines to create the taxonomy folder
+**Alternativa:** usa `create_taxonomy` (proceso antiguo en dos pasos):
+1. Llámala sin directrices para obtener la estructura generada por el LLM
+2. Vuelve a llamarla con las directrices generadas para crear la carpeta de la taxonomía
 
-The streamlined tool prevents workflow errors and ensures consistent use of the improved flexible guidelines system.
+La herramienta simplificada evita errores en el flujo y garantiza un uso coherente del sistema mejorado de directrices flexibles.
 
-## Phase 2: Content Creation
+## Fase 2: Creación de contenido
 
-### 2.1 Create Core Entries
-Create 4-6 entries per taxonomy, focusing on:
-- **Central characters/places** that drive the world's conflicts
-- **Interconnected elements** that reference each other
-- **Varying detail levels** - some detailed, some brief
+### 2.1 Crear las entradas principales
+Crea 4-6 entradas por taxonomía, centrándote en:
+- **Personajes y lugares centrales** que impulsan los conflictos del mundo
+- **Elementos interconectados** que se mencionan entre sí
+- **Distintos niveles de detalle**: unas entradas detalladas y otras breves
 
-**Example tool calls:**
+**Ejemplo de llamadas:**
 ```
-# First call - get world context
+# Primera llamada: obtener el contexto del mundo
 mcp__vibe-worldbuilding__create_world_entry
-Parameters:
-- world_directory: "./example_worlds/the-crimson-archipelago-20250614-123456"
-- taxonomy: "Sky Islands"
-- entry_name: "The Celestial Spire"
+Parámetros:
+- world_directory: "./example_worlds/el-archipiélago-carmesí-20250614-123456"
+- taxonomy: "Islas del Cielo"
+- entry_name: "La Aguja Celestial"
 
-# Second call - create entry with content
+# Segunda llamada: crear la entrada con su contenido
 mcp__vibe-worldbuilding__create_world_entry
-Parameters:
-- world_directory: "./example_worlds/the-crimson-archipelago-20250614-123456"
-- taxonomy: "Sky Islands"
-- entry_name: "The Celestial Spire"
-- entry_content: "# The Celestial Spire\n\nThe highest floating island in the archipelago..."
+Parámetros:
+- world_directory: "./example_worlds/el-archipiélago-carmesí-20250614-123456"
+- taxonomy: "Islas del Cielo"
+- entry_name: "La Aguja Celestial"
+- entry_content: "# La Aguja Celestial\n\nLa isla flotante más alta del archipiélago..."
 ```
 
-### 2.2 Auto-Stub Generation
-The system automatically:
-- Identifies entities mentioned in entries that don't exist yet
-- Creates stub entries with 1-2 sentence descriptions
-- Places them in appropriate taxonomies
+### 2.2 Generación automática de esbozos
+El sistema, automáticamente:
+- Identifica entidades mencionadas en las entradas que todavía no existen
+- Crea entradas esbozo con descripciones de 1 o 2 frases
+- Las coloca en las taxonomías adecuadas
 
-### 2.3 Expand Content
-Target 20-30+ total entries by:
-- Expanding key stub entries into full entries
-- Adding new entries that connect to existing ones
-- Ensuring good coverage across all taxonomies
+### 2.3 Ampliar el contenido
+Apunta a más de 20-30 entradas en total:
+- Convirtiendo los esbozos clave en entradas completas
+- Añadiendo entradas nuevas que conecten con las existentes
+- Asegurando una buena cobertura de todas las taxonomías
 
-## Phase 3: Content Processing
+## Fase 3: Procesamiento del contenido
 
-### 3.1 Generate Descriptions
-Use `generate_entry_descriptions` to:
-- Analyze all entries for consistent description generation
-- Create concise summaries for navigation and search
+### 3.1 Generar descripciones
+Usa `generate_entry_descriptions` para:
+- Analizar todas las entradas y generar descripciones coherentes
+- Crear resúmenes concisos para la navegación y la búsqueda
 
-### 3.2 Apply Descriptions
-Use `add_entry_frontmatter` to:
-- Add generated descriptions to entry frontmatter
-- Ensure consistent metadata across all entries
+### 3.2 Aplicar las descripciones
+Usa `add_entry_frontmatter` para:
+- Añadir las descripciones generadas al frontmatter de las entradas
+- Asegurar metadatos coherentes en todas las entradas
 
-## Phase 4: Consistency Analysis
+## Fase 4: Análisis de coherencia
 
-### 4.1 Run Analysis
-Use `analyze_world_consistency` to:
-- Sample 15-20 entries randomly
-- Identify inconsistencies, contradictions, and missing connections
-- Generate specific edit suggestions
+### 4.1 Ejecutar el análisis
+Usa `analyze_world_consistency` para:
+- Tomar una muestra aleatoria de 15-20 entradas
+- Identificar incoherencias, contradicciones y conexiones que faltan
+- Generar propuestas de edición concretas
 
-### 4.2 Apply Fixes
-Review the analysis and:
-- Fix naming inconsistencies
-- Resolve timeline conflicts
-- Add missing cross-references
-- Strengthen world connections
+### 4.2 Aplicar las correcciones
+Revisa el análisis y:
+- Corrige las incoherencias en los nombres
+- Resuelve los conflictos de cronología
+- Añade las referencias cruzadas que faltan
+- Refuerza las conexiones del mundo
 
-### 4.3 Iterative Improvement
-- Run consistency analysis multiple times
-- Each pass should find fewer issues
-- Continue until no major inconsistencies remain
+### 4.3 Mejora iterativa
+- Ejecuta el análisis de coherencia varias veces
+- Cada pasada debería encontrar menos problemas
+- Sigue hasta que no queden incoherencias importantes
 
-## Phase 5: Visual Enhancement
+## Fase 5: Mejora visual
 
-### 5.1 Image Prompt Generation
-For key entries, use `generate_image_prompt_for_entry` to:
-1. Call without `image_prompt` to get LLM guidance for optimal prompts
-2. Generate 30-40 word image-specific prompts with visual details
-3. Call again with the generated prompt to save it to entry frontmatter
+### 5.1 Generar prompts de imagen
+Para las entradas clave, usa `generate_image_prompt_for_entry`:
+1. Llámala sin `image_prompt` para obtener las indicaciones para un prompt óptimo
+2. Genera un prompt de imagen de 30-40 palabras, en inglés, con detalles visuales
+3. Vuelve a llamarla con el prompt generado para guardarlo en el frontmatter de la entrada
 
-### 5.2 Generate Images
-Use `generate_image_from_markdown_file` for entries with image prompts:
-- **Automatic Style Consistency**: Uses world visual style automatically
-- **Priority Order**: World style > Image prompt > Fallback style
-- **Organized Storage**: Images saved to `images/[taxonomy]/[entry].png`
+### 5.2 Generar imágenes
+Usa `generate_image_from_markdown_file` con las entradas que tengan prompt de imagen:
+- **Coherencia de estilo automática**: usa automáticamente el estilo visual del mundo
+- **Orden de prioridad**: estilo del mundo > prompt de imagen > estilo por defecto
+- **Almacenamiento organizado**: las imágenes se guardan en `images/[taxonomía]/[entrada].png`
 
-**Target entries for images:**
-- World overview (automatically created during instantiation)
-- Key locations and districts
-- Important characters and leaders
-- Unique creatures and beings
-- Significant artifacts and items
+**Entradas a las que conviene poner imagen:**
+- La visión general del mundo (se crea automáticamente al instanciarlo)
+- Lugares y distritos clave
+- Personajes y líderes importantes
+- Criaturas y seres únicos
+- Artefactos y objetos significativos
 
-### 5.3 Image Integration
-- Images automatically integrate into the world structure
-- Both source markdown and static site include images
-- Consistent visual style across all world imagery
-- Gallery pages showcase all generated artwork
+### 5.3 Integración de imágenes
+- Las imágenes se integran automáticamente en la estructura del mundo
+- Tanto el Markdown original como la web estática incluyen las imágenes
+- Estilo visual coherente en todas las imágenes del mundo
+- Las páginas de galería muestran todo el arte generado
 
-## Phase 6: Publication
+## Fase 6: Publicación
 
-### 6.1 Build Static Site
-Use `build_static_site` to:
-- Generate complete website with navigation
-- Create taxonomy overview pages
-- Build individual entry pages
-- Include image galleries
+### 6.1 Construir la web estática
+Usa `build_static_site` para:
+- Generar la web completa con navegación
+- Crear las páginas de visión general de cada taxonomía
+- Construir las páginas de cada entrada
+- Incluir las galerías de imágenes
 
-### 6.2 Final Review
-- Test site navigation and links
-- Verify all content displays correctly
-- Check image integration
-- Validate taxonomy organization
+### 6.2 Revisión final
+- Prueba la navegación y los enlaces de la web
+- Verifica que todo el contenido se muestra bien
+- Comprueba la integración de las imágenes
+- Valida la organización de las taxonomías
 
-## Quality Checkpoints
+## Controles de calidad
 
-### Content Quality
-- [ ] World overview is compelling and establishes core concepts
-- [ ] Visual style saved to metadata/visual_style.txt
-- [ ] Each taxonomy has 4+ entries
-- [ ] Entries reference each other naturally
-- [ ] Total entry count: 20-30+
-- [ ] Mix of detailed and brief entries
+### Calidad del contenido
+- [ ] La visión general del mundo es atractiva y fija los conceptos centrales
+- [ ] El estilo visual está guardado en metadata/visual_style.txt
+- [ ] Cada taxonomía tiene 4 o más entradas
+- [ ] Las entradas se mencionan entre sí de forma natural
+- [ ] Número total de entradas: más de 20-30
+- [ ] Hay una mezcla de entradas detalladas y breves
 
-### Consistency Quality
-- [ ] No naming contradictions
-- [ ] Timeline consistency
-- [ ] Logical cross-references
-- [ ] Consistent tone and style
-- [ ] World rules are maintained
+### Calidad de la coherencia
+- [ ] No hay contradicciones en los nombres
+- [ ] La cronología es coherente
+- [ ] Las referencias cruzadas son lógicas
+- [ ] El tono y el estilo son coherentes
+- [ ] Se respetan las reglas del mundo
 
-### Technical Quality
-- [ ] All entries have proper frontmatter
-- [ ] Visual style consistency across all images
-- [ ] Image prompts saved to entry frontmatter where appropriate
-- [ ] Images generate successfully using world style
-- [ ] Static site builds without errors
-- [ ] Navigation works correctly
-- [ ] All links resolve properly
+### Calidad técnica
+- [ ] Todas las entradas tienen un frontmatter correcto
+- [ ] El estilo visual es coherente en todas las imágenes
+- [ ] Los prompts de imagen están guardados en el frontmatter cuando corresponde
+- [ ] Las imágenes se generan bien con el estilo del mundo
+- [ ] La web estática se construye sin errores
+- [ ] La navegación funciona correctamente
+- [ ] Todos los enlaces funcionan
 
-## Real-World Test Results
+## Resultados de una prueba real
 
-We tested this complete workflow with "The Shattered Realms" and achieved:
+Probamos este flujo completo con "The Shattered Realms" y obtuvimos:
 
-### Created Content
-- **29 total entries** across 6 taxonomies
-- **13 full detailed entries** with rich interconnections
-- **16 stub entries** for referenced entities
-- **Automatic image generation** for key concepts
-- **Complete static website** with navigation
+### Contenido creado
+- **29 entradas en total** repartidas en 6 taxonomías
+- **13 entradas completas y detalladas**, muy interconectadas
+- **16 entradas esbozo** para entidades mencionadas
+- **Generación automática de imágenes** de los conceptos clave
+- **Web estática completa** con navegación
 
-### Consistency Analysis Findings
-The analysis of 20 random entries identified:
-- Missing cross-references between related entries
-- Opportunities to expand key stub entries
-- Timeline relationships that could be clearer
-- Organization connections needing strengthening
+### Hallazgos del análisis de coherencia
+El análisis de 20 entradas aleatorias identificó:
+- Referencias cruzadas que faltaban entre entradas relacionadas
+- Oportunidades para ampliar esbozos clave
+- Relaciones cronológicas que podían quedar más claras
+- Conexiones entre organizaciones que había que reforzar
 
-### Key Success Factors
-1. **Rich world foundation** with clear central conflict (magical chaos)
-2. **Interconnected taxonomies** that naturally reference each other
-3. **Auto-stub generation** creating organic growth patterns
-4. **Multiple consistency passes** finding and fixing issues
-5. **Progressive expansion** from stubs to full entries
+### Factores clave del éxito
+1. **Una fundación del mundo rica**, con un conflicto central claro (el caos mágico)
+2. **Taxonomías interconectadas** que se mencionan entre sí de forma natural
+3. **Generación automática de esbozos**, que crea patrones de crecimiento orgánico
+4. **Varias pasadas de coherencia** que encuentran y corrigen problemas
+5. **Ampliación progresiva** de esbozos a entradas completas
 
-## Estimated Timeline
+## Tiempo estimado
 
-- **Phase 1**: 10-15 minutes (foundation)
-- **Phase 2**: 30-45 minutes (content creation)
-- **Phase 3**: 5-10 minutes (processing)
-- **Phase 4**: 15-20 minutes (consistency)
-- **Phase 5**: 10-15 minutes (images)
-- **Phase 6**: 5-10 minutes (publication)
+- **Fase 1**: 10-15 minutos (fundación)
+- **Fase 2**: 30-45 minutos (creación de contenido)
+- **Fase 3**: 5-10 minutos (procesamiento)
+- **Fase 4**: 15-20 minutos (coherencia)
+- **Fase 5**: 10-15 minutos (imágenes)
+- **Fase 6**: 5-10 minutos (publicación)
 
-**Total**: 75-115 minutes for complete world
+**Total**: 75-115 minutos para un mundo completo
 
-## Tips for Success
+## Consejos para que salga bien
 
-1. **Start with conflict** - Your world overview should establish central tensions
-2. **Think interconnected** - Every entry should reference 2-3 other elements
-3. **Embrace inconsistency** - Let the consistency tool find and fix issues
-4. **Iterate frequently** - Run consistency analysis multiple times
-5. **Mix detail levels** - Not every entry needs to be a novel
-6. **Trust the automation** - Let stub generation guide organic growth
+1. **Empieza por el conflicto**: la visión general debe fijar las tensiones centrales
+2. **Piensa en conexiones**: cada entrada debería mencionar 2 o 3 elementos más
+3. **Acepta las incoherencias**: deja que la herramienta de coherencia las encuentre y las corrija
+4. **Itera a menudo**: ejecuta el análisis de coherencia varias veces
+5. **Mezcla niveles de detalle**: no todas las entradas tienen que ser una novela
+6. **Confía en la automatización**: deja que la generación de esbozos guíe el crecimiento orgánico
 
-## Common Pitfalls
+## Errores habituales
 
-- Creating isolated entries that don't connect
-- Making everything too detailed (content overload)
-- Skipping consistency analysis phases
-- Not iterating on feedback from analysis
-- Forgetting to establish clear world rules early
+- Crear entradas aisladas que no conectan con nada
+- Detallarlo todo demasiado (exceso de contenido)
+- Saltarse las fases de análisis de coherencia
+- No iterar con lo que dice el análisis
+- No fijar pronto unas reglas del mundo claras
 
-This workflow ensures you end up with a rich, consistent, and explorable world that feels lived-in and interconnected.
+Este flujo garantiza que acabes con un mundo rico, coherente y explorable, que se sienta vivido e interconectado.

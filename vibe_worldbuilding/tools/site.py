@@ -33,7 +33,7 @@ async def build_static_site(
     """
     if not arguments:
         return [
-            types.TextContent(type="text", text="Error: world_directory is required")
+            types.TextContent(type="text", text="Error: world_directory es obligatorio")
         ]
 
     world_directory = arguments.get("world_directory", "")
@@ -42,7 +42,7 @@ async def build_static_site(
 
     if not world_directory:
         return [
-            types.TextContent(type="text", text="Error: world_directory is required")
+            types.TextContent(type="text", text="Error: world_directory es obligatorio")
         ]
 
     try:
@@ -59,7 +59,7 @@ async def build_static_site(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Unknown action: {action}. Use 'build', 'dev', or 'preview'.",
+                    text=f"Acción desconocida: {action}. Usa 'build', 'dev' o 'preview'.",
                 )
             ]
 
@@ -67,19 +67,19 @@ async def build_static_site(
         return [
             types.TextContent(
                 type="text",
-                text="Build timed out after 5 minutes. Your project might be too large or there may be an issue with the build process.",
+                text="La construcción superó el límite de 5 minutos. El proyecto puede ser demasiado grande o haber un problema en el proceso de construcción.",
             )
         ]
     except FileNotFoundError:
         return [
             types.TextContent(
                 type="text",
-                text="Error: npm not found. Make sure Node.js and npm are installed on your system.",
+                text="Error: no se encuentra npm. Asegúrate de tener Node.js y npm instalados.",
             )
         ]
     except Exception as e:
         return [
-            types.TextContent(type="text", text=f"Error building static site: {str(e)}")
+            types.TextContent(type="text", text=f"Error al construir la web estática: {str(e)}")
         ]
 
 
@@ -98,13 +98,13 @@ def _validate_build_environment(world_directory: str) -> tuple[Path, Path]:
     # Validate world directory exists
     world_path = Path(world_directory)
     if not world_path.exists():
-        raise Exception(f"Error: World directory {world_directory} does not exist")
+        raise Exception(f"Error: la carpeta del mundo {world_directory} no existe")
 
     # Check if it's a valid world directory (has overview folder)
     overview_path = world_path / "overview"
     if not overview_path.exists():
         raise Exception(
-            f"Error: {world_directory} is not a valid world directory (no overview folder found)"
+            f"Error: {world_directory} no es una carpeta de mundo válida (no tiene carpeta overview)"
         )
 
     # Get the directory where this script is located (should be the project root)
@@ -114,14 +114,14 @@ def _validate_build_environment(world_directory: str) -> tuple[Path, Path]:
     astro_config_path = script_dir / "astro.config.mjs"
     if not astro_config_path.exists():
         raise Exception(
-            f"Error: astro.config.mjs not found in {script_dir}. Make sure Astro is configured in the project directory."
+            f"Error: no se encuentra astro.config.mjs en {script_dir}. Asegúrate de que Astro está configurado en la carpeta del proyecto."
         )
 
     # Check if node_modules exists
     node_modules_path = script_dir / "node_modules"
     if not node_modules_path.exists():
         raise Exception(
-            f"Error: node_modules not found in {script_dir}. Run 'npm install' first."
+            f"Error: no se encuentra node_modules en {script_dir}. Ejecuta antes 'npm install'."
         )
 
     return world_path, script_dir
@@ -179,7 +179,7 @@ async def _handle_build_action(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Build failed with exit code {result.returncode}\n\nErrors:\n{result.stderr}\n\nOutput:\n{result.stdout}",
+                    text=f"La construcción falló con el código de salida {result.returncode}\n\nErrores:\n{result.stderr}\n\nSalida:\n{result.stdout}",
                 )
             ]
     except Exception as e:
@@ -208,7 +208,7 @@ def _handle_dev_action(world_path: Path, script_dir: Path) -> list[types.TextCon
     return [
         types.TextContent(
             type="text",
-            text=f"✅ Development setup ready for {world_name}!\n\nTo start the development server:\n1. Open a terminal in {script_dir}\n2. Run: npm run dev\n3. Open http://localhost:4321\n\nNote: The world has been temporarily linked for development. The symlink will be cleaned up when you build the site.",
+            text=f"✅ ¡Entorno de desarrollo listo para {world_name}!\n\nPara arrancar el servidor de desarrollo:\n1. Abre un terminal en {script_dir}\n2. Ejecuta: npm run dev\n3. Abre http://localhost:4321\n\nNota: el mundo se ha enlazado temporalmente para el desarrollo. El enlace simbólico se eliminará cuando construyas la web.",
         )
     ]
 
@@ -228,14 +228,14 @@ def _handle_preview_action(world_path: Path, site_dir: str) -> list[types.TextCo
         return [
             types.TextContent(
                 type="text",
-                text=f"No built site found in {site_path}. Run the build action first.",
+                text=f"No hay ninguna web construida en {site_path}. Ejecuta antes la acción build.",
             )
         ]
 
     return [
         types.TextContent(
             type="text",
-            text=f"To preview the built site for {world_path.name}:\n\n1. Navigate to: {site_path}\n2. Run: python -m http.server 8000\n3. Open: http://localhost:8000\n\nOr use any other static file server of your choice.",
+            text=f"Para previsualizar la web construida de {world_path.name}:\n\n1. Ve a: {site_path}\n2. Ejecuta: python -m http.server 8000\n3. Abre: http://localhost:8000\n\nO usa cualquier otro servidor de ficheros estáticos.",
         )
     ]
 
@@ -339,14 +339,14 @@ def _handle_successful_build(
         return [
             types.TextContent(
                 type="text",
-                text=f"✅ Static site built successfully for {world_name}!\n\nSite location: {target_site.absolute()}\nGenerated {len(html_files)} HTML pages and {len(asset_files)} asset files.\n\nTo serve the site locally:\n- Navigate to {target_site}\n- Run 'python -m http.server 8000' or any static file server\n- Open http://localhost:8000",
+                text=f"✅ ¡Web estática de {world_name} construida correctamente!\n\nUbicación: {target_site.absolute()}\nSe han generado {len(html_files)} páginas HTML y {len(asset_files)} ficheros de recursos.\n\nPara servir la web en local:\n- Ve a {target_site}\n- Ejecuta 'python -m http.server 8000' o cualquier servidor de ficheros estáticos\n- Abre http://localhost:8000",
             )
         ]
     else:
         return [
             types.TextContent(
                 type="text",
-                text="Build completed but dist directory not found. This may indicate a build configuration issue.",
+                text="La construcción terminó, pero no se encuentra la carpeta dist. Puede haber un problema en la configuración de la construcción.",
             )
         ]
 

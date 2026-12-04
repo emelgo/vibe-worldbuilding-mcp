@@ -10,28 +10,28 @@ import mcp.types as types
 def get_start_worldbuilding_prompt() -> types.GetPromptResult:
     """Get the prompt for starting a new worldbuilding project."""
     return types.GetPromptResult(
-        description="Begin a new world project",
+        description="Empezar un nuevo proyecto de mundo",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Starting a New World
+                    text="""# Empezar un nuevo mundo
 
-Welcome to worldbuilding! Let's create something amazing together.
+¡Bienvenido al worldbuilding! Vamos a crear algo increíble juntos.
 
-## What is your world about?
+## ¿De qué trata tu mundo?
 
-Think about the core concept that makes your world unique. This could be:
-- A central magical/technological system
-- A unique physical law or property
-- An interesting social structure
-- A fascinating historical event
-- A compelling conflict or tension
+Piensa en el concepto central que hace único a tu mundo. Puede ser:
+- Un sistema mágico o tecnológico central
+- Una ley o propiedad física única
+- Una estructura social interesante
+- Un acontecimiento histórico fascinante
+- Un conflicto o una tensión que atrape
 
-Take your time to describe your initial idea. Don't worry about details yet - we'll develop those together.
+Tómate tu tiempo para describir tu idea inicial. No te preocupes aún por los detalles: los desarrollaremos juntos.
 
-What draws you to this world concept? What excites you about exploring it further?""",
+¿Qué te atrae de este concepto de mundo? ¿Qué te entusiasma de explorarlo más a fondo?""",
                 ),
             )
         ],
@@ -41,27 +41,27 @@ What draws you to this world concept? What excites you about exploring it furthe
 def get_continue_worldbuilding_prompt() -> types.GetPromptResult:
     """Get the prompt for continuing work on an existing world."""
     return types.GetPromptResult(
-        description="Resume work on an existing world",
+        description="Retomar el trabajo en un mundo existente",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Continuing Your World
+                    text="""# Continuar tu mundo
 
-Welcome back to your worldbuilding project!
+¡Bienvenido de nuevo a tu proyecto de worldbuilding!
 
-## Where we left off
+## Dónde lo dejamos
 
-To help me understand where we are in your world's development, please share:
+Para entender en qué punto está el desarrollo de tu mundo, cuéntame:
 
-1. **What world are you working on?** (Brief reminder of the core concept)
-2. **What have you developed so far?** (Overview, taxonomies, specific entries)
-3. **What would you like to focus on today?** (New areas, refinements, consistency checks)
+1. **¿En qué mundo estás trabajando?** (Un breve recordatorio del concepto central)
+2. **¿Qué has desarrollado hasta ahora?** (Visión general, taxonomías, entradas concretas)
+3. **¿En qué te gustaría centrarte hoy?** (Áreas nuevas, mejoras, revisiones de coherencia)
 
-You can also paste any existing content you'd like me to review or build upon.
+También puedes pegar cualquier contenido existente que quieras que revise o amplíe.
 
-What aspect of your world is calling to you today?""",
+¿Qué aspecto de tu mundo te llama hoy?""",
                 ),
             )
         ],
@@ -71,43 +71,43 @@ What aspect of your world is calling to you today?""",
 def get_world_foundation_prompt() -> types.GetPromptResult:
     """Get the prompt for developing core world concepts and foundations."""
     return types.GetPromptResult(
-        description="Develop core world concepts",
+        description="Desarrollar los conceptos básicos del mundo",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Building Your World's Foundation
+                    text="""# Construir los cimientos de tu mundo
 
-Let's establish the fundamental aspects of your world that everything else will build upon.
+Vamos a establecer los aspectos fundamentales de tu mundo sobre los que se construirá todo lo demás.
 
-## Core Questions to Explore
+## Preguntas clave que explorar
 
-**The Central Concept**
-- What makes your world unique and interesting?
-- What is the "big idea" that drives everything else?
+**El concepto central**
+- ¿Qué hace que tu mundo sea único e interesante?
+- ¿Cuál es la «gran idea» que impulsa todo lo demás?
 
-**Physical Reality**
-- How do the basic laws of physics, magic, or technology work?
-- What are the fundamental forces that shape daily life?
+**Realidad física**
+- ¿Cómo funcionan las leyes básicas de la física, la magia o la tecnología?
+- ¿Qué fuerzas fundamentales moldean la vida cotidiana?
 
-**Scale and Scope**
-- Is this a single location, planet, galaxy, or multiverse?
-- What time period(s) does your world cover?
+**Escala y alcance**
+- ¿Es un único lugar, un planeta, una galaxia o un multiverso?
+- ¿Qué periodo o periodos abarca tu mundo?
 
-**Tone and Themes**
-- What feelings should your world evoke?
-- What questions or themes do you want to explore?
+**Tono y temas**
+- ¿Qué sensaciones debería transmitir tu mundo?
+- ¿Qué preguntas o temas quieres explorar?
 
-## Creating Your Foundation Document
+## Crear tu documento fundacional
 
-We'll work together to create a foundational document that captures:
-1. Your world's elevator pitch (1-2 sentences)
-2. Core mechanics/systems
-3. Key themes and tone
-4. Scope and boundaries
+Trabajaremos juntos para crear un documento fundacional que recoja:
+1. La presentación de tu mundo en una o dos frases
+2. Las mecánicas y sistemas centrales
+3. Los temas y el tono principales
+4. El alcance y los límites
 
-What aspect would you like to start with?""",
+¿Por qué aspecto te gustaría empezar?""",
                 ),
             )
         ],
@@ -117,59 +117,59 @@ What aspect would you like to start with?""",
 def get_workflow_prompt() -> types.GetPromptResult:
     """Get the prompt for worldbuilding process guidance."""
     return types.GetPromptResult(
-        description="Worldbuilding process guidance",
+        description="Guía del proceso de worldbuilding",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Worldbuilding Workflow Guide
+                    text="""# Guía del flujo de worldbuilding
 
-Here's a systematic approach to building rich, cohesive fictional worlds:
+Este es un enfoque sistemático para construir mundos de ficción ricos y coherentes:
 
-## Phase 1: Foundation (Start Here)
-1. **Core Concept** - What makes your world unique?
-2. **Scope Definition** - How big is your world?
-3. **Tone and Themes** - What feelings and ideas drive it?
-4. **Basic Rules** - How do fundamental systems work?
+## Fase 1: Cimientos (empieza aquí)
+1. **Concepto central**: ¿qué hace único a tu mundo?
+2. **Definición del alcance**: ¿cómo de grande es tu mundo?
+3. **Tono y temas**: ¿qué sensaciones e ideas lo mueven?
+4. **Reglas básicas**: ¿cómo funcionan los sistemas fundamentales?
 
-## Phase 2: Structure (Build the Framework)
-1. **Create Taxonomies** - Classification systems for major elements
-2. **Map Relationships** - How do systems interact?
-3. **Establish Constraints** - What are the limits and boundaries?
-4. **Timeline Framework** - Key historical periods or events
+## Fase 2: Estructura (construye el armazón)
+1. **Crear taxonomías**: sistemas de clasificación para los elementos principales
+2. **Trazar relaciones**: ¿cómo interactúan los sistemas?
+3. **Fijar restricciones**: ¿cuáles son los límites?
+4. **Marco cronológico**: periodos o acontecimientos históricos clave
 
-## Phase 3: Development (Fill in Details)
-1. **Priority Elements** - Develop the most important pieces first
-2. **Cluster Building** - Create related groups of content
-3. **Detail Layering** - Add depth gradually
-4. **Connection Weaving** - Link elements together
+## Fase 3: Desarrollo (rellena los detalles)
+1. **Elementos prioritarios**: desarrolla primero las piezas más importantes
+2. **Construcción por grupos**: crea conjuntos de contenido relacionado
+3. **Capas de detalle**: añade profundidad poco a poco
+4. **Tejido de conexiones**: enlaza los elementos entre sí
 
-## Phase 4: Refinement (Polish and Perfect)
-1. **Consistency Review** - Check for contradictions
-2. **Gap Analysis** - Find areas needing development
-3. **Enhancement** - Improve existing content
-4. **Testing** - Use your world in stories or scenarios
+## Fase 4: Pulido (refina y perfecciona)
+1. **Revisión de coherencia**: busca contradicciones
+2. **Análisis de huecos**: encuentra las áreas que necesitan desarrollo
+3. **Mejora**: perfecciona el contenido existente
+4. **Prueba**: usa tu mundo en historias o escenarios
 
-## Best Practices
+## Buenas prácticas
 
-**Quality Over Quantity**
-- Better to have fewer, well-developed elements
-- Deep development creates more interesting connections
+**Calidad antes que cantidad**
+- Mejor pocos elementos bien desarrollados
+- Un desarrollo profundo crea conexiones más interesantes
 
-**Organic Growth**
-- Let your world evolve naturally
-- Follow your interests and curiosity
+**Crecimiento orgánico**
+- Deja que tu mundo evolucione de forma natural
+- Sigue tus intereses y tu curiosidad
 
-**Regular Review**
-- Periodically check for consistency
-- Update older content as the world develops
+**Revisión periódica**
+- Comprueba la coherencia de vez en cuando
+- Actualiza el contenido antiguo a medida que el mundo crece
 
-**Documentation**
-- Keep good records of what you've created
-- Use clear organization and naming
+**Documentación**
+- Lleva un buen registro de lo que has creado
+- Usa una organización y unos nombres claros
 
-Where are you in this process, and what would help you move forward?""",
+¿En qué punto del proceso estás y qué te ayudaría a avanzar?""",
                 ),
             )
         ],

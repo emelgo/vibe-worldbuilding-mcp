@@ -214,7 +214,7 @@ The Great Crystal Network is failing, causing islands to drift apart and magic t
                     result = content[0].get("text", "")
 
             # Parse the result to get the world directory
-            if "successfully" in result:
+            if "correctamente" in result:
                 # Extract world directory from result message
                 world_dirs = list(self.base_dir.glob(f"{self.test_world_name}-*"))
                 if world_dirs:
@@ -282,7 +282,7 @@ The Great Crystal Network is failing, causing islands to drift apart and magic t
                 taxonomy_description="People, heroes, villains, and notable figures in the fantasy realm",
             )
 
-            if "guidelines" not in guidelines_result.lower():
+            if "directrices" not in guidelines_result.lower():
                 self.record_result(
                     "Taxonomy Guidelines",
                     False,
@@ -299,7 +299,7 @@ The Great Crystal Network is failing, causing islands to drift apart and magic t
                 custom_guidelines=guidelines_result,
             )
 
-            if "successfully" in taxonomy_result:
+            if "correctamente" in taxonomy_result:
                 # Verify taxonomy structure
                 chars_dir = self.world_directory / "entries" / "characters"
                 if chars_dir.exists():
@@ -353,7 +353,7 @@ She discovered the magical Orb of Winds during her quest in the Whispering Caver
                 entry_content=entry_content,
             )
 
-            if "successfully" in result:
+            if "correctamente" in result:
                 # Check if entry was created
                 entry_file = (
                     self.world_directory / "entries" / "characters" / "lyra-skyward.md"
@@ -428,7 +428,7 @@ She discovered the magical Orb of Winds during her quest in the Whispering Caver
                 aspect_ratio="1:1",
             )
 
-            if "successfully" in result:
+            if "correctamente" in result:
                 # Check if image was created
                 image_file = (
                     self.world_directory / "images" / "characters" / "lyra-skyward.png"
@@ -477,7 +477,7 @@ She discovered the magical Orb of Winds during her quest in the Whispering Caver
                 world_directory=str(self.world_directory), action="build"
             )
 
-            if "successfully" in result:
+            if "correctamente" in result:
                 # Check if site was built
                 site_dir = self.world_directory / "site"
                 if site_dir.exists():

@@ -41,7 +41,11 @@ async def create_stub_entries(
         List containing summary of created stubs and taxonomies
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [
+            types.TextContent(
+                type="text", text="Error: no se han proporcionado argumentos"
+            )
+        ]
 
     world_directory = arguments.get("world_directory", "")
     stub_entries = arguments.get("stub_entries", [])
@@ -49,7 +53,8 @@ async def create_stub_entries(
     if not world_directory or not stub_entries:
         return [
             types.TextContent(
-                type="text", text="Error: world_directory and stub_entries are required"
+                type="text",
+                text="Error: world_directory y stub_entries son obligatorios",
             )
         ]
 
@@ -59,7 +64,7 @@ async def create_stub_entries(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
@@ -79,7 +84,7 @@ async def create_stub_entries(
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error creating stub entries: {str(e)}"
+                type="text", text=f"Error al crear las entradas esbozo: {str(e)}"
             )
         ]
 
@@ -95,15 +100,15 @@ def generate_stub_analysis(
         # Create a concise analysis prompt
         analysis_info = f"""
 
-## 🔗 Auto-Stub Analysis Available
+## 🔗 Análisis de esbozos disponible
 
-The system has analyzed "{entry_name}" and can identify entities that might deserve their own entries.
+El sistema ha analizado «{entry_name}» y puede identificar entidades que quizá merezcan su propia entrada.
 
-**Available for Reference:**
-- Taxonomies: {', '.join(existing_taxonomies) if existing_taxonomies else 'None'}
-- Existing Entries: {len(existing_entries)} entries across {len(set(entry['taxonomy'] for entry in existing_entries))} taxonomies
+**Disponible como referencia:**
+- Taxonomías: {', '.join(existing_taxonomies) if existing_taxonomies else 'ninguna'}
+- Entradas existentes: {len(existing_entries)} entradas en {len(set(entry['taxonomy'] for entry in existing_entries))} taxonomías
 
-**To generate stubs:** Use the `identify_stub_candidates` tool with this entry's content to get LLM analysis of potential stub candidates, then use `create_stub_entries` to create them."""
+**Para generar esbozos:** revisa el contenido de esta entrada, identifica las entidades que merezcan su propia entrada y usa `create_stub_entries` para crearlas."""
 
         return analysis_info
 
@@ -122,66 +127,67 @@ def _create_analysis_prompt(
     taxonomies_list = (
         "\n".join([f"- {tax}" for tax in existing_taxonomies])
         if existing_taxonomies
-        else "- No existing taxonomies found"
+        else "- No hay taxonomías"
     )
 
     # Include descriptions for better context
     if existing_entries:
         entries_list = "\n".join(
             [
-                f"- **{entry['name']}** ({entry['taxonomy']}): {entry.get('description', 'No description')[:100]}{'...' if len(entry.get('description', '')) > 100 else ''}"
+                f"- **{entry['name']}** ({entry['taxonomy']}): {entry.get('description', 'Sin descripción')[:100]}{'...' if len(entry.get('description', '')) > 100 else ''}"
                 for entry in existing_entries
             ]
         )
     else:
-        entries_list = "- No existing entries found"
+        entries_list = "- No hay entradas"
 
-    return f"""# Stub Candidate Analysis
+    return f"""# Análisis de candidatos a esbozo
 
-## Task
-Analyze the following worldbuilding entry and identify entities that should become new stub entries in this world.
+## Tarea
+Analiza la siguiente entrada de worldbuilding e identifica las entidades que deberían convertirse en nuevas entradas esbozo de este mundo.
 
-## Entry Being Analyzed
-**Name**: {entry_name}
-**Taxonomy**: {taxonomy}
+## Entrada analizada
+**Nombre**: {entry_name}
+**Taxonomía**: {taxonomy}
 
-**Content**:
+**Contenido**:
 {entry_content}
 
-## Available Taxonomies
+## Taxonomías disponibles
 {taxonomies_list}
 
-## Existing Entries (Don't create stubs for these)
+## Entradas existentes (no crees esbozos para estas)
 {entries_list}
 
-## Your Task
-Please identify entities mentioned in this entry that should become new stub entries. For each candidate, specify:
+## Qué tienes que hacer
+Identifica las entidades mencionadas en esta entrada que deberían convertirse en nuevas entradas esbozo. Para cada candidata, indica:
 
-1. **Entity Name**: The name of the entity
-2. **Suggested Taxonomy**: Which taxonomy it should belong to (choose from existing taxonomies above, or suggest a new one)
-3. **Brief Description**: 1-2 sentences describing what this entity is
-4. **Why It Needs a Stub**: Brief explanation of why this deserves its own entry
+1. **Nombre de la entidad**: el nombre de la entidad
+2. **Taxonomía sugerida**: a qué taxonomía debería pertenecer (elige una de las existentes o propón una nueva)
+3. **Descripción breve**: 1 o 2 frases que expliquen qué es la entidad
+4. **Por qué necesita un esbozo**: una breve explicación de por qué merece su propia entrada
 
-## Guidelines
-- Only suggest entities that are substantial enough to warrant their own page
-- Avoid creating stubs for minor details or passing references
-- Consider whether each entity could have meaningful content developed about it
-- Don't suggest entities that already exist in the world
-- Focus on proper nouns, significant places, important people, unique items, etc.
-- Prefer existing taxonomies, but suggest new ones if needed
+## Pautas
+- Sugiere solo entidades con suficiente peso para tener su propia página
+- No crees esbozos para detalles menores o menciones de pasada
+- Piensa si de cada entidad se podría desarrollar contenido con sentido
+- No sugieras entidades que ya existan en el mundo
+- Céntrate en nombres propios, lugares importantes, personas relevantes, objetos únicos, etc.
+- Prefiere las taxonomías existentes, pero propón nuevas si hace falta
+- Escribe las descripciones en español
 
-## Response Format
-For each stub candidate, use this format:
+## Formato de respuesta
+Para cada candidata, usa este formato:
 
-**Entity Name**: [Name]
-**Taxonomy**: [Suggested taxonomy]
-**Description**: [1-2 sentence description]
-**Justification**: [Why this needs a stub]
+**Nombre de la entidad**: [Nombre]
+**Taxonomía**: [Taxonomía sugerida]
+**Descripción**: [Descripción de 1 o 2 frases]
+**Justificación**: [Por qué necesita un esbozo]
 
-If no stub candidates are found, simply respond with "No stub candidates identified."
+Si no encuentras candidatas, responde simplemente «No se han identificado candidatos a esbozo».
 
-## Analysis
-Please analyze the content above and identify stub candidates:"""
+## Análisis
+Analiza el contenido anterior e identifica los candidatos a esbozo:"""
 
 
 def _process_single_stub(world_path: Path, stub: Dict[str, Any]) -> Dict[str, Any]:
@@ -230,10 +236,10 @@ def _process_single_stub(world_path: Path, stub: Dict[str, Any]) -> Dict[str, An
 {description}
 
 ---
-*This is a stub entry. This {taxonomy.lower()} deserves more detailed development.*
+*Esta es una entrada esbozo. Merece un desarrollo más detallado.*
 
 ---
-*Entry in {taxonomy.title()} taxonomy*
+*Entrada de la taxonomía {taxonomy.title()}*
 """
 
     # Add frontmatter with description and article type
@@ -262,7 +268,7 @@ def _create_stub_summary_response(
         return [
             types.TextContent(
                 type="text",
-                text="No new stub entries or taxonomies were created. All suggested entities may already exist.",
+                text="No se ha creado ninguna entrada esbozo ni taxonomía nueva. Puede que todas las entidades sugeridas ya existan.",
             )
         ]
 
@@ -270,16 +276,16 @@ def _create_stub_summary_response(
 
     if created_taxonomies:
         taxonomies_list = ", ".join(created_taxonomies)
-        response_parts.append(f"**New Taxonomies Created:** {taxonomies_list}")
+        response_parts.append(f"**Taxonomías nuevas creadas:** {taxonomies_list}")
 
     if created_stubs:
-        response_parts.append(f"**Stub Entries Created:** {len(created_stubs)}")
+        response_parts.append(f"**Entradas esbozo creadas:** {len(created_stubs)}")
         for stub in created_stubs:
             response_parts.append(
                 f"- **{stub['name']}** ({stub['taxonomy']}): {stub['file']}"
             )
 
-    response_text = "# Stub Creation Summary\n\n" + "\n\n".join(response_parts)
-    response_text += "\n\n*These stub entries provide a foundation for future content development. Each can be expanded with more detailed information as the world grows.*"
+    response_text = "# Resumen de esbozos creados\n\n" + "\n\n".join(response_parts)
+    response_text += "\n\n*Estas entradas esbozo son la base para desarrollar contenido más adelante. Cada una puede ampliarse con más detalle a medida que crezca el mundo.*"
 
     return [types.TextContent(type="text", text=response_text)]

@@ -1,42 +1,42 @@
-# Test Worlds Directory
+# Carpeta de mundos de prueba
 
-This directory contains isolated test environments for the vibe-worldbuilding system.
+Esta carpeta contiene entornos de prueba aislados para el sistema vibe-worldbuilding.
 
-## Structure
+## Estructura
 
-- **unit/**: Test worlds for individual feature validation
-- **integration/**: End-to-end test scenarios
-- **performance/**: Load testing and performance benchmarks
+- **unit/**: mundos de prueba para validar funciones concretas
+- **integration/**: escenarios de prueba de extremo a extremo
+- **performance/**: pruebas de carga y de rendimiento
 
-## Usage
+## Uso
 
-Test worlds are automatically created and cleaned up by the test suite. This directory is git-ignored to prevent test artifacts from being committed.
+Los tests crean y limpian los mundos de prueba automáticamente. Git ignora esta carpeta para que no se suban artefactos de prueba.
 
-## Manual Testing
+## Pruebas manuales
 
-You can manually create test worlds here for development:
+Puedes crear aquí mundos de prueba a mano durante el desarrollo:
 
 ```bash
-# Run tests in this directory
+# Ejecutar los tests en esta carpeta
 python ../test_e2e_simple.py --base-dir ./test-worlds --verbose --cleanup
 
-# Create a development world
+# Crear un mundo de desarrollo
 python -c "
 import sys; sys.path.insert(0, '..')
 from vibe_worldbuilding.tools.world import handle_world_tool
 import asyncio
 result = asyncio.run(handle_world_tool('instantiate_world', {
     'world_name': 'dev-test',
-    'world_content': '# Dev World\n\nA world for manual testing.',
+    'world_content': '# Mundo de desarrollo\n\nUn mundo para pruebas manuales.',
     'base_directory': './test-worlds'
 }))
 print(result[0].text)
 "
 ```
 
-## Cleanup
+## Limpieza
 
-To clean all test worlds:
+Para borrar todos los mundos de prueba:
 ```bash
 rm -rf test-worlds/*/
 ```

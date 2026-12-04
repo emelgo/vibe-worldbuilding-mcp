@@ -1,122 +1,128 @@
-# Claude Development Guidelines
+# Pautas de desarrollo con Claude
 
-## Claude Code File Location Requirements
+## Ubicación de este fichero para Claude Code
 
-Claude Code expects this CLAUDE.md file at the project root for automatic discovery:
-- Claude reads CLAUDE.md files recursively from the current working directory up to root
-- Project-specific guidelines should be in the root CLAUDE.md and committed to source control
-- This enables consistent development practices across team members and sessions
-- The file is automatically loaded when Claude Code runs in this project directory
+Claude Code espera este CLAUDE.md en la raíz del proyecto para descubrirlo automáticamente:
+- Claude lee los ficheros CLAUDE.md de forma recursiva desde la carpeta de trabajo actual hasta la raíz
+- Las pautas específicas del proyecto deben estar en el CLAUDE.md de la raíz y subirse al control de versiones
+- Así se mantienen prácticas de desarrollo coherentes entre miembros del equipo y sesiones
+- El fichero se carga automáticamente cuando Claude Code se ejecuta en la carpeta de este proyecto
 
-## Project Scope
-**This project builds the worldbuilding MCP server and tools - NOT individual worlds**:
-- We develop the MCP server that enables worldbuilding
-- We create tools that generate, manage, and process world content
-- We do NOT create one-off scripts to fix specific worlds
-- All fixes should be implemented in the MCP tools themselves
-- Example worlds are reference implementations, not the primary deliverable
+## Alcance del proyecto
+**Este proyecto construye el servidor MCP de worldbuilding y sus herramientas, NO mundos concretos**:
+- Desarrollamos el servidor MCP que hace posible el worldbuilding
+- Creamos herramientas que generan, gestionan y procesan el contenido de los mundos
+- NO creamos scripts puntuales para arreglar mundos concretos
+- Todas las correcciones se implementan en las propias herramientas MCP
+- Los mundos de ejemplo son implementaciones de referencia, no el entregable principal
 
-## Design Principles
+## Principios de diseño
 
-### Outsource Intelligence to Client LLM
-When building features that require content analysis, entity detection, or semantic understanding, **always create tools/functions that allow the client LLM to perform the analysis** rather than implementing the logic programmatically.
+### Delegar la inteligencia en el LLM cliente
+Cuando una función requiera analizar contenido, detectar entidades o entender semántica, **crea siempre herramientas o funciones que permitan al LLM cliente hacer el análisis** en lugar de implementar la lógica en código.
 
-**Example**: For auto-stub generation, instead of writing code to parse content and detect entity references, create a tool that presents the content to the client LLM and asks it to identify what should become stub entries.
+**Ejemplo**: para la generación automática de esbozos, en lugar de escribir código que analice el contenido y detecte referencias a entidades, crea una herramienta que presente el contenido al LLM cliente y le pida que identifique qué debería convertirse en una entrada esbozo.
 
-**Benefits**:
-- Leverages the LLM's superior natural language understanding
-- More flexible and context-aware than rule-based approaches  
-- Easier to maintain and adapt to different content types
-- Better handles edge cases and nuanced references
+**Ventajas**:
+- Aprovecha la mejor comprensión del lenguaje natural del LLM
+- Es más flexible y sensible al contexto que los enfoques basados en reglas
+- Es más fácil de mantener y de adaptar a distintos tipos de contenido
+- Gestiona mejor los casos límite y las referencias con matices
 
-## Architecture Principles
+## Principios de arquitectura
 
-### File Size and Modularity
-**Keep modules focused and manageable for Claude Code:**
-- **200-500 lines per file**: Optimal for Claude to understand full context quickly
-- **Single responsibility**: Each module should handle one clear aspect of functionality
-- **Clear interfaces**: Well-defined functions with type hints and docstrings
-- **Minimal coupling**: Modules should depend on abstractions, not implementations
+### Tamaño de ficheros y modularidad
+**Mantén los módulos centrados y manejables para Claude Code:**
+- **200-500 líneas por fichero**: lo óptimo para que Claude entienda todo el contexto rápido
+- **Responsabilidad única**: cada módulo se ocupa de un aspecto claro de la funcionalidad
+- **Interfaces claras**: funciones bien definidas, con anotaciones de tipo y docstrings
+- **Acoplamiento mínimo**: los módulos dependen de abstracciones, no de implementaciones
 
-### Project Structure Guidelines
+### Estructura del proyecto
 ```
 vibe_worldbuilding/
-├── server.py              # Main MCP server setup (~100 lines)
-├── config.py              # Configuration and constants (~50 lines)
-├── prompts/               # Organized by prompt category
-├── tools/                 # One file per logical tool group
-├── utils/                 # Shared utilities and helpers
-└── types/                 # Type definitions and schemas
+├── server.py              # Configuración principal del servidor MCP (~100 líneas)
+├── config.py              # Configuración y constantes (~50 líneas)
+├── prompts/               # Organizados por categoría de prompt
+├── tools/                 # Un fichero por grupo lógico de herramientas
+├── utils/                 # Utilidades y funciones auxiliares compartidas
+└── types/                 # Definiciones de tipos y esquemas
 ```
 
-### Refactoring Strategy
-1. **Extract schemas first**: Create type definitions before splitting logic
-2. **Group related functionality**: Tools that work together stay together
-3. **Preserve interfaces**: Maintain existing MCP tool signatures during refactoring
-4. **Test incrementally**: Verify functionality after each phase
-5. **Clear imports**: Make dependencies explicit and minimal
+### Estrategia de refactorización
+1. **Extrae primero los esquemas**: crea las definiciones de tipos antes de dividir la lógica
+2. **Agrupa la funcionalidad relacionada**: las herramientas que trabajan juntas van juntas
+3. **Conserva las interfaces**: mantén las firmas de las herramientas MCP durante la refactorización
+4. **Prueba de forma incremental**: verifica que todo funciona después de cada fase
+5. **Imports claros**: dependencias explícitas y mínimas
 
-### Benefits for Claude Code
-- **Faster analysis**: Smaller files load and understand quickly
-- **Better error isolation**: Issues contained to specific modules
-- **Easier navigation**: Clear module boundaries and responsibilities
-- **Focused context**: Claude can understand each piece in isolation
-- **Incremental development**: Add features without touching core logic
+### Ventajas para Claude Code
+- **Análisis más rápido**: los ficheros pequeños se cargan y se entienden antes
+- **Mejor aislamiento de errores**: los problemas quedan acotados a módulos concretos
+- **Navegación más fácil**: límites y responsabilidades de módulo claros
+- **Contexto centrado**: Claude puede entender cada pieza por separado
+- **Desarrollo incremental**: se añaden funciones sin tocar la lógica central
 
-## Current Features
+## Funciones actuales
 
-### Auto-Stub Generation
-- Client LLM identifies entities in generated content that should become stub entries
-- System creates minimal 1-2 sentence stub entries for new entities
-- Integrated into `create_world_entry` workflow
+### Generación automática de esbozos
+- El LLM cliente identifica en el contenido generado las entidades que deberían convertirse en entradas esbozo
+- El sistema crea entradas esbozo mínimas, de 1 o 2 frases, para las entidades nuevas
+- Está integrada en el flujo de `create_world_entry`
 
-### Modular Architecture (Phase 2 Complete)
-- **entries/creation.py** (234 lines): Entry creation with context integration
-- **entries/stub_generation.py** (289 lines): Auto-stub analysis and creation  
-- **entries/content_processing.py** (293 lines): Batch description operations
-- **entries/utilities.py** (204 lines): Shared helper functions
-- **tools/entries.py**: Clean router pattern for backward compatibility
+### Arquitectura modular (fase 2 completada)
+- **entries/creation.py**: creación de entradas con integración del contexto
+- **entries/stub_generation.py**: análisis y creación automática de esbozos
+- **entries/content_processing.py**: operaciones de descripciones por lotes
+- **entries/utilities.py**: funciones auxiliares compartidas
+- **tools/entries.py**: patrón de enrutador limpio para mantener la compatibilidad
 
-## Development Workflow
+### Idioma
+- Todo el texto que genera el servidor (prompts, plantillas, mensajes y la web) está en español
+- Las secciones que se leen de los ficheros generados (`## Descripción`, `Visión general`) se definen en `config.py` (`DESCRIPTION_SECTION`, `OVERVIEW_SECTION`); no las escribas a mano en otros sitios
+- El estilo visual y los prompts de imagen se piden en inglés, porque se envían tal cual al generador de imágenes
+- Los nombres de herramientas, parámetros y ficheros se mantienen en inglés para no romper clientes existentes
 
-### Adding New Features
-1. **Design**: Plan the feature with LLM-first principles
-2. **Schema**: Define types and interfaces in `types/` module
-3. **Implementation**: Build in focused, single-purpose modules
-4. **Integration**: Connect to main server with minimal coupling
-5. **Testing**: Verify functionality works end-to-end
+## Flujo de desarrollo
 
-### Debugging Common Issues
-**When code doesn't behave as expected, it's usually logical flow issues, NOT caching:**
-- **Multiple functions**: Check if there are multiple similar functions being called
-- **Tool routing**: Verify the correct handler is being invoked by the MCP server
-- **Parameter flow**: Trace how arguments flow through the call stack
-- **Function precedence**: Look for function name conflicts or import issues
-- **Don't assume caching**: Module import issues are rare - focus on logic first
+### Añadir funciones nuevas
+1. **Diseño**: planifica la función con el principio de LLM primero
+2. **Esquema**: define tipos e interfaces en el módulo `types/`
+3. **Implementación**: constrúyela en módulos centrados y de propósito único
+4. **Integración**: conéctala al servidor principal con el mínimo acoplamiento
+5. **Pruebas**: verifica que funciona de extremo a extremo
 
-### Code Quality Standards
-- **ALWAYS run tests before committing**: Use `python tests/test_e2e_simple.py` or comprehensive tests
-- Run `python scripts/lint.py` before committing
-- Follow the 200-500 line module size guideline
-- Maintain backward compatibility for MCP tool signatures
-- Use comprehensive integration tests in `tests/` directory
-- Document architectural decisions in `docs/ARCHITECTURE.md`
+### Depurar problemas habituales
+**Cuando el código no se comporta como esperas, suele ser un problema de flujo lógico, NO de caché:**
+- **Varias funciones**: comprueba si hay varias funciones parecidas a las que se está llamando
+- **Enrutado de herramientas**: verifica que el servidor MCP invoca el manejador correcto
+- **Flujo de parámetros**: sigue cómo pasan los argumentos por la pila de llamadas
+- **Precedencia de funciones**: busca conflictos de nombres o problemas de imports
+- **No supongas que es la caché**: los problemas de importación de módulos son raros; céntrate primero en la lógica
 
-## Testing Infrastructure
-- **Comprehensive E2E tests**: Full worldbuilding pipeline validation
-- **Integration tests**: MCP tool workflow verification
-- **Test isolation**: Automated cleanup of test worlds
-- **CI/CD ready**: Structured test suite in `tests/` directory
+### Estándares de calidad del código
+- **Ejecuta SIEMPRE los tests antes de hacer commit**: usa `python tests/test_e2e_simple.py` o los tests completos
+- Ejecuta `python scripts/lint.py` antes de hacer commit
+- Sigue la pauta de 200-500 líneas por módulo
+- Mantén la compatibilidad de las firmas de las herramientas MCP
+- Usa tests de integración completos en la carpeta `tests/`
+- Documenta las decisiones de arquitectura en `docs/ARCHITECTURE.md`
 
-## Worldbuilding Workflow and Site Building
-- **Check the workflow documentation**: For detailed worldbuilding instructions and site building, refer to `docs/COMPLETE_WORKFLOW.md`
-- **Building static sites**: Use the MCP tool `mcp__vibe-worldbuilding__build_static_site` with parameters:
-  - `world_directory`: Path to the world folder
-  - `action`: "build" (to generate static files)
-- **Complete workflow phases**: The workflow document outlines all phases from world foundation through publication
+## Infraestructura de tests
+- **Tests E2E completos**: validan todo el proceso de worldbuilding
+- **Tests de integración**: verifican los flujos de las herramientas MCP
+- **Aislamiento de los tests**: limpieza automática de los mundos de prueba
+- **Preparado para CI/CD**: batería de tests estructurada en la carpeta `tests/`
 
-## Important Instruction Reminders
-- Do what has been asked; nothing more, nothing less
-- NEVER create files unless they're absolutely necessary for achieving your goal
-- ALWAYS prefer editing an existing file to creating a new one
-- NEVER proactively create documentation files (*.md) or README files unless explicitly requested
+## Flujo de worldbuilding y construcción de la web
+- **Consulta la documentación del flujo**: para instrucciones detalladas de worldbuilding y construcción de la web, mira `docs/COMPLETE_WORKFLOW.md`
+- **Construir webs estáticas**: usa la herramienta MCP `mcp__vibe-worldbuilding__build_static_site` con los parámetros:
+  - `world_directory`: ruta a la carpeta del mundo
+  - `action`: "build" (para generar los ficheros estáticos)
+- **Fases del flujo completo**: el documento del flujo describe todas las fases, desde la fundación del mundo hasta la publicación
+
+## Recordatorios importantes
+- Haz lo que se te pide; ni más ni menos
+- NUNCA crees ficheros salvo que sean absolutamente necesarios para lograr el objetivo
+- Prefiere SIEMPRE editar un fichero existente a crear uno nuevo
+- NUNCA crees por iniciativa propia ficheros de documentación (*.md) o README salvo que se pidan expresamente

@@ -10,53 +10,53 @@ import mcp.types as types
 def get_taxonomy_prompt() -> types.GetPromptResult:
     """Get the prompt for creating classification systems and taxonomies."""
     return types.GetPromptResult(
-        description="Create classification systems",
+        description="Crear sistemas de clasificación",
         messages=[
             types.PromptMessage(
                 role="user",
                 content=types.TextContent(
                     type="text",
-                    text="""# Creating World Taxonomies
+                    text="""# Crear taxonomías del mundo
 
-Taxonomies help organize and categorize the elements of your world, creating systematic frameworks that ensure consistency and inspire new ideas.
+Las taxonomías ayudan a organizar y clasificar los elementos de tu mundo, creando marcos sistemáticos que garantizan la coherencia e inspiran nuevas ideas.
 
-## Types of Taxonomies to Consider
+## Tipos de taxonomías a considerar
 
-**Social/Cultural Systems**
-- Government types and structures
-- Social classes or castes
-- Cultural groups and ethnicities
-- Professions and roles
+**Sistemas sociales y culturales**
+- Tipos y estructuras de gobierno
+- Clases sociales o castas
+- Grupos culturales y etnias
+- Profesiones y roles
 
-**Magical/Technological Systems**
-- Schools or types of magic
-- Technology categories and advancement levels
-- Energy sources and their applications
+**Sistemas mágicos y tecnológicos**
+- Escuelas o tipos de magia
+- Categorías tecnológicas y niveles de desarrollo
+- Fuentes de energía y sus aplicaciones
 
-**Biological/Ecological**
-- Species and subspecies
-- Ecosystems and biomes
-- Evolutionary relationships
+**Biológicas y ecológicas**
+- Especies y subespecies
+- Ecosistemas y biomas
+- Relaciones evolutivas
 
-**Geographic/Spatial**
-- Region types and climates
-- Settlement categories
-- Architectural styles
+**Geográficas y espaciales**
+- Tipos de región y climas
+- Categorías de asentamiento
+- Estilos arquitectónicos
 
-**Temporal/Historical**
-- Era classifications
-- Event types and scales
-- Calendar systems
+**Temporales e históricas**
+- Clasificación de eras
+- Tipos y escalas de acontecimientos
+- Sistemas de calendario
 
-## Creating Your Taxonomy
+## Crear tu taxonomía
 
-Choose a category that's important to your world and we'll create a systematic classification. This will include:
-1. Clear categories and subcategories
-2. Defining characteristics for each type
-3. Examples of each category
-4. Relationships between categories
+Elige una categoría importante para tu mundo y crearemos una clasificación sistemática. Incluirá:
+1. Categorías y subcategorías claras
+2. Rasgos definitorios de cada tipo
+3. Ejemplos de cada categoría
+4. Relaciones entre categorías
 
-What type of classification system interests you most for your world?""",
+¿Qué tipo de sistema de clasificación te interesa más para tu mundo?""",
                 ),
             )
         ],

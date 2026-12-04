@@ -43,11 +43,11 @@ async def generate_image_prompt_for_entry(
         List containing prompt guidance or success message
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     filepath = arguments.get("filepath", "")
     if not filepath:
-        return [types.TextContent(type="text", text="Error: filepath is required")]
+        return [types.TextContent(type="text", text="Error: filepath es obligatorio")]
 
     try:
         # Read the markdown file
@@ -67,7 +67,7 @@ async def generate_image_prompt_for_entry(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Successfully saved image prompt to {filepath} frontmatter"
+                    text=f"Prompt de imagen guardado correctamente en el frontmatter de {filepath}"
                 )
             ]
         
@@ -82,48 +82,49 @@ async def generate_image_prompt_for_entry(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"This entry already has an image prompt in frontmatter:\n\n{frontmatter['image_prompt']}"
+                    text=f"Esta entrada ya tiene un prompt de imagen en el frontmatter:\n\n{frontmatter['image_prompt']}"
                 )
             ]
         
         # Create prompt for LLM to generate image prompt
-        prompt = f"""I need you to create a visually-rich image generation prompt for this world entry.
+        prompt = f"""Necesito que crees un prompt de generación de imagen, rico en detalles visuales, para esta entrada del mundo.
 
-Entry Title: {title}
-Entry Content Preview: {description}
+Título de la entrada: {title}
+Extracto del contenido: {description}
 
-Please create a 2-3 sentence image prompt that:
-1. Captures the visual essence and atmosphere of this entry
-2. Uses concrete, descriptive language with specific visual details
-3. Includes style cues (lighting, mood, artistic approach, color palette)
-4. Is optimized for AI image generation with clear composition
-5. Is approximately 30-40 words total
+Crea un prompt de imagen de 2 o 3 frases que:
+1. Capture la esencia visual y la atmósfera de la entrada
+2. Use un lenguaje concreto y descriptivo, con detalles visuales específicos
+3. Incluya pistas de estilo (iluminación, ambiente, enfoque artístico, paleta de color)
+4. Esté optimizado para generación de imágenes con IA, con una composición clara
+5. Tenga unas 30-40 palabras en total
 
-IMPORTANT: 
-- Focus on what can be SEEN in the image
-- Include atmospheric details (lighting, weather, time of day)
-- Specify artistic style (e.g., cinematic, painterly, photorealistic)
-- Add composition details (close-up, wide shot, dramatic angle)
-- Avoid any text/writing in the image
-- Make it evocative and richly detailed
+IMPORTANTE:
+- **Escribe el prompt en inglés**: se envía tal cual al generador de imágenes, que entiende mejor el inglés
+- Céntrate en lo que se puede VER en la imagen
+- Incluye detalles atmosféricos (iluminación, clima, hora del día)
+- Especifica el estilo artístico (p. ej., cinematográfico, pictórico, fotorrealista)
+- Añade detalles de composición (primer plano, plano general, ángulo dramático)
+- Evita cualquier texto o escritura dentro de la imagen
+- Hazlo evocador y rico en detalles
 
-Examples of style elements to include:
+Ejemplos de elementos de estilo que puedes incluir:
 
-Lighting & Atmosphere:
+Iluminación y atmósfera:
 - "Golden hour lighting", "Dramatic shadows", "Soft diffused light"
 - "Misty atmosphere", "Volumetric fog", "Ethereal glow"
 
-Artistic Styles:
+Estilos artísticos:
 - "Epic fantasy book cover art", "Impressionist painting style"
 - "Detailed concept art", "Oil painting technique", "Watercolor style"
 - "Photorealistic rendering", "Gothic atmosphere", "Anime art style"
 
-Composition & Details:
+Composición y detalles:
 - "Dynamic action pose", "Sweeping vista", "Intimate close-up"
 - "Ornate details", "Weathered textures", "Intricate patterns"
 - "Cinematic composition", "Low angle shot", "Dramatic framing"
 
-Respond with ONLY the image prompt, nothing else."""
+Responde SOLO con el prompt de imagen, nada más."""
         
         return [
             types.TextContent(
@@ -134,7 +135,7 @@ Respond with ONLY the image prompt, nothing else."""
         
     except FileNotFoundError:
         return [
-            types.TextContent(type="text", text=f"Error: File {filepath} not found")
+            types.TextContent(type="text", text=f"Error: no se encuentra el fichero {filepath}")
         ]
     except Exception as e:
         return [
@@ -161,12 +162,12 @@ async def generate_image_from_markdown_file(
         return [
             types.TextContent(
                 type="text",
-                text="Error: requests library not available. Please install with: pip install requests",
+                text="Error: la librería requests no está disponible. Instálala con: pip install requests",
             )
         ]
 
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [types.TextContent(type="text", text="Error: no se han proporcionado argumentos")]
 
     filepath = arguments.get("filepath", "")
     style = arguments.get("style", DEFAULT_IMAGE_STYLE)
@@ -174,12 +175,12 @@ async def generate_image_from_markdown_file(
     skip_optimization = arguments.get("skip_optimization", False)
 
     if not filepath:
-        return [types.TextContent(type="text", text="Error: filepath is required")]
+        return [types.TextContent(type="text", text="Error: filepath es obligatorio")]
 
     if not FAL_API_KEY:
         return [
             types.TextContent(
-                type="text", text="Error: FAL_KEY environment variable not set"
+                type="text", text="Error: la variable de entorno FAL_KEY no está definida"
             )
         ]
 
@@ -212,18 +213,18 @@ async def generate_image_from_markdown_file(
                 return [
                     types.TextContent(
                         type="text",
-                        text=f"""No optimized image prompt found for {filepath}. 
+                        text=f"""No se ha encontrado un prompt de imagen optimizado para {filepath}.
 
-To generate a better image, first create an optimized prompt:
+Para generar una imagen mejor, crea primero un prompt optimizado:
 
-1. Use the 'generate_image_prompt_for_entry' tool on this file
-2. Follow the LLM guidance to create a visually-rich 2-sentence prompt
-3. Save the prompt back to the file
-4. Then run 'generate_image_from_markdown_file' again
+1. Usa la herramienta 'generate_image_prompt_for_entry' con este fichero
+2. Sigue las indicaciones para crear un prompt de 2 frases rico en detalles visuales
+3. Guarda el prompt en el fichero
+4. Después vuelve a ejecutar 'generate_image_from_markdown_file'
 
-This two-step process ensures higher quality, more evocative images that capture the essence of your world entry.
+Este proceso en dos pasos da imágenes de más calidad y más evocadoras, que capturan la esencia de la entrada.
 
-Alternatively, to proceed with a basic prompt now, add the parameter 'skip_optimization': true"""
+Si prefieres seguir ahora con un prompt básico, añade el parámetro 'skip_optimization': true"""
                     )
                 ]
             else:
@@ -247,17 +248,17 @@ Alternatively, to proceed with a basic prompt now, add the parameter 'skip_optim
         return [
             types.TextContent(
                 type="text",
-                text=f"Successfully generated image for {filepath}\nSaved to: {image_path}\nPrompt used: {prompt}\nAspect ratio: {aspect_ratio}\n{seed_info}",
+                text=f"Imagen generada correctamente para {filepath}\nGuardada en: {image_path}\nPrompt usado: {prompt}\nRelación de aspecto: {aspect_ratio}\n{seed_info}",
             )
         ]
 
     except FileNotFoundError:
         return [
-            types.TextContent(type="text", text=f"Error: File {filepath} not found")
+            types.TextContent(type="text", text=f"Error: no se encuentra el fichero {filepath}")
         ]
     except Exception as e:
         return [
-            types.TextContent(type="text", text=f"Error generating image: {str(e)}")
+            types.TextContent(type="text", text=f"Error al generar la imagen: {str(e)}")
         ]
 
 

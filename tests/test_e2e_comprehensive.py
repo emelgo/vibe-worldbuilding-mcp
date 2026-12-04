@@ -85,7 +85,7 @@ The Mystic Realms blend wonder with practical magic use. Magic is common but not
             )
 
             result_text = world_result[0].text if world_result else ""
-            if "successfully" not in result_text.lower():
+            if "correctamente" not in result_text.lower():
                 self.log(f"World creation failed: {result_text}", "ERROR")
                 return False
 
@@ -137,7 +137,7 @@ The Mystic Realms blend wonder with practical magic use. Magic is common but not
                 )
 
                 guidelines_text = guidelines_result[0].text if guidelines_result else ""
-                if "guidelines" not in guidelines_text.lower():
+                if "directrices" not in guidelines_text.lower():
                     self.log(
                         f"Guidelines generation failed for {taxonomy['name']}: {guidelines_text}",
                         "ERROR",
@@ -156,7 +156,7 @@ The Mystic Realms blend wonder with practical magic use. Magic is common but not
                 )
 
                 taxonomy_text = taxonomy_result[0].text if taxonomy_result else ""
-                if "successfully" not in taxonomy_text.lower():
+                if "correctamente" not in taxonomy_text.lower():
                     self.log(
                         f"Taxonomy creation failed for {taxonomy['name']}: {taxonomy_text}",
                         "ERROR",
@@ -372,7 +372,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
                     )
 
                     entry_text = entry_result[0].text if entry_result else ""
-                    if "successfully" not in entry_text.lower():
+                    if "correctamente" not in entry_text.lower():
                         self.log(
                             f"Entry creation failed for {entry_data['name']}: {entry_text}",
                             "ERROR",
@@ -382,7 +382,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
                     self.created_entries.append(f"{taxonomy}/{entry_data['name']}")
 
                     # Check if auto-stub generation was triggered
-                    if "stub entries" in entry_text.lower():
+                    if "entradas esbozo" in entry_text.lower():
                         self.log(
                             f"  ↳ Auto-stub generation triggered for {entry_data['name']}"
                         )
@@ -431,7 +431,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
                         )
 
                         image_text = image_result[0].text if image_result else ""
-                        if "successfully" in image_text.lower():
+                        if "correctamente" in image_text.lower():
                             success_count += 1
                             self.log(f"  ✅ Image generated successfully")
                         else:
@@ -465,7 +465,7 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
             )
 
             site_text = site_result[0].text if site_result else ""
-            if "successfully" not in site_text.lower():
+            if "correctamente" not in site_text.lower():
                 self.log(f"Site building failed: {site_text}", "ERROR")
                 return False
 
@@ -505,8 +505,8 @@ The recent instability in the Aurora Streams has caused unprecedented Skyway fai
                 # Check that the taxonomy is custom (contains guidelines)
                 content = taxonomy_overview.read_text()
                 if (
-                    "guidelines" not in content.lower()
-                    and "structure" not in content.lower()
+                    "directrices" not in content.lower()
+                    and "estructura" not in content.lower()
                 ):
                     self.log(
                         f"Taxonomy {filename} doesn't appear to have custom guidelines",

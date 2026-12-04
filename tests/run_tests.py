@@ -132,7 +132,7 @@ class TestSuiteRunner:
             duration = time.time() - start_time
 
             # Check if world was created within reasonable time (5 seconds)
-            if duration < 5.0 and result and "successfully" in result[0].text:
+            if duration < 5.0 and result and "correctamente" in result[0].text:
                 self.log(f"✅ Performance test passed ({duration:.2f}s)", "SUCCESS")
                 self.results["performance"] = True
 

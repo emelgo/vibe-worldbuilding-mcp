@@ -1,163 +1,168 @@
-# Vibe Worldbuilding MCP Workflow
+# Flujo de trabajo de Vibe Worldbuilding MCP
 
-This document outlines the proper sequence of MCP commands for building a complete world from concept to finished site.
+Este documento describe la secuencia correcta de comandos MCP para construir un mundo completo, desde el concepto hasta la web terminada.
 
-## Complete Workflow
+## Flujo completo
 
-### 1. World Foundation
+### 1. Fundación del mundo
 ```
 instantiate_world
-├── world_name: "my-fantasy-realm"
-├── world_content: "# Rich world concept with overview, core concepts, tone..."
+├── world_name: "mi-reino-de-fantasia"
+├── world_content: "# Concepto rico del mundo con visión general, conceptos centrales, tono..."
 └── base_directory: "./worlds"
 ```
 
-**Creates:**
-- World directory: `my-fantasy-realm-{timestamp}/`
-- Basic folder structure: `overview/`, `entries/`, `images/`, `notes/`, `taxonomies/`
-- World overview file: `overview/world-overview.md`
+**Crea:**
+- Carpeta del mundo: `mi-reino-de-fantasia-{timestamp}/`
+- Estructura básica de carpetas: `overview/`, `entries/`, `images/`, `notes/`, `taxonomies/`
+- Fichero de visión general: `overview/world-overview.md`
 
-### 2. Taxonomy Creation (for each taxonomy)
+### 2. Creación de taxonomías (para cada taxonomía)
 ```
-generate_taxonomy_guidelines
-├── taxonomy_name: "characters"
-└── taxonomy_description: "The people, creatures, and entities in this world"
+create_taxonomy  (primera llamada, sin custom_guidelines: devuelve el prompt de directrices)
+├── world_directory: "./worlds/mi-reino-de-fantasia-{timestamp}"
+├── taxonomy_name: "personajes"
+└── taxonomy_description: "Las personas, criaturas y entidades de este mundo"
 
-create_taxonomy_folders  
-├── world_directory: "./worlds/my-fantasy-realm-{timestamp}"
-├── taxonomy_name: "characters"
-├── taxonomy_description: "The people, creatures, and entities in this world"
-└── custom_guidelines: "{generated guidelines from previous step}"
+create_taxonomy  (segunda llamada, con las directrices que ha generado el LLM)
+├── world_directory: "./worlds/mi-reino-de-fantasia-{timestamp}"
+├── taxonomy_name: "personajes"
+├── taxonomy_description: "Las personas, criaturas y entidades de este mundo"
+└── custom_guidelines: "{directrices generadas en el paso anterior}"
 ```
 
-**Creates:**
-- Taxonomy overview: `taxonomies/characters-overview.md` (with custom guidelines)
-- Entry directory: `entries/characters/`
+**Crea:**
+- Visión general de la taxonomía: `taxonomies/personajes-overview.md` (con las directrices personalizadas)
+- Carpeta de entradas: `entries/personajes/`
 
-### 3. Entry Creation (for each world element)
+### 3. Creación de entradas (para cada elemento del mundo)
 ```
 create_world_entry
-├── world_directory: "./worlds/my-fantasy-realm-{timestamp}"
-├── taxonomy: "characters"
-├── entry_name: "The Dragon Rider"
-└── entry_content: "Detailed description of the character..."
+├── world_directory: "./worlds/mi-reino-de-fantasia-{timestamp}"
+├── taxonomy: "personajes"
+├── entry_name: "La Jinete de Dragones"
+└── entry_content: "Descripción detallada del personaje..."
 ```
 
-**Creates:**
-- Entry file: `entries/characters/the-dragon-rider.md`
-- **Auto-triggers:** `identify_stub_candidates` and `create_stub_entries` for any referenced entities
+**Crea:**
+- Fichero de la entrada: `entries/personajes/la-jinete-de-dragones.md`
+- **Además:** devuelve un análisis de esbozos para que el LLM identifique entidades mencionadas y las cree con `create_stub_entries`
 
-### 4. Image Generation (optional)
+### 4. Generación de imágenes (opcional)
 ```
 generate_image_from_markdown_file
-├── filepath: "./worlds/my-fantasy-realm-{timestamp}/entries/characters/the-dragon-rider.md"
+├── filepath: "./worlds/mi-reino-de-fantasia-{timestamp}/entries/personajes/la-jinete-de-dragones.md"
 ├── style: "character design"
 └── aspect_ratio: "16:9"
 ```
 
-**Creates:**
-- Image file: `images/characters/the-dragon-rider.png`
+**Crea:**
+- Fichero de imagen: `images/personajes/la-jinete-de-dragones.png`
 
-### 5. Site Building
+### 5. Construcción de la web
 ```
 build_static_site
-├── world_directory: "./worlds/my-fantasy-realm-{timestamp}"
+├── world_directory: "./worlds/mi-reino-de-fantasia-{timestamp}"
 └── action: "build"
 ```
 
-**Creates:**
-- Complete static website: `site/` directory
-- Navigation structure for all taxonomies and entries
-- Gallery with all generated images
+**Crea:**
+- Web estática completa: carpeta `site/`
+- Estructura de navegación con todas las taxonomías y entradas
+- Galería con todas las imágenes generadas
 
-## Example: Full World Creation
+## Ejemplo: creación de un mundo completo
 
-Here's the complete sequence used by the comprehensive test:
+Esta es la secuencia completa:
 
 ```python
-# 1. Create world foundation
+# 1. Crear la fundación del mundo
 await handle_world_tool("instantiate_world", {
-    "world_name": "mystic-realms",
-    "world_content": "# The Mystic Realms\n\n## Overview\nFloating islands in magical aurora streams...",
+    "world_name": "reinos-misticos",
+    "world_content": "# Los Reinos Místicos\n\n## Visión general\nIslas flotantes en corrientes de aurora mágica...",
     "base_directory": "./test-worlds"
 })
 
-# 2. Create each taxonomy
+# 2. Crear cada taxonomía
 taxonomies = [
-    {"name": "islands", "description": "Floating landmasses with unique magical properties"},
-    {"name": "inhabitants", "description": "People, creatures, and entities"},
-    {"name": "magic_systems", "description": "Schools and approaches to magic"},
-    {"name": "artifacts", "description": "Magical items and relics"},
-    {"name": "organizations", "description": "Groups, guilds, and societies"}
+    {"name": "islas", "description": "Masas de tierra flotantes con propiedades mágicas únicas"},
+    {"name": "habitantes", "description": "Personas, criaturas y entidades"},
+    {"name": "sistemas_de_magia", "description": "Escuelas y enfoques de la magia"},
+    {"name": "artefactos", "description": "Objetos mágicos y reliquias"},
+    {"name": "organizaciones", "description": "Grupos, gremios y sociedades"}
 ]
 
 for taxonomy in taxonomies:
-    # Generate custom guidelines
-    guidelines_result = await handle_taxonomy_tool("generate_taxonomy_guidelines", {
+    # Primera llamada: obtener el prompt de directrices
+    prompt_result = await handle_taxonomy_tool("create_taxonomy", {
+        "world_directory": str(world_directory),
         "taxonomy_name": taxonomy["name"],
         "taxonomy_description": taxonomy["description"]
     })
-    
-    # Create taxonomy with guidelines
-    await handle_taxonomy_tool("create_taxonomy_folders", {
+
+    # El LLM genera las directrices a partir de prompt_result[0].text
+    guidelines = "..."
+
+    # Segunda llamada: crear la taxonomía con las directrices
+    await handle_taxonomy_tool("create_taxonomy", {
         "world_directory": str(world_directory),
-        "taxonomy_name": taxonomy["name"], 
+        "taxonomy_name": taxonomy["name"],
         "taxonomy_description": taxonomy["description"],
-        "custom_guidelines": guidelines_result[0].text
+        "custom_guidelines": guidelines
     })
 
-# 3. Create detailed entries
+# 3. Crear entradas detalladas
 await handle_entry_tool("create_world_entry", {
     "world_directory": str(world_directory),
-    "taxonomy": "islands",
-    "entry_name": "The Floating Academy",
-    "entry_content": "Detailed description with references to other entities..."
+    "taxonomy": "islas",
+    "entry_name": "La Academia Flotante",
+    "entry_content": "Descripción detallada con referencias a otras entidades..."
 })
-# Auto-stub generation happens automatically for any referenced entities
+# La respuesta incluye el análisis de esbozos para las entidades mencionadas
 
-# 4. Generate images (optional)
+# 4. Generar imágenes (opcional)
 await handle_image_tool("generate_image_from_markdown_file", {
-    "filepath": f"{world_directory}/entries/islands/the-floating-academy.md",
+    "filepath": f"{world_directory}/entries/islas/la-academia-flotante.md",
     "style": "fantasy architecture",
     "aspect_ratio": "16:9"
 })
 
-# 5. Build final site
+# 5. Construir la web final
 await handle_site_tool("build_static_site", {
     "world_directory": str(world_directory),
     "action": "build"
 })
 ```
 
-## Key Points
+## Puntos clave
 
-### Proper Command Sequence
-1. **World first**: Always start with `instantiate_world`
-2. **Taxonomies second**: Use the two-step process (`generate_taxonomy_guidelines` → `create_taxonomy_folders`)
-3. **Entries third**: Create rich content with `create_world_entry`
-4. **Images fourth**: Optionally generate visuals
-5. **Site last**: Build the final website
+### Secuencia correcta de comandos
+1. **Primero el mundo**: empieza siempre con `instantiate_world`
+2. **Después las taxonomías**: usa el proceso en dos llamadas de `create_taxonomy` (prompt → directrices)
+3. **Después las entradas**: crea contenido rico con `create_world_entry`
+4. **Después las imágenes**: genera elementos visuales si quieres
+5. **Al final la web**: construye la web definitiva
 
-### Auto-Stub Generation
-- Happens automatically during `create_world_entry`
-- LLM analyzes content and identifies referenced entities
-- Creates minimal stub entries for new entities
-- Respects existing entries (won't overwrite)
+### Generación automática de esbozos
+- Se ofrece durante `create_world_entry`
+- El LLM analiza el contenido e identifica las entidades mencionadas
+- Se crean entradas esbozo mínimas para las entidades nuevas
+- Respeta las entradas existentes (no las sobrescribe)
 
-### File Naming Conventions
-- Taxonomies: `taxonomy_name` → `taxonomy-name-overview.md` (underscores become hyphens)
-- Entries: `entry_name` → `entry-name.md` (spaces become hyphens, lowercase)
-- Images: `entry_name` → `entry-name.png` (matches entry naming)
+### Convenciones de nombres de fichero
+- Taxonomías: `taxonomy_name` → `taxonomy-name-overview.md` (los guiones bajos pasan a guiones)
+- Entradas: `entry_name` → `entry-name.md` (los espacios pasan a guiones, en minúsculas)
+- Imágenes: `entry_name` → `entry-name.png` (igual que el nombre de la entrada)
 
-### Testing the Workflow
-Use the comprehensive test to validate the entire pipeline:
+### Probar el flujo
+Usa el test completo para validar todo el proceso:
 ```bash
-# Full workflow test (creates complete world)
+# Test del flujo completo (crea un mundo entero)
 python tests/test_e2e_comprehensive.py --verbose --skip-images
 
-# Keep test world for inspection
+# Conservar el mundo de prueba para inspeccionarlo
 python tests/test_e2e_comprehensive.py --verbose --skip-images
-# (no --cleanup flag means the test world stays for exploration)
+# (sin la opción --cleanup el mundo de prueba se queda para explorarlo)
 ```
 
-This test demonstrates the complete workflow by creating a rich fantasy world with multiple taxonomies, detailed entries, auto-generated stubs, and a full navigable website.
+Este test muestra el flujo completo creando un mundo de fantasía con varias taxonomías, entradas detalladas, esbozos generados automáticamente y una web navegable completa.

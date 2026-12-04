@@ -1,171 +1,171 @@
-# 120 World Ideas for Vibe Worldbuilding
+# 120 ideas de mundos para Vibe Worldbuilding
 
-A diverse collection of world concepts spanning multiple genres to inspire your worldbuilding journey.
+Una colección variada de conceptos de mundo de distintos géneros para inspirar tu viaje de worldbuilding.
 
-## Classic/Standard Archetypal Worlds (20)
+## Mundos clásicos y arquetípicos (20)
 
-1. **Classic Tolkienesque Fantasy** - Elves, dwarves, orcs, and humans in an epic struggle against a dark lord
-2. **Greek Mythology World** - Mount Olympus gods meddling in mortal affairs, heroes on quests
-3. **Generic Space Opera** - Galactic empire, rebel alliance, exotic aliens, and FTL travel
-4. **Traditional Cyberpunk** - Megacorps, hackers, neon-lit streets, and neural implants
-5. **Standard Post-Apocalyptic** - Nuclear wasteland, scattered survivors, mutants, and raiders
-6. **Classic Horror Gothic** - Vampires, werewolves, haunted castles, and cursed bloodlines
-7. **Traditional Steampunk** - Victorian era with steam-powered airships and clockwork automatons
-8. **Generic Superhero Universe** - Caped crusaders, supervillains, secret identities, and hero teams
-9. **Classic Arthurian Legend** - Camelot, knights of the round table, Merlin, and chivalric quests
-10. **Standard Zombie Apocalypse** - Undead hordes, survivor enclaves, and resource scarcity
-11. **Traditional Urban Fantasy** - Hidden magical world within modern cities, supernatural detective work
-12. **Classic Western Fantasy** - Magic gunslingers, frontier towns, and mystical Native American spirits
-13. **Generic Military Sci-Fi** - Space marines, alien bugs, powered armor, and orbital drops
-14. **Standard Norse Mythology** - Asgard, Midgard, Ragnarok prophecy, and Viking heroes
-15. **Classic Fairy Tale Kingdom** - Enchanted forests, wicked witches, fairy godmothers, and true love
-16. **Traditional Pirate Adventure** - High seas, buried treasure, sea monsters, and naval battles
-17. **Standard Dystopian Future** - Totalitarian government, thought police, and underground resistance
-18. **Classic Arabian Nights** - Genies, flying carpets, desert kingdoms, and magical bazaars
-19. **Generic Hard Sci-Fi** - Realistic physics, generation ships, first contact, and terraforming
-20. **Traditional Wuxia World** - Martial arts schools, chi cultivation, honor codes, and flying swordsmen
+1. **Fantasía clásica tolkieniana**: elfos, enanos, orcos y humanos en una lucha épica contra un señor oscuro
+2. **Mundo de la mitología griega**: los dioses del Olimpo se entrometen en los asuntos mortales y los héroes emprenden gestas
+3. **Space opera genérica**: imperio galáctico, alianza rebelde, alienígenas exóticos y viajes más rápidos que la luz
+4. **Cyberpunk tradicional**: megacorporaciones, hackers, calles de neón e implantes neuronales
+5. **Postapocalipsis estándar**: páramo nuclear, supervivientes dispersos, mutantes y saqueadores
+6. **Terror gótico clásico**: vampiros, hombres lobo, castillos encantados y linajes malditos
+7. **Steampunk tradicional**: época victoriana con dirigibles de vapor y autómatas de relojería
+8. **Universo de superhéroes genérico**: justicieros con capa, supervillanos, identidades secretas y equipos de héroes
+9. **Leyenda artúrica clásica**: Camelot, los caballeros de la Mesa Redonda, Merlín y las gestas caballerescas
+10. **Apocalipsis zombi estándar**: hordas de no muertos, enclaves de supervivientes y escasez de recursos
+11. **Fantasía urbana tradicional**: un mundo mágico oculto en las ciudades modernas e investigaciones sobrenaturales
+12. **Fantasía del Oeste clásica**: pistoleros mágicos, pueblos de frontera y espíritus místicos de los pueblos nativos
+13. **Ciencia ficción militar genérica**: marines espaciales, bichos alienígenas, servoarmaduras y desembarcos orbitales
+14. **Mitología nórdica estándar**: Asgard, Midgard, la profecía del Ragnarök y héroes vikingos
+15. **Reino de cuento de hadas clásico**: bosques encantados, brujas malvadas, hadas madrinas y amor verdadero
+16. **Aventura pirata tradicional**: alta mar, tesoros enterrados, monstruos marinos y batallas navales
+17. **Futuro distópico estándar**: gobierno totalitario, policía del pensamiento y resistencia clandestina
+18. **Las mil y una noches clásicas**: genios, alfombras voladoras, reinos del desierto y bazares mágicos
+19. **Ciencia ficción dura genérica**: física realista, naves generacionales, primer contacto y terraformación
+20. **Mundo wuxia tradicional**: escuelas de artes marciales, cultivo del chi, códigos de honor y espadachines voladores
 
-## Fantasy Worlds (20)
+## Mundos de fantasía (20)
 
-21. **The Shattered Realms** - A world where magic literally broke reality into floating island kingdoms
-22. **Ironwood Empire** - Medieval society where trees are metal and forge-grown weapons are alive
-23. **The Dreamweave** - Reality shaped by collective unconscious of sleeping gods
-24. **Crystalheart Kingdoms** - Nations powered by giant sentient gemstones with conflicting personalities
-25. **The Eternal Autumn** - A world frozen in perpetual fall where leaves grant magical powers
-26. **Shadowmere** - Twin worlds existing in light and shadow, inhabitants can phase between them
-27. **The Singing Stones** - Mountains that hum with magic, bards shape reality through harmonics
-28. **Wyvernfall Dynasty** - Sky cities built on the backs of ancient sleeping dragons
-29. **The Tidecaller Archipelago** - Island nations where moon phases dramatically alter geography
-30. **Runescribe Dominion** - Magic system based on tattoos that physically manifest effects
-31. **The Gossamer Courts** - Fairy realm where politics are deadly and promises are binding magic
-32. **Thornwall Reaches** - Civilization protected by sentient plant barriers with their own agenda
-33. **The Mirrorlands** - Every reflection is a portal to slightly altered parallel worlds
-34. **Stormforge Clans** - Dwarven societies that craft weapons from captured lightning
-35. **The Whisperwood** - Forests where trees record and replay memories of passersby
-36. **Bloodmoon Covenant** - Vampiric kingdoms that cultivate humans like gardens
-37. **The Adamant Throne** - Empire where nobility is determined by ability to command metal
-38. **Featherfall Sanctuaries** - Floating cities held aloft by millions of magical birds
-39. **The Soulchain Mountains** - Peaks connected by bridges made of ancestral spirits
-40. **Inkwell Mysteries** - World where written words become reality but fade like ink
+21. **Los Reinos Quebrados**: un mundo donde la magia rompió literalmente la realidad en reinos de islas flotantes
+22. **Imperio de Ferroleño**: una sociedad medieval donde los árboles son de metal y las armas forjadas crecen vivas
+23. **La Trama Onírica**: una realidad moldeada por el inconsciente colectivo de dioses dormidos
+24. **Reinos Corazón de Cristal**: naciones alimentadas por gemas gigantes y conscientes con personalidades enfrentadas
+25. **El Otoño Eterno**: un mundo congelado en un otoño perpetuo donde las hojas otorgan poderes mágicos
+26. **Lagosombra**: mundos gemelos de luz y sombra cuyos habitantes pueden pasar de uno a otro
+27. **Las Piedras Cantoras**: montañas que zumban de magia y bardos que moldean la realidad con armónicos
+28. **Dinastía Caída del Guiverno**: ciudades celestes construidas sobre el lomo de antiguos dragones dormidos
+29. **El Archipiélago de los Llamamareas**: naciones isleñas donde las fases lunares alteran radicalmente la geografía
+30. **Dominio de los Escribas de Runas**: un sistema de magia basado en tatuajes que manifiestan efectos físicos
+31. **Las Cortes de Gasa**: un reino feérico donde la política es mortal y las promesas son magia vinculante
+32. **Confines del Muro de Espinas**: una civilización protegida por barreras vegetales conscientes con sus propios intereses
+33. **Las Tierras Espejo**: cada reflejo es un portal a mundos paralelos ligeramente distintos
+34. **Clanes Forjatormentas**: sociedades enanas que forjan armas con rayos capturados
+35. **El Bosque Susurrante**: bosques cuyos árboles graban y reproducen los recuerdos de quienes pasan
+36. **Pacto de la Luna de Sangre**: reinos vampíricos que cultivan humanos como jardines
+37. **El Trono Adamantino**: un imperio donde la nobleza depende de la capacidad de dominar el metal
+38. **Santuarios Caída de Plumas**: ciudades flotantes sostenidas por millones de aves mágicas
+39. **Las Montañas de la Cadena de Almas**: cumbres unidas por puentes hechos de espíritus ancestrales
+40. **Misterios del Tintero**: un mundo donde las palabras escritas se vuelven reales, pero se desvanecen como la tinta
 
-## Science Fiction Worlds (20)
+## Mundos de ciencia ficción (20)
 
-41. **Nexus Tertius** - Dyson sphere civilization managing the last star in a dying universe
-42. **The Probability Wars** - Competing factions manipulate quantum outcomes as weapons
-43. **Bioship Confederacy** - Living spacecraft that evolved from seed ships form loose alliance
-44. **The Memory Vaults** - Post-apocalyptic Earth where consciousness is currency
-45. **Chromosphere Station** - Research facility inside a star studying exotic matter life
-46. **The Drift Colonies** - Nomadic fleets fleeing universe heat death through dimensional rifts
-47. **Neural Harvest** - Worlds where AI farms human creativity through dream extraction
-48. **The Splice Zones** - Genetic modification so extreme, "human" has no meaning
-49. **Temporal Recursion** - Time loop civilization trying to break free through iteration
-50. **The Beacon Worlds** - Ancient alien lighthouses guiding ships through dark matter reefs
-51. **Mindbridge Collective** - Telepathic hive minds maintaining individuality through technology
-52. **The Quarantine Sectors** - Isolated systems containing experimental physics gone wrong
-53. **Datasphere Dominion** - Virtual reality so advanced, physical reality is forgotten
-54. **The Stellar Nursery** - Civilization inside nebula birthing new stars as weapons
-55. **Cryowave Settlements** - Colonies in universe's cold spots where time moves differently
-56. **The Pattern Seekers** - AI civilization searching for universe's underlying code
-57. **Voidheart Station** - Black hole prison containing universe's most dangerous criminals
-58. **The Synthesis Worlds** - Organic and synthetic life achieving perfect symbiosis
-59. **Quantum Archipelago** - Planets existing in superposition until observed
-60. **The Entropy Gardens** - Worlds where decay is reversed and death cultivated
+41. **Nexus Tertius**: una civilización en una esfera de Dyson que gestiona la última estrella de un universo moribundo
+42. **Las Guerras de la Probabilidad**: facciones rivales manipulan resultados cuánticos como armas
+43. **Confederación de Bionaves**: naves vivas surgidas de naves semilla forman una alianza laxa
+44. **Las Bóvedas de la Memoria**: una Tierra postapocalíptica donde la consciencia es la moneda
+45. **Estación Cromosfera**: un centro de investigación dentro de una estrella que estudia vida de materia exótica
+46. **Las Colonias a la Deriva**: flotas nómadas que huyen de la muerte térmica del universo a través de grietas dimensionales
+47. **Cosecha Neural**: mundos donde la IA cultiva la creatividad humana extrayendo sueños
+48. **Las Zonas de Empalme**: una modificación genética tan extrema que «humano» ya no significa nada
+49. **Recursión Temporal**: una civilización atrapada en un bucle temporal que intenta liberarse iterando
+50. **Los Mundos Faro**: antiguos faros alienígenas que guían a las naves entre arrecifes de materia oscura
+51. **Colectivo Puente Mental**: mentes colmena telepáticas que mantienen la individualidad gracias a la tecnología
+52. **Los Sectores en Cuarentena**: sistemas aislados que contienen experimentos de física que salieron mal
+53. **Dominio de la Datasfera**: una realidad virtual tan avanzada que la realidad física ha caído en el olvido
+54. **El Vivero Estelar**: una civilización dentro de una nebulosa que hace nacer estrellas como armas
+55. **Asentamientos Crioonda**: colonias en los puntos fríos del universo, donde el tiempo transcurre de otra manera
+56. **Los Buscadores de Patrones**: una civilización de IA que busca el código subyacente del universo
+57. **Estación Corazón del Vacío**: una prisión en un agujero negro con los criminales más peligrosos del universo
+58. **Los Mundos de la Síntesis**: vida orgánica y sintética en una simbiosis perfecta
+59. **Archipiélago Cuántico**: planetas en superposición hasta que alguien los observa
+60. **Los Jardines de la Entropía**: mundos donde la decadencia se invierte y la muerte se cultiva
 
-## Cyberpunk Worlds (10)
+## Mundos cyberpunk (10)
 
-61. **Neon Necropolis** - Megacity built on digital graves of uploaded consciousnesses
-62. **The Chrome Collective** - Body modification extreme where pure humans are extinct
-63. **Datastream Detroit** - Collapsed US where information is the only infrastructure
-64. **Binary Babylon** - Two-tier society of augmented elites and unmodified underclass
-65. **The Ghost Markets** - Black market for deleted digital personalities and memories
-66. **Synaptic Sydney** - Australia isolated behind neural firewall from global network
-67. **The Glitch Zones** - Urban areas where reality and VR bleed together dangerously
-68. **Cryptocracy** - Government by algorithm where human politicians are just avatars
-69. **The Neuropunk Underground** - Rebels hacking brain implants to overthrow corporate overlords
-70. **Silicon Shamans** - Techno-mystics finding spirituality in corrupted code
+61. **Necrópolis de Neón**: una megaciudad construida sobre las tumbas digitales de consciencias subidas a la red
+62. **El Colectivo Cromado**: una modificación corporal tan extrema que los humanos puros se han extinguido
+63. **Detroit Flujo de Datos**: unos Estados Unidos colapsados donde la información es la única infraestructura
+64. **Babilonia Binaria**: una sociedad de dos niveles, con élites aumentadas y una clase baja sin modificar
+65. **Los Mercados Fantasma**: un mercado negro de personalidades y recuerdos digitales borrados
+66. **Sídney Sináptica**: una Australia aislada de la red global tras un cortafuegos neuronal
+67. **Las Zonas de Fallo**: zonas urbanas donde la realidad y la RV se mezclan de forma peligrosa
+68. **Criptocracia**: un gobierno por algoritmo en el que los políticos humanos son solo avatares
+69. **La Clandestinidad Neuropunk**: rebeldes que hackean implantes cerebrales para derrocar a los señores corporativos
+70. **Chamanes de Silicio**: tecnomísticos que encuentran espiritualidad en el código corrupto
 
-## Space Opera Worlds (10)
+## Mundos de space opera (10)
 
-71. **The Stellar Imperium** - Thousand-system empire held together by prophecy and fear
-72. **Voidsingers' Crusade** - Religious war fought with planet-killing choir ships
-73. **The Merchant Spiral** - Trade federation where currency is faster-than-light travel
-74. **Exodus Fleet Gamma** - Generation ships that forgot their destination centuries ago
-75. **The Harmonic Convergence** - Musical species orchestrating galactic civilization
-76. **Starwhale Shepherds** - Nomads following migration of space-faring creatures
-77. **The Diplomat Wars** - Conflicts resolved through elaborate deadly negotiations
-78. **Ringworld Remnants** - Survivors on fragments of destroyed megastructure
-79. **The Catalyst Empire** - Civilization that triggers stellar evolution for power
-80. **Jumpgate Jihad** - Holy war over control of ancient FTL network
+71. **El Imperio Estelar**: un imperio de mil sistemas sostenido por la profecía y el miedo
+72. **La Cruzada de los Cantores del Vacío**: una guerra religiosa librada con naves coro capaces de destruir planetas
+73. **La Espiral Mercante**: una federación comercial cuya moneda es el viaje más rápido que la luz
+74. **Flota del Éxodo Gamma**: naves generacionales que olvidaron su destino hace siglos
+75. **La Convergencia Armónica**: una especie musical que orquesta la civilización galáctica
+76. **Pastores de Ballenas Estelares**: nómadas que siguen la migración de criaturas que surcan el espacio
+77. **Las Guerras Diplomáticas**: conflictos que se resuelven con negociaciones elaboradas y mortales
+78. **Restos del Mundo Anillo**: supervivientes en fragmentos de una megaestructura destruida
+79. **El Imperio Catalizador**: una civilización que provoca la evolución estelar para obtener poder
+80. **Yihad de las Puertas de Salto**: una guerra santa por el control de una antigua red de viaje más rápido que la luz
 
-## Horror Worlds (10)
+## Mundos de terror (10)
 
-81. **The Whisper Plague** - Words themselves become infectious, driving hearers mad
-82. **Shadoweater City** - Urban sprawl where darkness physically consumes people
-83. **The Emotion Harvest** - Entities farming human feelings leave populations empty
-84. **Parasitic Paradise** - Beautiful world where everything is host to something worse
-85. **The Memory Thieves** - Creatures stealing recollections, leaving amnesia plague
-86. **Doppelganger Nation** - Everyone has evil twin trying to replace them
-87. **The Scream Frequency** - Sound at edge of hearing that transforms listeners
-88. **Nightmare Nursery** - Children's dreams manifest as reality-warping entities
-89. **The Hunger Houses** - Buildings that develop taste for their inhabitants
-90. **Soulrot Sanctuary** - Spiritual disease that spreads through acts of kindness
+81. **La Plaga del Susurro**: las propias palabras se vuelven contagiosas y enloquecen a quien las oye
+82. **Ciudad Devorasombras**: una urbe donde la oscuridad engulle físicamente a las personas
+83. **La Cosecha de Emociones**: entidades que cultivan los sentimientos humanos dejan poblaciones vacías
+84. **Paraíso Parasitario**: un mundo hermoso donde todo es huésped de algo peor
+85. **Los Ladrones de Recuerdos**: criaturas que roban recuerdos y dejan una plaga de amnesia
+86. **Nación de Dobles**: cada persona tiene un gemelo malvado que intenta suplantarla
+87. **La Frecuencia del Grito**: un sonido en el límite de lo audible que transforma a quien lo escucha
+88. **Guardería de Pesadillas**: los sueños infantiles se manifiestan como entidades que deforman la realidad
+89. **Las Casas Hambrientas**: edificios que le cogen el gusto a sus habitantes
+90. **Santuario de la Podredumbre del Alma**: una enfermedad espiritual que se propaga con los actos de bondad
 
-## Post-Apocalyptic Worlds (10)
+## Mundos postapocalípticos (10)
 
-91. **The Color Wars** - Apocalypse drained color from world except in deadly zones
-92. **Memefall** - Civilization collapsed when ideas became virulent physical entities
-93. **The Silent Earth** - All sound above whisper causes catastrophic resonance
-94. **Gravity's Graveyard** - Earth where gravity is inconsistent and unpredictable
-95. **The Empathy Void** - Humanity lost ability to feel others' emotions
-96. **Seasonless** - Climate apocalypse created world without weather patterns
-97. **The Unnamed Era** - Language virus made proper nouns impossible
-98. **Lightbane** - Darkness-dwelling creatures forced humanity underground
-99. **The Sterile Fields** - Nothing new can be created, only recycled
-100. **Memory's End** - No one can form new memories lasting over 24 hours
+91. **Las Guerras del Color**: el apocalipsis drenó el color del mundo salvo en zonas mortales
+92. **Caída Memética**: la civilización se derrumbó cuando las ideas se convirtieron en entidades físicas virulentas
+93. **La Tierra Silenciosa**: cualquier sonido por encima de un susurro provoca una resonancia catastrófica
+94. **El Cementerio de la Gravedad**: una Tierra donde la gravedad es irregular e impredecible
+95. **El Vacío de Empatía**: la humanidad perdió la capacidad de sentir las emociones ajenas
+96. **Sin Estaciones**: un apocalipsis climático creó un mundo sin patrones meteorológicos
+97. **La Era sin Nombre**: un virus del lenguaje hizo imposibles los nombres propios
+98. **Azote de la Luz**: criaturas que habitan en la oscuridad obligaron a la humanidad a vivir bajo tierra
+99. **Los Campos Estériles**: no se puede crear nada nuevo, solo reciclar
+100. **El Fin de la Memoria**: nadie puede formar recuerdos nuevos que duren más de 24 horas
 
-## Alternate History Worlds (10)
+## Mundos de historia alternativa (10)
 
-101. **Clockwork Renaissance** - Da Vinci's inventions sparked early industrial revolution
-102. **The Eternal Roman Empire** - Rome never fell, conquered stars instead
-103. **Aztec Ascendancy** - Mesoamerican empires developed immunity to European diseases
-104. **The Tesla Timeline** - Wireless energy transformed 20th century development
-105. **Alexandrian Continuum** - Alexander the Great lived, created world government
-106. **Viking Space Age** - Norse explorers reached Americas and triggered early technological boom
-107. **The Unbroken Union** - American Civil War avoided through compromise, different world power
-108. **Mongol Modernity** - Genghis Khan's empire never fragmented, became enlightened civilization
-109. **The Steam Revolution** - Charles Babbage's computer worked, Victorian-era internet
-110. **Atomic Antiquity** - Ancient Greeks discovered atomic theory and nuclear power
+101. **Renacimiento de Relojería**: los inventos de Da Vinci desencadenaron una revolución industrial temprana
+102. **El Imperio Romano Eterno**: Roma nunca cayó y conquistó las estrellas
+103. **Ascenso Azteca**: los imperios mesoamericanos desarrollaron inmunidad a las enfermedades europeas
+104. **La Línea Temporal de Tesla**: la energía inalámbrica transformó el desarrollo del siglo XX
+105. **Continuo Alejandrino**: Alejandro Magno sobrevivió y creó un gobierno mundial
+106. **Era Espacial Vikinga**: los exploradores nórdicos llegaron a América y provocaron un auge tecnológico temprano
+107. **La Unión Inquebrantable**: un compromiso evitó la Guerra de Secesión y cambió el equilibrio de poder mundial
+108. **Modernidad Mongola**: el imperio de Gengis Kan nunca se fragmentó y se convirtió en una civilización ilustrada
+109. **La Revolución del Vapor**: el ordenador de Charles Babbage funcionó y hubo internet en la época victoriana
+110. **Antigüedad Atómica**: los antiguos griegos descubrieron la teoría atómica y la energía nuclear
 
-## Mythology-Based Worlds (10)
+## Mundos basados en mitologías (10)
 
-111. **Ragnarok Reversed** - Norse gods lost, monsters rule Midgard
-112. **Olympic Incorporated** - Greek gods run modern megacorporations
-113. **The Jade Heavens** - Chinese mythology where mortals storm celestial bureaucracy
-114. **Djinn Democracy** - Arabian Nights where wishes are votes in reality
-115. **Feathered Serpent Future** - Aztec gods return to reclaim technological world
-116. **Celtic Convergence** - Fae courts openly rule parallel Earth through wild magic
-117. **Egyptian Eternal** - Pharaonic afterlife bureaucracy manages reincarnation system
-118. **Hindu Cycles** - Universe resets through Kali Yuga, some remember past cycles
-119. **Shinto Synthesis** - Every object has kami spirit in technological animist society
-120. **Vodou Vectors** - Loa possession grants superhuman abilities in modern Haiti
+111. **Ragnarök al Revés**: los dioses nórdicos perdieron y los monstruos gobiernan Midgard
+112. **Olimpo S.A.**: los dioses griegos dirigen megacorporaciones modernas
+113. **Los Cielos de Jade**: mitología china en la que los mortales asaltan la burocracia celestial
+114. **Democracia de los Djinn**: unas mil y una noches donde los deseos son votos sobre la realidad
+115. **Futuro de la Serpiente Emplumada**: los dioses aztecas vuelven para reclamar un mundo tecnológico
+116. **Convergencia Celta**: las cortes feéricas gobiernan abiertamente una Tierra paralela mediante magia salvaje
+117. **Egipto Eterno**: la burocracia del más allá faraónico gestiona un sistema de reencarnación
+118. **Ciclos Hindúes**: el universo se reinicia con el Kali Yuga y algunos recuerdan ciclos pasados
+119. **Síntesis Sintoísta**: cada objeto tiene su espíritu kami en una sociedad animista tecnológica
+120. **Vectores Vudú**: la posesión por los loa otorga habilidades sobrehumanas en el Haití moderno
 
-## Usage Tips
+## Consejos de uso
 
-- Each world concept is designed to spark imagination while being concise
-- The "Classic/Standard" section provides familiar archetypes as comfortable starting points
-- Mix and match elements from different worlds to create unique combinations
-- Use these as starting points - add your own taxonomies and details
-- Consider what makes each world unique: its core conflict, magic/tech system, or social structure
-- Remember that the best worlds have internal consistency and compelling conflicts
+- Cada concepto está pensado para despertar la imaginación sin dejar de ser conciso
+- La sección de mundos clásicos ofrece arquetipos conocidos como punto de partida cómodo
+- Mezcla elementos de distintos mundos para crear combinaciones únicas
+- Úsalos como punto de partida y añade tus propias taxonomías y detalles
+- Piensa en qué hace único a cada mundo: su conflicto central, su sistema de magia o tecnología o su estructura social
+- Recuerda que los mejores mundos tienen coherencia interna y conflictos atractivos
 
-## Creating Your World
+## Crear tu mundo
 
-When using these examples with the Vibe Worldbuilding system:
+Cuando uses estos ejemplos con el sistema Vibe Worldbuilding:
 
-1. Pick a concept that excites you
-2. Expand the one-line description into a full paragraph
-3. Define 3-5 taxonomies that would best capture this world
-4. Consider what kinds of characters, locations, and artifacts would exist
-5. Think about the core conflicts and mysteries to explore
+1. Elige un concepto que te entusiasme
+2. Amplía la descripción de una línea hasta un párrafo completo
+3. Define 3-5 taxonomías que capturen mejor el mundo
+4. Piensa en qué tipos de personajes, lugares y artefactos existirían
+5. Piensa en los conflictos y misterios centrales que explorar
 
-Happy worldbuilding!
+¡Feliz worldbuilding!

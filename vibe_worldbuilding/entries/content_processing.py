@@ -33,13 +33,17 @@ async def generate_entry_descriptions(
         List containing analysis prompt for the client LLM
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [
+            types.TextContent(
+                type="text", text="Error: no se han proporcionado argumentos"
+            )
+        ]
 
     world_directory = arguments.get("world_directory", "")
 
     if not world_directory:
         return [
-            types.TextContent(type="text", text="Error: world_directory is required")
+            types.TextContent(type="text", text="Error: world_directory es obligatorio")
         ]
 
     try:
@@ -48,13 +52,17 @@ async def generate_entry_descriptions(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
         entries_path = world_path / "entries"
         if not entries_path.exists():
-            return [types.TextContent(type="text", text="No entries directory found")]
+            return [
+                types.TextContent(
+                    type="text", text="No se encuentra la carpeta de entradas"
+                )
+            ]
 
         entries_needing_descriptions = []
 
@@ -92,7 +100,7 @@ async def generate_entry_descriptions(
             return [
                 types.TextContent(
                     type="text",
-                    text="All entries already have descriptions in their frontmatter.",
+                    text="Todas las entradas ya tienen descripción en su frontmatter.",
                 )
             ]
 
@@ -103,7 +111,8 @@ async def generate_entry_descriptions(
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error analyzing entries for descriptions: {str(e)}"
+                type="text",
+                text=f"Error al analizar las entradas para generar descripciones: {str(e)}",
             )
         ]
 
@@ -128,7 +137,11 @@ async def add_entry_frontmatter(
         List containing summary of updated entries
     """
     if not arguments:
-        return [types.TextContent(type="text", text="Error: No arguments provided")]
+        return [
+            types.TextContent(
+                type="text", text="Error: no se han proporcionado argumentos"
+            )
+        ]
 
     world_directory = arguments.get("world_directory", "")
     entry_descriptions = arguments.get("entry_descriptions", [])
@@ -137,7 +150,7 @@ async def add_entry_frontmatter(
         return [
             types.TextContent(
                 type="text",
-                text="Error: world_directory and entry_descriptions are required",
+                text="Error: world_directory y entry_descriptions son obligatorios",
             )
         ]
 
@@ -147,13 +160,17 @@ async def add_entry_frontmatter(
             return [
                 types.TextContent(
                     type="text",
-                    text=f"Error: World directory {world_directory} does not exist",
+                    text=f"Error: la carpeta del mundo {world_directory} no existe",
                 )
             ]
 
         entries_path = world_path / "entries"
         if not entries_path.exists():
-            return [types.TextContent(type="text", text="No entries directory found")]
+            return [
+                types.TextContent(
+                    type="text", text="No se encuentra la carpeta de entradas"
+                )
+            ]
 
         updated_count = 0
         not_found_count = 0
@@ -202,60 +219,62 @@ async def add_entry_frontmatter(
                 error_count += 1
 
         # Create summary
-        summary = f"Applied descriptions to entries:\n"
-        summary += f"- Updated: {updated_count} entries\n"
+        summary = f"Descripciones aplicadas a las entradas:\n"
+        summary += f"- Actualizadas: {updated_count} entradas\n"
         if not_found_count > 0:
-            summary += f"- Not found: {not_found_count} entries\n"
+            summary += f"- No encontradas: {not_found_count} entradas\n"
         if error_count > 0:
-            summary += f"- Errors: {error_count} entries\n"
+            summary += f"- Con errores: {error_count} entradas\n"
 
         return [types.TextContent(type="text", text=summary)]
 
     except Exception as e:
         return [
             types.TextContent(
-                type="text", text=f"Error adding entry frontmatter: {str(e)}"
+                type="text",
+                text=f"Error al añadir el frontmatter de las entradas: {str(e)}",
             )
         ]
 
 
 def _create_description_generation_prompt(entries: List[Dict[str, str]]) -> str:
     """Create a prompt for the client LLM to generate entry descriptions."""
-    prompt = """# Entry Description Generation
+    prompt = """# Generación de descripciones de entradas
 
-## Task
-Generate concise descriptions (100 words or less) for the following worldbuilding entries. These descriptions will be used as YAML frontmatter to help provide context when generating new entries.
+## Tarea
+Genera descripciones concisas (100 palabras o menos) para las siguientes entradas de worldbuilding. Se usarán como frontmatter YAML para dar contexto al generar nuevas entradas.
 
-## Guidelines
-- Keep descriptions to 100 words maximum
-- Focus on the most essential and distinctive aspects
-- Write in a clear, engaging style that captures the essence
-- Avoid redundant information already obvious from the title
-- Make descriptions useful for someone who needs quick context
+## Pautas
+- Escribe en español
+- Máximo 100 palabras por descripción
+- Céntrate en los aspectos más esenciales y distintivos
+- Usa un estilo claro y atractivo que capte la esencia
+- Evita repetir lo que ya es evidente por el título
+- Haz que la descripción sea útil para alguien que necesite contexto rápido
 
-## Entries Needing Descriptions
+## Entradas que necesitan descripción
 
 """
 
     for entry in entries:
         prompt += f"""### {entry['name']} ({entry['taxonomy']})
-**File**: {entry['file_path']}
+**Fichero**: {entry['file_path']}
 
-**Content Preview**:
+**Extracto del contenido**:
 {entry['content']}
 
-**Suggested Description**: [Your 100-word description here]
+**Descripción sugerida**: [Tu descripción de hasta 100 palabras]
 
 ---
 
 """
 
-    prompt += """## Response Format
-For each entry, provide a description in this format:
+    prompt += """## Formato de respuesta
+Para cada entrada, da una descripción con este formato:
 
-**{Entry Name}**: [Your concise description]
+**{Nombre de la entrada}**: [Tu descripción concisa]
 
-## Instructions
-Please analyze the content previews above and generate appropriate descriptions for each entry."""
+## Instrucciones
+Analiza los extractos anteriores y genera una descripción adecuada para cada entrada."""
 
     return prompt

@@ -7,7 +7,12 @@ for name cleaning, context extraction, and world analysis.
 from pathlib import Path
 from typing import Dict, List
 
-from ..config import MARKDOWN_EXTENSION, TAXONOMY_OVERVIEW_SUFFIX
+from ..config import (
+    DESCRIPTION_SECTION,
+    MARKDOWN_EXTENSION,
+    OVERVIEW_SECTION,
+    TAXONOMY_OVERVIEW_SUFFIX,
+)
 
 
 def clean_name(name: str) -> str:
@@ -36,7 +41,7 @@ def extract_taxonomy_context(world_path: Path, clean_taxonomy: str) -> str:
         description_lines = []
 
         for line in lines:
-            if line.strip() == "## Description":
+            if line.strip() == f"## {DESCRIPTION_SECTION}":
                 in_description = True
                 continue
             elif line.startswith("## ") and in_description:
@@ -132,16 +137,16 @@ def create_world_context_prompt(
 
     # World overview
     if world_overview:
-        context_lines.append(f"**World Overview:**\n{world_overview}")
+        context_lines.append(f"**Visión general del mundo:**\n{world_overview}")
 
     # Taxonomy context
     if taxonomy_context:
-        context_lines.append(f"**Current Taxonomy ({taxonomy}):**\n{taxonomy_context}")
+        context_lines.append(f"**Taxonomía actual ({taxonomy}):**\n{taxonomy_context}")
 
     # Existing taxonomies
     if existing_taxonomies:
         taxonomy_list = ", ".join(existing_taxonomies)
-        context_lines.append(f"**Available Taxonomies:** {taxonomy_list}")
+        context_lines.append(f"**Taxonomías disponibles:** {taxonomy_list}")
 
     # Existing entries (show first 15 for context)
     if existing_entries:
@@ -152,26 +157,30 @@ def create_world_context_prompt(
                 entries_by_taxonomy[tax] = []
             entries_by_taxonomy[tax].append(entry)
 
-        context_lines.append("**Existing Entries to Reference:**")
+        context_lines.append(
+            "**Entradas existentes a las que puedes hacer referencia:**"
+        )
         for tax, entries in sorted(entries_by_taxonomy.items()):
             entry_names = [
                 entry["name"] for entry in entries[:5]
             ]  # Limit to 5 per taxonomy
             more_count = len(entries) - 5
             if more_count > 0:
-                entry_names.append(f"(+{more_count} more)")
+                entry_names.append(f"(+{more_count} más)")
             context_lines.append(f"- **{tax}**: {', '.join(entry_names)}")
 
     # Writing instructions
     context_lines.append(
-        "\n**Writing Guidelines:**\n"
-        "• Target 300-400 words unless the story demands more\n"
-        "• Use the taxonomy structure as a flexible guide, not a rigid template\n"
-        "• Write with personality - mix documentary precision with narrative flair\n"
-        "• Include quotes, in-world documents, or interesting perspectives when relevant\n"
-        "• Reference existing entries naturally (use exact names for auto-linking)\n"
-        "• Focus on vivid details that bring the element to life\n"
-        "• Consider unique storytelling angles - scholar's notes, traveler's accounts, conflicting reports"
+        "\n**Pautas de escritura:**\n"
+        "• Escribe en español\n"
+        "• Unas 300-400 palabras, salvo que la historia pida más\n"
+        "• Usa la estructura de la taxonomía como guía flexible, no como plantilla rígida\n"
+        "• Escribe con personalidad: mezcla precisión documental con garra narrativa\n"
+        "• Incluye citas, documentos del mundo o perspectivas interesantes cuando venga al caso\n"
+        "• Menciona de forma natural las entradas existentes (usa sus nombres exactos para el enlazado automático)\n"
+        f"• Si incluyes un resumen inicial, ponlo bajo el encabezado «## {OVERVIEW_SECTION}»\n"
+        "• Céntrate en detalles vívidos que den vida al elemento\n"
+        "• Prueba ángulos narrativos originales: notas de un erudito, relatos de viajeros, informes contradictorios"
     )
 
     return "\n\n".join(context_lines)
@@ -203,34 +212,34 @@ def create_basic_taxonomy(world_path: Path, taxonomy: str, clean_taxonomy: str) 
         / f"{clean_taxonomy}{TAXONOMY_OVERVIEW_SUFFIX}{MARKDOWN_EXTENSION}"
     )
     if not taxonomy_file.exists():
-        basic_overview = f"""# {taxonomy.title()} Overview
+        basic_overview = f"""# {taxonomy.title()}: visión general
 
-## Description
+## {DESCRIPTION_SECTION}
 
-This taxonomy contains {taxonomy.lower()} entries for this world.
+Esta taxonomía contiene las entradas de {taxonomy.lower()} de este mundo.
 
-## Entry Guidelines
-These serve as flexible frameworks - adapt to each entry's unique story.
+## Directrices de entrada
+Son marcos flexibles: adáptalos a la historia de cada entrada.
 
-### Core Elements (Include Most)
-- **Overview** - Introduction and key characteristics
-- **Details** - Expanded information and distinctive features
-- **Connections** - Relationships to other world elements
+### Elementos principales (incluye la mayoría)
+- **{OVERVIEW_SECTION}**: introducción y rasgos clave
+- **Detalles**: información ampliada y rasgos distintivos
+- **Conexiones**: relaciones con otros elementos del mundo
 
-### Additional Elements (Use When Relevant)
-- **History** - Background and development over time
-- **Perspectives** - Different viewpoints, quotes, or documents
-- **Impact** - Influence on the broader world
+### Elementos adicionales (úsalos cuando aporten)
+- **Historia**: antecedentes y evolución a lo largo del tiempo
+- **Perspectivas**: puntos de vista, citas o documentos distintos
+- **Impacto**: influencia en el resto del mundo
 
-## Writing Guidelines
-- **Length**: Target 300-400 words for initial entries
-- **Style**: Mix documentary precision with narrative flair
-- **Voice**: Write with personality - include quotes, documents, unique angles
-- **Connections**: Reference existing entries naturally for auto-linking
-- **Flexibility**: Adapt structure to serve each entry's story
+## Pautas de escritura
+- **Extensión**: unas 300-400 palabras para las entradas iniciales
+- **Estilo**: mezcla precisión documental con garra narrativa
+- **Voz**: escribe con personalidad; incluye citas, documentos y ángulos originales
+- **Conexiones**: menciona de forma natural las entradas existentes para el enlazado automático
+- **Flexibilidad**: adapta la estructura a la historia de cada entrada
 
-## Writing Philosophy
-Prioritize engaging, immersive writing that brings each element to life through vivid details and interesting perspectives.
+## Filosofía de escritura
+Prioriza una escritura atractiva e inmersiva que dé vida a cada elemento con detalles vívidos y perspectivas interesantes.
 """
         with open(taxonomy_file, "w", encoding="utf-8") as f:
             f.write(basic_overview)
